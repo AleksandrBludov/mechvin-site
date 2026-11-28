@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mech.vin/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/ua/privacy-policy</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/ua/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/ru/privacy-policy</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/ua/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/en/privacy-policy</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/ua/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/privacy-policy"/>
+  </url>
+</urlset>

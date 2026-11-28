@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /_src/
+
+# AI-пошук і асистенти — сайт відкритий для цитування
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://mech.vin/sitemap.xml

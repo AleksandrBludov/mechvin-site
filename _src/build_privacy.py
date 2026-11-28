@@ -37,6 +37,12 @@ def build(lang, code, back):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
+<link rel="canonical" href="https://mech.vin/{lang}/privacy-policy">
+<link rel="alternate" hreflang="uk" href="https://mech.vin/ua/privacy-policy">
+<link rel="alternate" hreflang="ru" href="https://mech.vin/ru/privacy-policy">
+<link rel="alternate" hreflang="en" href="https://mech.vin/en/privacy-policy">
+<link rel="alternate" hreflang="x-default" href="https://mech.vin/ua/privacy-policy">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
