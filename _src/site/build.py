@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from strings_a import S as SA
 from strings_b import S as SB
 S = {**SA, **SB}
+from strings_price import P as PRICE, tiers as TIERS
 
 SITE = '/home/claude/mechvin-site'
 BASE = open('' + os.path.join(os.path.dirname(__file__), 'base.html') + '', encoding='utf-8').read()   # поточна сторінка: стилі й іконки
@@ -38,6 +39,21 @@ html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
 .clients-shot{max-width:380px;margin:0 auto}
+/* ціни */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px;align-items:stretch}
+.tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.tier h3{font-size:20px;font-weight:800}
+.tier .pr{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.tier .pr small{font-size:17px;font-weight:700;letter-spacing:0;color:var(--mut)}
+.tier .seats{font-size:14px;font-weight:600;color:var(--mut)}
+.tier ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.tier li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;line-height:1.35}
+.tier li .ic{width:18px;height:18px;flex:none;margin-top:1px;color:#15803D}
+.tier.pro{background:#141414;color:#fff;border-color:#141414;box-shadow:0 30px 60px -34px rgb(0 0 0/.55)}
+.tier.pro .pr small,.tier.pro .seats{color:#C9C4BB}
+.tier.pro li .ic{color:var(--y)}
+.tiers-foot{margin-top:22px;align-items:center}
+@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr);max-width:460px}}
 .st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
@@ -71,13 +87,17 @@ def build(l):
 
     alts = '\n'.join(f'<link rel="alternate" hreflang="{S[x]["html_lang"]}" href="https://mech.vin{PATH[x]}">' for x in LANGS)
     alts += '\n<link rel="alternate" hreflang="x-default" href="https://mech.vin/en/">'
+    PR = PRICE[l]
     faq_items = [(q, fill(a)) for q, a in T['faq']]
+    faq_items.insert(1, (PR['q'], fill(PR['a'])))
     strip = lambda h: H.unescape(re.sub(r'<[^>]+>', '', h))
     org = {"@type": "Organization", "@id": "https://mechorbit.com/#organization", "name": "MECH Orbit", "legalName": "MECHORBIT OÜ", "url": MO, "email": "info@mechorbit.com", "sameAs": ["https://t.me/mechorbit"]}
     graph = [org,
       {"@type": "WebSite", "@id": "https://mech.vin/#website", "url": "https://mech.vin/", "name": "mech.vin", "inLanguage": [S[x]['html_lang'] for x in LANGS], "publisher": {"@id": "https://mechorbit.com/#organization"}},
       {"@type": "MobileApplication", "@id": "https://mech.vin/#app", "name": "mech.vin", "alternateName": "MechVin", "url": url,
        "description": T['ld_desc'], "operatingSystem": "Android", "applicationCategory": "BusinessApplication", "applicationSubCategory": T['ld_sub'],
+       "offers": [{"@type": "Offer", "name": TIERS(l)[0]['name'], "price": "0", "priceCurrency": "EUR", "url": url + "#price"},
+                  {"@type": "Offer", "name": TIERS(l)[1]['name'], "price": "10", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "10", "priceCurrency": "EUR", "unitCode": "MON"}}],
        "installUrl": PLAY, "downloadUrl": PLAY, "sameAs": [PLAY], "inLanguage": [S[x]['html_lang'] for x in LANGS], "featureList": T['ld_feat'],
        "screenshot": [f'https://mech.vin/{imgdir.replace("../", "")}{n}.jpg' for n in ('phone-point', 'phone-sched', 'phone-prices')],
        "publisher": {"@id": "https://mechorbit.com/#organization"},
@@ -125,7 +145,7 @@ def build(l):
 </head>'''
 
     langmenu = ''.join(f'<a href="{root}{"" if x == "uk" else x + "/"}" hreflang="{S[x]["html_lang"]}" lang="{S[x]["html_lang"]}"{" aria-current=\"page\"" if x == l else ""}>{S[x]["name"]}<small>{S[x]["code"]}</small></a>' for x in LANGS)
-    nav = ''.join(f'<a href="#{a}">{b}</a>' for a, b in zip(['why', 'how', 'features', 'start', 'faq'], T['nav']))
+    nav = ''.join(f'<a href="#{a}">{b}</a>' for a, b in zip(['why', 'how', 'features', 'price', 'start', 'faq'], T['nav'][:3] + [PR['nav']] + T['nav'][3:]))
     why = '\n'.join(f'      <div class="wr"><div class="wr-t"><p class="was">{ic("x")}<s>{w}</s></p><h3>{h3}</h3><p class="win">{ic("okc")}{win}</p></div><div class="slice">{img(n, alt)}</div></div>'
                     for (w, h3, win, alt), n in zip(T['why'], ['crop-agree', 'crop-send', 'crop-estimate', 'crop-sched', 'crop-money', 'crop-salary']))
     steps = []
@@ -140,6 +160,7 @@ def build(l):
     faq = '\n'.join(f'          <details name="faq"{" open" if k == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for k, (q, a) in enumerate(faq_items))
     foot_langs = ''.join(f'<a href="{root}{"" if x == "uk" else x + "/"}" hreflang="{S[x]["html_lang"]}" lang="{S[x]["html_lang"]}"{" aria-current=\"page\"" if x == l else ""}>{S[x]["name"]}</a>' for x in LANGS)
     mo = MO_LOC.get(l, 'en')
+    tiers_html = '\n'.join(f'''        <div class="tier{' pro' if x.get('pro') else ''}"><h3>{x['name']}</h3><p class="pr">{x['price']}{f'<small> / {x["per"]}</small>' if x['per'] else ''}</p>{f'<p class="seats">{x["seats"]}</p>' if x['seats'] else ''}<ul>{''.join(f'<li>{ic("okc")}<span>{t}</span></li>' for t in x['ticks'])}</ul></div>''' for x in TIERS(l))
 
     body = f'''
 <body>
@@ -243,10 +264,20 @@ def build(l):
         <span class="lbl">{T['pr_lbl']}</span>
         <h3 class="big" id="h-p">{T['pr_h3a']} <span class="u">{T['pr_h3u']}</span></h3>
         <ul class="list">
-{ul(T['pr'], ['wr', 'box', 'tel'])}
+{ul([(b, s + (PR['sup'] if k == 2 else '')) for k, (b, s) in enumerate(T['pr'])], ['wr', 'box', 'tel'])}
         </ul>
       </div>
       <div><div class="phone">{img('phone-prices', T['pr_alt'])}</div><p class="cap" style="text-align:center">{T['pr_cap']}</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="price" aria-labelledby="h-price" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><span class="lbl">{PR['lbl']}</span><h2 id="h-price">{PR['h2a']} <span class="u">{PR['h2u']}</span></h2><p class="tt">{PR['lead']}</p></div>
+      <div class="tiers">
+{tiers_html}
+      </div>
+      <div class="row tiers-foot"><a class="btn" href="{PLAY}" target="_blank" rel="noopener">{PR['cta']} {ARR}</a><span class="small">{PR['note']}</span></div>
     </div>
   </section>
 

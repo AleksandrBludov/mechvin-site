@@ -13,8 +13,14 @@
 - Запис по постах, клієнти зі знижками, історія авто.
 - Гроші: прибуток з кожного авто й за місяць (роботи + націнка на запчастини − зарплата − інші витрати).
 - Помічник: окремий вхід за поштою, ставка + відсоток від робіт і націнки, аванси й виплати.
-- Постачальники: ціни й наявність запчастин у підключених постачальників — прямо в кошторисі.
+- Постачальники: ціни й наявність запчастин у підключених постачальників — прямо в кошторисі (з тарифом CRMmech).
 - Реєстрація поштою; розширені звіти, облік і друк документів — у CRMmech з тим самим входом.
+
+## Ціни
+
+- Безкоштовно — €0: власник і 1 механік, до 30 авто на місяць; номер з фото, кошторис із прайсу або вручну, посилання клієнту й погодження, ваші ціни з актів.
+- Майстерня Pro — €10 на місяць: авто без ліміту, огляд і кошторис голосом, VIN і пробіг з фото, історія авто й нагадування клієнтам; власник і до 2 механіків, кожен наступний +€5 на місяць.
+- CRMmech — від €29 на місяць: усе, що в Pro, плюс ваші постачальники (ціни, склади, наявність), звіти, склад, зарплата всього персоналу, повна версія на компʼютері. Будь-який оплачений тариф CRMmech уже включає Pro.
 
 ## Мовні версії сайту
 
@@ -42,4 +48,4 @@
 
 ## In English
 
-mech.vin is a mobile app for auto mechanics (Android, Google Play) by MECH Orbit, a management platform for independent car repair shops. It covers vehicle intake by photo with plate recognition, inspection with photos and voice notes, estimates from the shop's own price list sent to the customer as an approval link, bookings by service bay, profit per car and helper's pay.
+mech.vin is a mobile app for auto mechanics (Android, Google Play) by MECH Orbit, a management platform for independent car repair shops. Pricing: free (owner + 1 mechanic, up to 30 cars a month), Workshop Pro €10/month (unlimited cars, voice inspection and estimates, owner + 2 mechanics, +€5 per extra mechanic), CRMmech from €29/month (adds suppliers, reports and stock). It covers vehicle intake by photo with plate recognition, inspection with photos and voice notes, estimates from the shop's own price list sent to the customer as an approval link, bookings by service bay, profit per car and helper's pay.
