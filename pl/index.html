@@ -310,6 +310,8 @@ a.btn[href*="play.google.com"]:hover{background:#116A33}
 html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
+.clients-shot{max-width:380px;margin:0 auto}
+.st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
   .wr .slice,.slice.max{justify-self:center;width:100%;max-width:360px}
@@ -410,17 +412,14 @@ html[lang="de"] h1 .u{white-space:nowrap}
           <div class="st-t"><h3>Przyjął auto</h3><p>Zdjęcie — tablica rozpoznana, klient i jego rabat uzupełniają się same. Jeśli auto ma rezerwację — ona też.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Nie przepisujesz numeru i nie szukasz klienta w telefonie.</p></div>
           <div class="slice max"><img loading="lazy" src="../img/pl/crop-intake.jpg" alt="Przyjęcie: Volkswagen Passat, rezerwacja na 13:00 znaleziona po tablicy, klient z rabatem −10%" width="720" height="488"></div>
         </li>
-        <li class="st"><span class="num">02</span>
+        <li class="st noshot"><span class="num">02</span>
           <div class="st-t"><h3>Obejrzał</h3><p>Zdjęcia i notatki głosowe — według podzespołów, w karcie tego auta. Bez pisania.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Ręce w smarze to nie problem: zdjęcie i parę słów.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/pl/crop-point.jpg" alt="Przednie klocki: zdjęcie, status „Wymaga wymiany”, notatka głosowa 0:08" width="720" height="833"></div>
         </li>
-        <li class="st"><span class="num">03</span>
+        <li class="st noshot"><span class="num">03</span>
           <div class="st-t"><h3>Ułożył kosztorys</h3><p>Prace — z Twojego cennika, dla osobowego lub SUV-a. Części — z Twoją ceną i ceną zakupu, której klient nie widzi.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Nic nie umyka, cena nie z głowy — i widzisz swoją marżę.</p></div>
-          <div class="slice max dup"><img loading="lazy" src="../img/pl/crop-estimate.jpg" alt="Kosztorys: prace z cennika i części z ceną i ceną zakupu" width="720" height="1079"></div>
         </li>
-        <li class="st"><span class="num">04</span>
+        <li class="st noshot"><span class="num">04</span>
           <div class="st-t"><h3>Wysłał klientowi</h3><p>Link w Viberze, Telegramie lub WhatsAppie. Klient widzi zdjęcia usterek, zaznacza, co zrobić, i akceptuje.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Nie trzeba tłumaczyć przez telefon — i masz potwierdzenie, że klient zaakceptował.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/pl/crop-client.jpg" alt="Strona klienta: kosztorys z warsztatu na Volkswagena Golfa, zdjęcie usterki, uwaga mechanika, prace z polami wyboru i przycisk akceptacji" width="720" height="1789"></div>
         </li>
         <li class="agreed"><hr><span class="pill-ok"><svg class="ic"><use href="#okc"/></svg>Klient zaakceptował</span><hr></li>
         <li class="st band st5"><span class="num">05</span>
@@ -436,12 +435,11 @@ html[lang="de"] h1 .u{white-space:nowrap}
     <div class="wrap">
       <div class="sec-h"><span class="lbl">Możliwości</span><h2 id="h-f">Co jeszcze jest w aplikacji.</h2></div>
       <div class="feat">
-        <div><div class="phone"><img loading="lazy" src="../img/pl/phone-sched.jpg" alt="Rezerwacje: 5 aut w sobotę, kolumna na każde stanowisko, rezerwacje jako bloki czasu, wolne terminy" width="720" height="1558"></div><p class="cap" style="text-align:center">Zakładka „Rezerwacje” · dane demo</p></div>
+        <div><div class="slice clients-shot"><img loading="lazy" src="../img/pl/crop-clients.jpg" alt="Karta klienta: rabat 10% na robociznę i usługi naliczy się sam, gdy przyjedzie jego auto; historia — 7 wizyt" width="720" height="1314"></div><p class="cap" style="text-align:center">Profil → Klienci i rabaty · dane demo</p></div>
         <div>
-          <span class="lbl">Rezerwacje i klienci</span>
+          <span class="lbl">Klienci</span>
           <h3 class="big">Wszystko, co było w zeszycie — w telefonie.</h3>
           <ul class="list">
-          <li><svg class="ic"><use href="#cal"/></svg><div><b>Rezerwacje na stanowiska</b><span>Nie trzymasz rezerwacji w głowie: wolne terminy widać od razu, a auto odnajduje swoją rezerwację po zdjęciu tablicy.</span></div></li>
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Klienci z rabatem</b><span class=k>5, 10, 20% na robociznę — uzupełnia się sam po numerze auta.</span></div></li>
           <li><svg class="ic"><use href="#box"/></svg><div><b>Historia auta</b><span>Co robiono ostatnio i co klient odłożył — możesz przypomnieć i sprzedać.</span></div></li>
           </ul>
@@ -458,7 +456,6 @@ html[lang="de"] h1 .u{white-space:nowrap}
         <ul class="checks">
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Dodajesz po e-mailu</b><br><span style="font-weight:500;color:#C9C4BB">Loguje się na swoim telefonie i widzi swoje auta i zarobki.</span></div></li>
           <li><svg class="ic"><use href="#eye"/></svg><div><b>Przegląd robi pomocnik, kosztorys — Ty</b><br><span style="font-weight:500;color:#C9C4BB">Przekazuje Ci przegląd, a Ty układasz kosztorys dla klienta.</span></div></li>
-          <li><svg class="ic"><use href="#coin"/></svg><div><b>Wynagrodzenie bez kalkulatora i sporów</b><br><span style="font-weight:500;color:#C9C4BB">Stawka plus procent od robocizny i marży, zaliczki i wypłaty — widoczne dla obu.</span></div></li>
         </ul>
       </div>
       <div>
@@ -490,7 +487,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
       <div class="how3">
         <div><em>01</em><b>Zainstaluj mech.vin</b><span>Z Google Play na Androida. Nie masz konta — „Utwórz”. Chcesz najpierw zobaczyć — „Zobacz demo”.</span><div class="phone"><img loading="lazy" src="../img/pl/phone-login.jpg" alt="Pierwszy ekran mech.vin: logowanie, „Utwórz” konto i przycisk „Zobacz demo”" width="720" height="1558"></div></div>
         <div><em>02</em><b>Utwórz konto</b><span>E-mail i hasło, potem Twój warsztat z katalogu i kto pracuje: sam czy z mechanikami.</span><div class="slice"><img loading="lazy" src="../img/pl/crop-signup.jpg" alt="Rejestracja, krok 2: nazwa warsztatu, miasto, adres, imię, telefon, „Pracuję sam” lub „Mam mechaników”" width="720" height="1234"></div></div>
-        <div><em>03</em><b>Zrób zdjęcie auta</b><span>Tablica zostaje rozpoznana, klient i rabat uzupełniają się — można robić przegląd.</span><div class="slice dup"><img loading="lazy" src="../img/pl/crop-intake.jpg" alt="Przyjęcie: auto znalezione po tablicy, rezerwacja i klient z rabatem" width="720" height="488"></div></div>
+        <div><em>03</em><b>Zrób zdjęcie auta</b><span>Tablica zostaje rozpoznana, klient i rabat uzupełniają się — można robić przegląd.</span></div>
       </div>
       <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Pobierz z Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">Android · Google Play</span></div>
     </div>

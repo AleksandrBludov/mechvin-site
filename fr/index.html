@@ -310,6 +310,8 @@ a.btn[href*="play.google.com"]:hover{background:#116A33}
 html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
+.clients-shot{max-width:380px;margin:0 auto}
+.st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
   .wr .slice,.slice.max{justify-self:center;width:100%;max-width:360px}
@@ -410,17 +412,14 @@ html[lang="de"] h1 .u{white-space:nowrap}
           <div class="st-t"><h3>Réception</h3><p>Une photo — la plaque est reconnue, le client et sa remise se remplissent tout seuls. Si la voiture a un rendez-vous, il est retrouvé aussi.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Vous ne recopiez pas la plaque et ne cherchez pas le client dans votre téléphone.</p></div>
           <div class="slice max"><img loading="lazy" src="../img/fr/crop-intake.jpg" alt="Réception : Volkswagen Passat, rendez-vous de 13 h retrouvé par la plaque, client avec remise de −10 %" width="720" height="488"></div>
         </li>
-        <li class="st"><span class="num">02</span>
+        <li class="st noshot"><span class="num">02</span>
           <div class="st-t"><h3>Contrôle</h3><p>Photos et notes vocales — par organe, dans la fiche de cette voiture. Sans rien taper.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Les mains pleines de graisse ne gênent pas : une photo, quelques mots.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/fr/crop-point.jpg" alt="Plaquettes avant : photo, statut « À remplacer », note vocale 0:08" width="720" height="833"></div>
         </li>
-        <li class="st"><span class="num">03</span>
+        <li class="st noshot"><span class="num">03</span>
           <div class="st-t"><h3>Devis</h3><p>Les travaux viennent de vos tarifs, pour une voiture ou un SUV. Les pièces — avec votre prix et votre prix d’achat, que le client ne voit pas.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Rien d’oublié, aucun prix au jugé — et votre marge est visible.</p></div>
-          <div class="slice max dup"><img loading="lazy" src="../img/fr/crop-estimate.jpg" alt="Devis : travaux issus des tarifs et pièces avec prix et prix d’achat" width="720" height="1079"></div>
         </li>
-        <li class="st"><span class="num">04</span>
+        <li class="st noshot"><span class="num">04</span>
           <div class="st-t"><h3>Envoi au client</h3><p>Un lien sur Viber, Telegram ou WhatsApp. Le client voit les photos des défauts, coche ce qu’il faut faire et valide.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Plus d’explications au téléphone — et une preuve que le client a validé.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/fr/crop-client.jpg" alt="Page client : devis de l’atelier pour une Volkswagen Golf, photo du défaut, note du mécanicien, travaux à cocher et bouton de validation" width="720" height="1647"></div>
         </li>
         <li class="agreed"><hr><span class="pill-ok"><svg class="ic"><use href="#okc"/></svg>Le client a validé</span><hr></li>
         <li class="st band st5"><span class="num">05</span>
@@ -436,12 +435,11 @@ html[lang="de"] h1 .u{white-space:nowrap}
     <div class="wrap">
       <div class="sec-h"><span class="lbl">Fonctions</span><h2 id="h-f">Ce que l’application sait faire d’autre.</h2></div>
       <div class="feat">
-        <div><div class="phone"><img loading="lazy" src="../img/fr/phone-sched.jpg" alt="Réservations : 5 voitures le samedi, une colonne par poste, rendez-vous en blocs horaires, créneaux libres" width="720" height="1558"></div><p class="cap" style="text-align:center">Onglet « Réservations » · données démo</p></div>
+        <div><div class="slice clients-shot"><img loading="lazy" src="../img/fr/crop-clients.jpg" alt="Fiche client : remise de 10 % sur la main-d’œuvre et les services appliquée automatiquement à l’arrivée de sa voiture ; historique — 7 visites" width="720" height="1314"></div><p class="cap" style="text-align:center">Profil → Clients et remises · données démo</p></div>
         <div>
-          <span class="lbl">Réservations et clients</span>
+          <span class="lbl">Clients</span>
           <h3 class="big">Tout ce qui était dans le carnet — dans le téléphone.</h3>
           <ul class="list">
-          <li><svg class="ic"><use href="#cal"/></svg><div><b>Réservations par poste</b><span>Plus besoin de tout retenir : les créneaux libres sont visibles tout de suite, et la voiture retrouve son rendez-vous grâce à la photo de la plaque.</span></div></li>
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Clients avec remise</b><span class=k>5, 10, 20 % sur la main-d’œuvre — appliquée automatiquement d’après la plaque.</span></div></li>
           <li><svg class="ic"><use href="#box"/></svg><div><b>Historique du véhicule</b><span>Ce qui a été fait la dernière fois et ce que le client a reporté — pour le lui rappeler et le vendre.</span></div></li>
           </ul>
@@ -458,7 +456,6 @@ html[lang="de"] h1 .u{white-space:nowrap}
         <ul class="checks">
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Ajout par e-mail</b><br><span style="font-weight:500;color:#C9C4BB">Il se connecte sur son propre téléphone et voit ses voitures et ce qu’il gagne.</span></div></li>
           <li><svg class="ic"><use href="#eye"/></svg><div><b>Le contrôle à l’aide, le devis à vous</b><br><span style="font-weight:500;color:#C9C4BB">Il vous transmet le contrôle, vous établissez le devis pour le client.</span></div></li>
-          <li><svg class="ic"><use href="#coin"/></svg><div><b>Un salaire sans calculette ni disputes</b><br><span style="font-weight:500;color:#C9C4BB">Fixe plus un pourcentage de la main-d’œuvre et de la marge, acomptes et versements — visibles pour les deux.</span></div></li>
         </ul>
       </div>
       <div>
@@ -490,7 +487,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
       <div class="how3">
         <div><em>01</em><b>Installez mech.vin</b><span>Depuis Google Play sur Android. Pas de compte — « Créer ». Envie de voir d’abord — « Voir la démo ».</span><div class="phone"><img loading="lazy" src="../img/fr/phone-login.jpg" alt="Premier écran de mech.vin : connexion, « Créer » un compte et bouton « Voir la démo »" width="720" height="1558"></div></div>
         <div><em>02</em><b>Créez un compte</b><span>E-mail et mot de passe, puis votre garage dans l’annuaire et qui y travaille : vous seul ou avec des mécaniciens.</span><div class="slice"><img loading="lazy" src="../img/fr/crop-signup.jpg" alt="Inscription, étape 2 : nom de l’atelier, ville, adresse, nom, téléphone, « Je travaille seul » ou « J’ai des mécaniciens »" width="720" height="1234"></div></div>
-        <div><em>03</em><b>Photographiez la voiture</b><span>La plaque est reconnue, le client et la remise se remplissent — vous pouvez lancer le contrôle.</span><div class="slice dup"><img loading="lazy" src="../img/fr/crop-intake.jpg" alt="Réception : voiture retrouvée par la plaque, rendez-vous et client avec remise" width="720" height="488"></div></div>
+        <div><em>03</em><b>Photographiez la voiture</b><span>La plaque est reconnue, le client et la remise se remplissent — vous pouvez lancer le contrôle.</span></div>
       </div>
       <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Disponible sur Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">Android · Google Play</span></div>
     </div>

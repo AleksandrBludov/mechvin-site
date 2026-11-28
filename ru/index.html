@@ -310,6 +310,8 @@ a.btn[href*="play.google.com"]:hover{background:#116A33}
 html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
+.clients-shot{max-width:380px;margin:0 auto}
+.st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
   .wr .slice,.slice.max{justify-self:center;width:100%;max-width:360px}
@@ -410,17 +412,14 @@ html[lang="de"] h1 .u{white-space:nowrap}
           <div class="st-t"><h3>Принял авто</h3><p>Сфотографировали — номер распознан, клиент и его скидка подставились сами. Если авто записано — запись тоже.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Не переписываете номер и не ищете клиента в телефоне.</p></div>
           <div class="slice max"><img loading="lazy" src="../img/ru/crop-intake.jpg" alt="Приёмка: Volkswagen Passat, запись в 13:00 найдена по номеру, клиент со скидкой −10%" width="720" height="488"></div>
         </li>
-        <li class="st"><span class="num">02</span>
+        <li class="st noshot"><span class="num">02</span>
           <div class="st-t"><h3>Осмотрел</h3><p>Фото и голосовые замечания — по узлам, в карточке этого авто. Без набора текста.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Руки в масле — не помеха: сфотографировали и сказали.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/ru/crop-point.jpg" alt="Передние колодки: фото, статус «Нужна замена», голосовое замечание 0:08" width="720" height="833"></div>
         </li>
-        <li class="st"><span class="num">03</span>
+        <li class="st noshot"><span class="num">03</span>
           <div class="st-t"><h3>Составил смету</h3><p>Работы — из вашего прайса, для легковой или внедорожника. Запчасти — с вашей ценой и закупкой, которую клиент не видит.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Ничего не забыто, цена не из головы — и видна ваша наценка.</p></div>
-          <div class="slice max dup"><img loading="lazy" src="../img/ru/crop-estimate.jpg" alt="Смета: работы из прайса и запчасти с ценой и закупкой" width="720" height="1079"></div>
         </li>
-        <li class="st"><span class="num">04</span>
+        <li class="st noshot"><span class="num">04</span>
           <div class="st-t"><h3>Отправил клиенту</h3><p>Ссылка — в Viber, Telegram или WhatsApp. Клиент видит фото дефектов, отмечает, что делать, и согласовывает.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Не нужно объяснять по телефону — и есть подтверждение, что клиент согласовал.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/ru/crop-client.jpg" alt="Страница клиента: смета от мастерской на Volkswagen Golf, фото дефекта, замечание механика, работы с галочками и кнопка согласования" width="720" height="1783"></div>
         </li>
         <li class="agreed"><hr><span class="pill-ok"><svg class="ic"><use href="#okc"/></svg>Клиент согласовал</span><hr></li>
         <li class="st band st5"><span class="num">05</span>
@@ -436,12 +435,11 @@ html[lang="de"] h1 .u{white-space:nowrap}
     <div class="wrap">
       <div class="sec-h"><span class="lbl">Возможности</span><h2 id="h-f">Что ещё есть в приложении.</h2></div>
       <div class="feat">
-        <div><div class="phone"><img loading="lazy" src="../img/ru/phone-sched.jpg" alt="Запись: 5 авто на субботу, колонки постов, записи блоками по времени, свободные окна" width="720" height="1558"></div><p class="cap" style="text-align:center">Вкладка «Запись» · демо-данные</p></div>
+        <div><div class="slice clients-shot"><img loading="lazy" src="../img/ru/crop-clients.jpg" alt="Карточка клиента: скидка 10% на работы и услуги подставится сама, как только приедет его авто; история — 7 визитов" width="720" height="1358"></div><p class="cap" style="text-align:center">Профиль → Клиенты и скидки · демо-данные</p></div>
         <div>
-          <span class="lbl">Запись и клиенты</span>
+          <span class="lbl">Клиенты</span>
           <h3 class="big">Всё, что было в тетради, — в телефоне.</h3>
           <ul class="list">
-          <li><svg class="ic"><use href="#cal"/></svg><div><b>Запись по постам</b><span>Не держите запись в голове: свободные окна видно сразу, а авто находит свою запись по фото номера.</span></div></li>
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Клиенты со скидкой</b><span class=k>5, 10, 20% на работы — подставляется сама по номеру авто.</span></div></li>
           <li><svg class="ic"><use href="#box"/></svg><div><b>История авто</b><span>Что делали в прошлый раз и что клиент отложил — можно напомнить и продать.</span></div></li>
           </ul>
@@ -458,7 +456,6 @@ html[lang="de"] h1 .u{white-space:nowrap}
         <ul class="checks">
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Добавляете по почте</b><br><span style="font-weight:500;color:#C9C4BB">Он входит со своего телефона и видит свои авто и заработок.</span></div></li>
           <li><svg class="ic"><use href="#eye"/></svg><div><b>Осмотр — помощник, смета — вы</b><br><span style="font-weight:500;color:#C9C4BB">Он передаёт вам осмотр, вы составляете смету клиенту.</span></div></li>
-          <li><svg class="ic"><use href="#coin"/></svg><div><b>Зарплата без калькулятора и споров</b><br><span style="font-weight:500;color:#C9C4BB">Ставка плюс процент от работ и наценки, авансы и выплаты — видно обоим.</span></div></li>
         </ul>
       </div>
       <div>
@@ -490,7 +487,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
       <div class="how3">
         <div><em>01</em><b>Установите mech.vin</b><span>Из Google Play на Android. Нет аккаунта — «Создать». Хотите сначала посмотреть — «Посмотреть демо».</span><div class="phone"><img loading="lazy" src="../img/ru/phone-login.jpg" alt="Первый экран mech.vin: вход, «Создать» аккаунт и кнопка «Посмотреть демо»" width="720" height="1558"></div></div>
         <div><em>02</em><b>Создайте аккаунт</b><span>Почта и пароль, дальше — ваше СТО из справочника и кто работает: сами или с механиками.</span><div class="slice"><img loading="lazy" src="../img/ru/crop-signup.jpg" alt="Регистрация, шаг 2: название СТО, город, адрес, имя, телефон, «Работаю сам» или «Есть механики»" width="720" height="1234"></div></div>
-        <div><em>03</em><b>Сфотографируйте авто</b><span>Номер распознаётся, клиент и скидка подставляются — можно осматривать.</span><div class="slice dup"><img loading="lazy" src="../img/ru/crop-intake.jpg" alt="Приёмка: авто найдено по номеру, запись и клиент со скидкой" width="720" height="488"></div></div>
+        <div><em>03</em><b>Сфотографируйте авто</b><span>Номер распознаётся, клиент и скидка подставляются — можно осматривать.</span></div>
       </div>
       <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Скачать в Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">Android · Google Play</span></div>
     </div>

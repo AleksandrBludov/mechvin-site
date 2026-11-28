@@ -37,6 +37,8 @@ style = style.replace('</style>', '''
 html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
+.clients-shot{max-width:380px;margin:0 auto}
+.st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
   .wr .slice,.slice.max{justify-self:center;width:100%;max-width:360px}
@@ -128,11 +130,12 @@ def build(l):
                     for (w, h3, win, alt), n in zip(T['why'], ['crop-agree', 'crop-send', 'crop-estimate', 'crop-sched', 'crop-money', 'crop-salary']))
     steps = []
     for k, ((h3, d, win, alt), n) in enumerate(zip(T['steps'], ['crop-intake', 'crop-point', 'crop-estimate', 'crop-client', 'crop-profit'])):
-        steps.append(f'<li class="st{" band st5" if k == 4 else ""}"><span class="num">0{k + 1}</span>\n          <div class="st-t"><h3>{h3}</h3><p>{d}</p><p class="win">{ic("okc")}{win}</p></div>\n          <div class="slice max{" dup" if k == 2 else ""}">{img(n, alt)}</div>\n        </li>')
+        shot = f'\n          <div class="slice max">{img(n, alt)}</div>' if k in (0, 4) else ''
+        steps.append(f'<li class="st{" band st5" if k == 4 else ""}{"" if shot else " noshot"}"><span class="num">0{k + 1}</span>\n          <div class="st-t"><h3>{h3}</h3><p>{d}</p><p class="win">{ic("okc")}{win}</p></div>{shot}\n        </li>')
         if k == 3: steps.append(f'<li class="agreed"><hr><span class="pill-ok">{ic("okc")}{T["agreed"]}</span><hr></li>')
     def ul(items, icons):
         return '\n'.join(f'          <li>{ic(i)}<div><b>{b}</b><span{" class=k" if re.search(r"\d", s) else ""}>{s}</span></div></li>' for (b, s), i in zip(items, icons))
-    checks = '\n'.join(f'          <li>{ic(i)}<div><b>{b}</b><br><span style="font-weight:500;color:#C9C4BB">{s}</span></div></li>' for (b, s), i in zip(T['own'], ['usr', 'eye', 'coin']))
+    checks = '\n'.join(f'          <li>{ic(i)}<div><b>{b}</b><br><span style="font-weight:500;color:#C9C4BB">{s}</span></div></li>' for (b, s), i in zip(T['own'][:2], ['usr', 'eye']))
     st = T['start']
     faq = '\n'.join(f'          <details name="faq"{" open" if k == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for k, (q, a) in enumerate(faq_items))
     foot_langs = ''.join(f'<a href="{root}{"" if x == "uk" else x + "/"}" hreflang="{S[x]["html_lang"]}" lang="{S[x]["html_lang"]}"{" aria-current=\"page\"" if x == l else ""}>{S[x]["name"]}</a>' for x in LANGS)
@@ -206,12 +209,12 @@ def build(l):
     <div class="wrap">
       <div class="sec-h"><span class="lbl">{T['f_lbl']}</span><h2 id="h-f">{T['f_h2']}</h2></div>
       <div class="feat">
-        <div><div class="phone">{img('phone-sched', T['rec_alt'])}</div><p class="cap" style="text-align:center">{T['rec_cap']}</p></div>
+        <div><div class="slice clients-shot">{img('crop-clients', T['rec_alt'])}</div><p class="cap" style="text-align:center">{T['rec_cap']}</p></div>
         <div>
           <span class="lbl">{T['rec_lbl']}</span>
           <h3 class="big">{T['rec_h3']}</h3>
           <ul class="list">
-{ul(T['rec'], ['cal', 'usr', 'box'])}
+{ul(T['rec'][1:], ['usr', 'box'])}
           </ul>
         </div>
       </div>
@@ -254,7 +257,7 @@ def build(l):
       <div class="how3">
         <div><em>01</em><b>{st[0][0]}</b><span>{st[0][1]}</span><div class="phone">{img('phone-login', st[0][2])}</div></div>
         <div><em>02</em><b>{st[1][0]}</b><span>{st[1][1]}</span><div class="slice">{img('crop-signup', st[1][2])}</div></div>
-        <div><em>03</em><b>{st[2][0]}</b><span>{st[2][1]}</span><div class="slice dup">{img('crop-intake', st[2][2])}</div></div>
+        <div><em>03</em><b>{st[2][0]}</b><span>{st[2][1]}</span></div>
       </div>
       <div class="row">{cta()}<span class="small">{T['small2']}</span></div>
     </div>

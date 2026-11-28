@@ -310,6 +310,8 @@ a.btn[href*="play.google.com"]:hover{background:#116A33}
 html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
+.clients-shot{max-width:380px;margin:0 auto}
+.st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
   .wr .slice,.slice.max{justify-self:center;width:100%;max-width:360px}
@@ -410,17 +412,14 @@ html[lang="de"] h1 .u{white-space:nowrap}
           <div class="st-t"><h3>Přijal auto</h3><p>Vyfotíte — SPZ se rozpozná, zákazník a jeho sleva se doplní samy. Pokud je auto objednané, doplní se i objednávka.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Nepřepisujete SPZ a nehledáte zákazníka v telefonu.</p></div>
           <div class="slice max"><img loading="lazy" src="../img/cs/crop-intake.jpg" alt="Příjem: Volkswagen Passat, objednávka na 13:00 nalezena podle SPZ, zákazník se slevou −10 %" width="720" height="488"></div>
         </li>
-        <li class="st"><span class="num">02</span>
+        <li class="st noshot"><span class="num">02</span>
           <div class="st-t"><h3>Prohlédl</h3><p>Fotky a hlasové poznámky — podle dílů, v kartě tohoto auta. Bez psaní.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Ruce od oleje nevadí: vyfotíte a řeknete.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/cs/crop-point.jpg" alt="Přední destičky: fotka, stav „Nutná výměna“, hlasová poznámka 0:08" width="720" height="833"></div>
         </li>
-        <li class="st"><span class="num">03</span>
+        <li class="st noshot"><span class="num">03</span>
           <div class="st-t"><h3>Sestavil rozpočet</h3><p>Práce z vašeho ceníku, pro osobní auto nebo SUV. Díly — s vaší cenou a nákupní cenou, kterou zákazník nevidí.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Nic se nezapomene, cena není z hlavy — a vidíte svou přirážku.</p></div>
-          <div class="slice max dup"><img loading="lazy" src="../img/cs/crop-estimate.jpg" alt="Rozpočet: práce z ceníku a díly s cenou a nákupní cenou" width="720" height="1079"></div>
         </li>
-        <li class="st"><span class="num">04</span>
+        <li class="st noshot"><span class="num">04</span>
           <div class="st-t"><h3>Poslal zákazníkovi</h3><p>Odkaz ve Viberu, Telegramu nebo WhatsAppu. Zákazník vidí fotky závad, označí, co udělat, a schválí.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Nemusíte nic vysvětlovat po telefonu — a máte potvrzení, že zákazník schválil.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/cs/crop-client.jpg" alt="Stránka zákazníka: rozpočet od servisu na Volkswagen Golf, fotka závady, poznámka mechanika, práce se zaškrtávátky a tlačítko schválení" width="720" height="1743"></div>
         </li>
         <li class="agreed"><hr><span class="pill-ok"><svg class="ic"><use href="#okc"/></svg>Zákazník schválil</span><hr></li>
         <li class="st band st5"><span class="num">05</span>
@@ -436,12 +435,11 @@ html[lang="de"] h1 .u{white-space:nowrap}
     <div class="wrap">
       <div class="sec-h"><span class="lbl">Funkce</span><h2 id="h-f">Co dalšího aplikace umí.</h2></div>
       <div class="feat">
-        <div><div class="phone"><img loading="lazy" src="../img/cs/phone-sched.jpg" alt="Objednávky: 5 aut v sobotu, sloupec pro každé stání, objednávky jako časové bloky, volné termíny" width="720" height="1558"></div><p class="cap" style="text-align:center">Záložka „Objednávky“ · demo data</p></div>
+        <div><div class="slice clients-shot"><img loading="lazy" src="../img/cs/crop-clients.jpg" alt="Karta zákazníka: sleva 10 % na práci a služby se použije sama, jakmile auto přijede; historie — 7 návštěv" width="720" height="1314"></div><p class="cap" style="text-align:center">Profil → Zákazníci a slevy · demo data</p></div>
         <div>
-          <span class="lbl">Objednávky a zákazníci</span>
+          <span class="lbl">Zákazníci</span>
           <h3 class="big">Všechno, co bylo v sešitu — teď v telefonu.</h3>
           <ul class="list">
-          <li><svg class="ic"><use href="#cal"/></svg><div><b>Objednávky podle stání</b><span>Nedržíte objednávky v hlavě: volné termíny vidíte hned a auto si najde objednávku podle fotky SPZ.</span></div></li>
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Zákazníci se slevou</b><span class=k>5, 10, 20 % na práci — doplní se sama podle SPZ.</span></div></li>
           <li><svg class="ic"><use href="#box"/></svg><div><b>Historie auta</b><span>Co se dělalo minule a co zákazník odložil — můžete připomenout a prodat.</span></div></li>
           </ul>
@@ -458,7 +456,6 @@ html[lang="de"] h1 .u{white-space:nowrap}
         <ul class="checks">
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Přidáte ho e-mailem</b><br><span style="font-weight:500;color:#C9C4BB">Přihlásí se ve svém telefonu a vidí svá auta a výdělek.</span></div></li>
           <li><svg class="ic"><use href="#eye"/></svg><div><b>Prohlídka — pomocník, rozpočet — vy</b><br><span style="font-weight:500;color:#C9C4BB">Předá vám prohlídku, vy sestavíte rozpočet pro zákazníka.</span></div></li>
-          <li><svg class="ic"><use href="#coin"/></svg><div><b>Mzda bez kalkulačky a sporů</b><br><span style="font-weight:500;color:#C9C4BB">Sazba plus procento z prací a přirážky, zálohy a výplaty — vidí to oba.</span></div></li>
         </ul>
       </div>
       <div>
@@ -490,7 +487,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
       <div class="how3">
         <div><em>01</em><b>Nainstalujte mech.vin</b><span>Z Google Play na Android. Nemáte účet — „Vytvořit“. Chcete se nejdřív podívat — „Zobrazit demo“.</span><div class="phone"><img loading="lazy" src="../img/cs/phone-login.jpg" alt="První obrazovka mech.vin: přihlášení, „Vytvořit“ účet a tlačítko „Zobrazit demo“" width="720" height="1558"></div></div>
         <div><em>02</em><b>Vytvořte účet</b><span>E-mail a heslo, pak váš servis z adresáře a kdo pracuje: sami, nebo s mechaniky.</span><div class="slice"><img loading="lazy" src="../img/cs/crop-signup.jpg" alt="Registrace, krok 2: název servisu, město, adresa, jméno, telefon, „Pracuji sám“ nebo „Mám mechaniky“" width="720" height="1234"></div></div>
-        <div><em>03</em><b>Vyfoťte auto</b><span>SPZ se rozpozná, zákazník a sleva se doplní — můžete prohlížet.</span><div class="slice dup"><img loading="lazy" src="../img/cs/crop-intake.jpg" alt="Příjem: auto nalezeno podle SPZ, objednávka a zákazník se slevou" width="720" height="488"></div></div>
+        <div><em>03</em><b>Vyfoťte auto</b><span>SPZ se rozpozná, zákazník a sleva se doplní — můžete prohlížet.</span></div>
       </div>
       <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Stáhnout z Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">Android · Google Play</span></div>
     </div>

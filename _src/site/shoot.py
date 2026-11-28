@@ -126,6 +126,12 @@ async def main():
         await pg.click('nav a >> nth=3'); await pg.wait_for_timeout(900)
         await full('phone-prices')
 
+        # 9. Клієнти і знижки: картка клієнта зі знижкою й історією
+        await pg.click('nav a >> nth=4'); await pg.wait_for_timeout(900)
+        await pg.locator('main .row').nth(1).click(); await pg.wait_for_timeout(900)
+        await pg.locator('main .list button.row').nth(1).click(); await pg.wait_for_timeout(900)
+        await crop('crop-clients', '.sheet .sheet-h', '.sheet button.link-btn', h=1000, pt=0)
+
         print(LANG, 'errors:', errs[:3])
         await b.close()
 

@@ -310,6 +310,8 @@ a.btn[href*="play.google.com"]:hover{background:#116A33}
 html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
+.clients-shot{max-width:380px;margin:0 auto}
+.st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
   .wr .slice,.slice.max{justify-self:center;width:100%;max-width:360px}
@@ -410,17 +412,14 @@ html[lang="de"] h1 .u{white-space:nowrap}
           <div class="st-t"><h3>Fahrzeug angenommen</h3><p>Foto machen — das Kennzeichen wird erkannt, Kunde und Rabatt werden automatisch eingetragen. Ist das Auto angemeldet, auch der Termin.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Kein Abtippen des Kennzeichens, keine Kundensuche im Handy.</p></div>
           <div class="slice max"><img loading="lazy" src="../img/de/crop-intake.jpg" alt="Annahme: Volkswagen Passat, Termin um 13:00 über das Kennzeichen gefunden, Kunde mit −10 % Rabatt" width="720" height="519"></div>
         </li>
-        <li class="st"><span class="num">02</span>
+        <li class="st noshot"><span class="num">02</span>
           <div class="st-t"><h3>Geprüft</h3><p>Fotos und Sprachnotizen — nach Baugruppen, in der Karte dieses Autos. Ohne Tippen.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Ölige Hände sind kein Problem: Foto machen und einsprechen.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/de/crop-point.jpg" alt="Bremsbeläge vorne: Foto, Status „Austausch nötig“, Sprachnotiz 0:08" width="720" height="833"></div>
         </li>
-        <li class="st"><span class="num">03</span>
+        <li class="st noshot"><span class="num">03</span>
           <div class="st-t"><h3>Kostenvoranschlag erstellt</h3><p>Arbeiten kommen aus Ihrer Preisliste, für Pkw oder SUV. Teile — mit Ihrem Preis und Einkaufspreis, den der Kunde nicht sieht.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Nichts vergessen, kein Preis aus dem Kopf — und Ihr Aufschlag ist sichtbar.</p></div>
-          <div class="slice max dup"><img loading="lazy" src="../img/de/crop-estimate.jpg" alt="Kostenvoranschlag: Arbeiten aus der Preisliste und Teile mit Preis und Einkaufspreis" width="720" height="1041"></div>
         </li>
-        <li class="st"><span class="num">04</span>
+        <li class="st noshot"><span class="num">04</span>
           <div class="st-t"><h3>An den Kunden gesendet</h3><p>Ein Link per Viber, Telegram oder WhatsApp. Der Kunde sieht die Fotos der Mängel, hakt ab, was gemacht wird, und gibt frei.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Keine Erklärungen am Telefon — und ein Nachweis, dass der Kunde freigegeben hat.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/de/crop-client.jpg" alt="Kundenseite: Kostenvoranschlag der Werkstatt für einen Volkswagen Golf, Foto des Mangels, Notiz des Mechanikers, Arbeiten zum Abhaken und Freigabe-Schaltfläche" width="720" height="1743"></div>
         </li>
         <li class="agreed"><hr><span class="pill-ok"><svg class="ic"><use href="#okc"/></svg>Kunde hat freigegeben</span><hr></li>
         <li class="st band st5"><span class="num">05</span>
@@ -436,12 +435,11 @@ html[lang="de"] h1 .u{white-space:nowrap}
     <div class="wrap">
       <div class="sec-h"><span class="lbl">Funktionen</span><h2 id="h-f">Was die App noch kann.</h2></div>
       <div class="feat">
-        <div><div class="phone"><img loading="lazy" src="../img/de/phone-sched.jpg" alt="Termine: 5 Autos am Samstag, eine Spalte je Arbeitsplatz, Termine als Zeitblöcke, freie Zeiten" width="720" height="1558"></div><p class="cap" style="text-align:center">Tab „Termine“ · Demodaten</p></div>
+        <div><div class="slice clients-shot"><img loading="lazy" src="../img/de/crop-clients.jpg" alt="Kundenkarte: 10 % Rabatt auf Arbeit und Leistungen, automatisch angewendet, wenn das Auto kommt; Verlauf — 7 Besuche" width="720" height="1314"></div><p class="cap" style="text-align:center">Profil → Kunden und Rabatte · Demodaten</p></div>
         <div>
-          <span class="lbl">Termine und Kunden</span>
+          <span class="lbl">Kunden</span>
           <h3 class="big">Alles, was im Notizbuch stand — jetzt im Handy.</h3>
           <ul class="list">
-          <li><svg class="ic"><use href="#cal"/></svg><div><b>Termine nach Arbeitsplatz</b><span>Termine nicht mehr im Kopf behalten: Freie Zeiten sehen Sie sofort, und das Auto findet seinen Termin über das Foto des Kennzeichens.</span></div></li>
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Kunden mit Rabatt</b><span class=k>5, 10, 20 % auf die Arbeit — wird über das Kennzeichen automatisch eingetragen.</span></div></li>
           <li><svg class="ic"><use href="#box"/></svg><div><b>Fahrzeughistorie</b><span>Was beim letzten Mal gemacht wurde und was der Kunde verschoben hat — zum Erinnern und Verkaufen.</span></div></li>
           </ul>
@@ -458,7 +456,6 @@ html[lang="de"] h1 .u{white-space:nowrap}
         <ul class="checks">
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Per E-Mail hinzufügen</b><br><span style="font-weight:500;color:#C9C4BB">Er meldet sich auf seinem eigenen Handy an und sieht seine Autos und seinen Verdienst.</span></div></li>
           <li><svg class="ic"><use href="#eye"/></svg><div><b>Der Helfer prüft, Sie kalkulieren</b><br><span style="font-weight:500;color:#C9C4BB">Er übergibt Ihnen die Prüfung, Sie erstellen den Kostenvoranschlag für den Kunden.</span></div></li>
-          <li><svg class="ic"><use href="#coin"/></svg><div><b>Lohn ohne Taschenrechner und Streit</b><br><span style="font-weight:500;color:#C9C4BB">Fixum plus Prozentsatz von Arbeit und Aufschlag, Vorschüsse und Auszahlungen — für beide sichtbar.</span></div></li>
         </ul>
       </div>
       <div>
@@ -490,7 +487,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
       <div class="how3">
         <div><em>01</em><b>mech.vin installieren</b><span>Aus Google Play auf Android. Kein Konto — „Registrieren“. Erst ansehen — „Demo ansehen“.</span><div class="phone"><img loading="lazy" src="../img/de/phone-login.jpg" alt="Startbildschirm von mech.vin: Anmeldung, „Registrieren“ und die Schaltfläche „Demo ansehen“" width="720" height="1558"></div></div>
         <div><em>02</em><b>Konto anlegen</b><span>E-Mail und Passwort, dann Ihre Werkstatt aus dem Verzeichnis und wer arbeitet: allein oder mit Mechanikern.</span><div class="slice"><img loading="lazy" src="../img/de/crop-signup.jpg" alt="Registrierung, Schritt 2: Name der Werkstatt, Stadt, Adresse, Name, Telefon, „Ich arbeite allein“ oder „Mit Mechanikern“" width="720" height="1234"></div></div>
-        <div><em>03</em><b>Auto fotografieren</b><span>Das Kennzeichen wird erkannt, Kunde und Rabatt werden eingetragen — die Prüfung kann beginnen.</span><div class="slice dup"><img loading="lazy" src="../img/de/crop-intake.jpg" alt="Annahme: Auto über das Kennzeichen gefunden, Termin und Kunde mit Rabatt" width="720" height="519"></div></div>
+        <div><em>03</em><b>Auto fotografieren</b><span>Das Kennzeichen wird erkannt, Kunde und Rabatt werden eingetragen — die Prüfung kann beginnen.</span></div>
       </div>
       <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Bei Google Play laden <svg class="ic"><use href="#arr"/></svg></a><span class="small">Android · Google Play</span></div>
     </div>

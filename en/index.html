@@ -310,6 +310,8 @@ a.btn[href*="play.google.com"]:hover{background:#116A33}
 html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
+.clients-shot{max-width:380px;margin:0 auto}
+.st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
   .wr .slice,.slice.max{justify-self:center;width:100%;max-width:360px}
@@ -410,17 +412,14 @@ html[lang="de"] h1 .u{white-space:nowrap}
           <div class="st-t"><h3>Checked in the car</h3><p>Snap a photo — the plate is recognised, the customer and their discount fill in by themselves. If the car is booked, the booking does too.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>No retyping the plate, no searching for the customer in your phone.</p></div>
           <div class="slice max"><img loading="lazy" src="../img/en/crop-intake.jpg" alt="Check-in: Volkswagen Passat, 13:00 booking found by plate, customer with a −10% discount" width="720" height="488"></div>
         </li>
-        <li class="st"><span class="num">02</span>
+        <li class="st noshot"><span class="num">02</span>
           <div class="st-t"><h3>Inspected</h3><p>Photos and voice notes — by component, on this car’s card. No typing.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Oily hands are no problem: snap it and say it.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/en/crop-point.jpg" alt="Front pads: photo, “Needs replacement” status, 0:08 voice note" width="720" height="833"></div>
         </li>
-        <li class="st"><span class="num">03</span>
+        <li class="st noshot"><span class="num">03</span>
           <div class="st-t"><h3>Built the estimate</h3><p>Jobs come from your price list, for a car or an SUV. Parts — with your price and your purchase cost, which the customer doesn’t see.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Nothing forgotten, no guessed prices — and you see your markup.</p></div>
-          <div class="slice max dup"><img loading="lazy" src="../img/en/crop-estimate.jpg" alt="Estimate: jobs from the price list and parts with price and purchase cost" width="720" height="1041"></div>
         </li>
-        <li class="st"><span class="num">04</span>
+        <li class="st noshot"><span class="num">04</span>
           <div class="st-t"><h3>Sent it to the customer</h3><p>A link in Viber, Telegram or WhatsApp. The customer sees the photos of the faults, ticks what to do and approves.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>No explaining over the phone — and proof that the customer approved.</p></div>
-          <div class="slice max"><img loading="lazy" src="../img/en/crop-client.jpg" alt="Customer page: estimate from the workshop for a Volkswagen Golf, photo of the fault, mechanic’s note, jobs with tick boxes and the approve button" width="720" height="1652"></div>
         </li>
         <li class="agreed"><hr><span class="pill-ok"><svg class="ic"><use href="#okc"/></svg>Customer approved</span><hr></li>
         <li class="st band st5"><span class="num">05</span>
@@ -436,12 +435,11 @@ html[lang="de"] h1 .u{white-space:nowrap}
     <div class="wrap">
       <div class="sec-h"><span class="lbl">Features</span><h2 id="h-f">What else the app does.</h2></div>
       <div class="feat">
-        <div><div class="phone"><img loading="lazy" src="../img/en/phone-sched.jpg" alt="Bookings: 5 cars on Saturday, a column per bay, bookings as time blocks, free slots" width="720" height="1558"></div><p class="cap" style="text-align:center">“Bookings” tab · demo data</p></div>
+        <div><div class="slice clients-shot"><img loading="lazy" src="../img/en/crop-clients.jpg" alt="Customer card: a 10% discount on labour and services applied automatically when their car arrives; history — 7 visits" width="720" height="1314"></div><p class="cap" style="text-align:center">Profile → Customers and discounts · demo data</p></div>
         <div>
-          <span class="lbl">Bookings and customers</span>
+          <span class="lbl">Customers</span>
           <h3 class="big">Everything that was in your notebook — on your phone.</h3>
           <ul class="list">
-          <li><svg class="ic"><use href="#cal"/></svg><div><b>Bookings by bay</b><span>Stop keeping bookings in your head: free slots are visible at once, and the car finds its booking from a photo of the plate.</span></div></li>
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Customers with discounts</b><span class=k>5, 10, 20% on labour — applied automatically by the plate.</span></div></li>
           <li><svg class="ic"><use href="#box"/></svg><div><b>Vehicle history</b><span>What was done last time and what the customer postponed — so you can remind them and sell it.</span></div></li>
           </ul>
@@ -458,7 +456,6 @@ html[lang="de"] h1 .u{white-space:nowrap}
         <ul class="checks">
           <li><svg class="ic"><use href="#usr"/></svg><div><b>Add them by email</b><br><span style="font-weight:500;color:#C9C4BB">They sign in on their own phone and see their cars and earnings.</span></div></li>
           <li><svg class="ic"><use href="#eye"/></svg><div><b>Your helper inspects, you price</b><br><span style="font-weight:500;color:#C9C4BB">They pass the inspection to you, you build the estimate for the customer.</span></div></li>
-          <li><svg class="ic"><use href="#coin"/></svg><div><b>Pay without a calculator or arguments</b><br><span style="font-weight:500;color:#C9C4BB">Fixed rate plus a percentage of labour and markup, advances and payouts — visible to both of you.</span></div></li>
         </ul>
       </div>
       <div>
@@ -490,7 +487,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
       <div class="how3">
         <div><em>01</em><b>Install mech.vin</b><span>From Google Play on Android. No account — tap “Sign up”. Want to look first — tap “View demo”.</span><div class="phone"><img loading="lazy" src="../img/en/phone-login.jpg" alt="mech.vin start screen: sign in, “Sign up” and the “View demo” button" width="720" height="1558"></div></div>
         <div><em>02</em><b>Create an account</b><span>Email and password, then your workshop from the directory and who works there: just you or with mechanics.</span><div class="slice"><img loading="lazy" src="../img/en/crop-signup.jpg" alt="Sign-up, step 2: workshop name, city, address, name, phone, “I work alone” or “I have mechanics”" width="720" height="1234"></div></div>
-        <div><em>03</em><b>Snap a car</b><span>The plate is recognised, the customer and discount fill in — you can start the inspection.</span><div class="slice dup"><img loading="lazy" src="../img/en/crop-intake.jpg" alt="Check-in: car found by plate, booking and customer with a discount" width="720" height="488"></div></div>
+        <div><em>03</em><b>Snap a car</b><span>The plate is recognised, the customer and discount fill in — you can start the inspection.</span></div>
       </div>
       <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Get it on Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">Android · Google Play</span></div>
     </div>
