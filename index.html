@@ -112,7 +112,6 @@ button{font-family:inherit;color:inherit}
 .was{display:flex;gap:8px;align-items:center;font-weight:800;color:#8B2E2E;font-size:clamp(14px,1.3vw,17px)}
 .was s{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#C0392B}
 .was .ic{width:18px;height:18px;stroke:#C0392B}
-#start .flow{grid-template-rows:auto minmax(0,1fr) auto}
 .win{display:flex;gap:8px;align-items:flex-start;font-weight:700;color:#1E6B33;font-size:clamp(14px,1.25vw,16px);line-height:1.35}
 .win .ic{width:20px;height:20px;flex:none;margin-top:1px}
 
@@ -177,7 +176,7 @@ button{font-family:inherit;color:inherit}
   .pane{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;align-items:stretch}
   .num{display:none}
   .pane .t{gap:8px}
-  .pane .t .hide-m{display:none}
+  .pane .t .hide-m,.pane .step-nav{display:none}
   .list{gap:8px}.list b{font-size:15px}.list span{font-size:13.5px}.list .ic{width:22px;height:22px}
   .how3{grid-template-columns:1fr;gap:8px}
   .how3 div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:12px 14px}
@@ -267,7 +266,7 @@ button{font-family:inherit;color:inherit}
       <div class="panes">
         <div class="pane" data-pane role="tabpanel">
           <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>«Мені цього не казали»</s></p><h3>Клієнт бачить фото дефекту й сам відмічає, що робити.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>Погодження зберігається з датою й часом — суперечку закриває один екран.</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
-          <div class="shot"><img class="crop" loading="lazy" src="img/crop-client.jpg" alt="Сторінка клієнта: кошторис на Volkswagen Golf, фото дефекту, зауваження механіка, позиції з галочками" width="720" height="1370"></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-agree.jpg" alt="Сторінка клієнта: фото дефекту, зауваження механіка, позиції з галочками, кнопка «Погодити вибране · 3 150 ₴» і підпис «Погодження збережеться з датою й часом»" width="720" height="1431"></div>
         </div>
         <div class="pane" data-pane role="tabpanel" hidden>
           <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>Пояснення по телефону</s></p><h3>Надіслали посилання — клієнт усе бачить сам.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>Фото, роботи й ціни — у клієнта на телефоні. Ви в цей час працюєте.</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
@@ -279,11 +278,11 @@ button{font-family:inherit;color:inherit}
         </div>
         <div class="pane" data-pane role="tabpanel" hidden>
           <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>Зошит, листочки, записи у Viber</s></p><h3>Запис по постах — в одному місці.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>Вільні вікна видно одразу, а авто знаходить свій запис за фото номера.</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
-          <div class="shot"><div class="phone"><img loading="lazy" src="img/phone-sched.jpg" alt="Запис: субота, 28 листопада, 5 авто; колонки Пост 1 і Пост 2, вільні вікна" width="720" height="1558"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-sched.jpg" alt="Запис на суботу, 28 листопада: 5 авто по постах 1 і 2, вільні вікна 13:30–15:00 і 14:30–19:00" width="720" height="1154"></div>
         </div>
         <div class="pane" data-pane role="tabpanel" hidden>
-          <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>«Скільки ж я заробив?»</s></p><h3>Прибуток видно ще до ремонту.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>На кожному авто: роботи + націнка − зарплата помічника. За місяць — у вкладці «Гроші».</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
-          <div class="shot"><img class="crop" loading="lazy" src="img/crop-approved.jpg" alt="Наряд Volkswagen Golf: буде прибутку 1 350 ₴ — роботи 1 500 ₴ + націнка 450 ₴ − механіку 600 ₴; клієнт погодив кошторис 3 150 ₴" width="720" height="1056"></div>
+          <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>«Скільки ж я заробив?»</s></p><h3>Прибуток за місяць — одним екраном.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>Роботи, націнка, зарплата помічника й витрати — і скільки лишилось з кожного авто.</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-money.jpg" alt="Гроші за листопад, закриті ремонти: прибуток 14 680 ₴ — націнка на запчастини 3 310 ₴, роботи й послуги 19 100 ₴, ЗП з робіт і послуг −7 130 ₴, інші витрати −600 ₴; прибуток по кожній машині" width="720" height="1265"></div>
         </div>
         <div class="pane" data-pane role="tabpanel" hidden>
           <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>Суперечки з помічником про гроші</s></p><h3>Зарплата помічника рахується сама.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>Ставка, відсоток, виплати й баланс — обом видно одні й ті самі цифри.</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
@@ -317,11 +316,11 @@ button{font-family:inherit;color:inherit}
         </div>
         <div class="pane" data-pane role="tabpanel" hidden>
           <div class="t"><div class="num">04</div><h3>Надіслав клієнту</h3><p class="d">Посилання — у Viber, Telegram чи WhatsApp. Клієнт бачить фото дефектів, відмічає, що робити, і погоджує.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Не треба пояснювати по телефону — і є підтвердження, що клієнт погодив.</p><div class="step-nav"></div></div>
-          <div class="shot"><img class="crop" loading="lazy" src="img/crop-client.jpg" alt="Сторінка клієнта: кошторис на Volkswagen Golf, фото й зауваження механіка, роботи з галочками для погодження" width="720" height="1370"></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-client.jpg" alt="Сторінка клієнта: кошторис від майстерні на Volkswagen Golf, фото дефекту, зауваження механіка, роботи з галочками й кнопка «Погодити вибране»" width="720" height="1776"></div>
         </div>
         <div class="pane" data-pane role="tabpanel" hidden>
-          <div class="t"><div class="num">05</div><h3>Побачив гроші</h3><p class="d">Роботи й націнка на запчастини мінус зарплата помічника й інші витрати — прибуток з кожного авто й за місяць.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Наприкінці місяця не гадаєте, скільки заробили.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
-          <div class="shot"><img class="crop" loading="lazy" src="img/crop-money.jpg" alt="Гроші за листопад, закриті ремонти: прибуток 14 680 ₴ — націнка на запчастини 3 310 ₴, роботи й послуги 19 100 ₴, ЗП з робіт і послуг −7 130 ₴, інші витрати −600 ₴; прибуток по кожній машині" width="720" height="1265"></div>
+          <div class="t"><div class="num">05</div><h3>Побачив гроші</h3><p class="d">Ще до ремонту видно, скільки заробите на цьому авто: роботи й націнка мінус зарплата помічника.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>За місяць — уся картина у вкладці «Гроші».</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-profit.jpg" alt="Наряд Volkswagen Golf: механік Олег Коваль, буде прибутку 1 350 ₴ — роботи 1 500 ₴ + націнка 450 ₴ − механіку 600 ₴; клієнт погодив кошторис 3 150 ₴" width="720" height="820"></div>
         </div>
       </div>
     </div>
@@ -392,7 +391,6 @@ button{font-family:inherit;color:inherit}
           <div class="shot"><img class="crop" loading="lazy" src="img/crop-intake.jpg" alt="Приймання: Volkswagen Passat, запис о 13:00 знайдено за номером, клієнт Олег Мельник зі знижкою −10%" width="720" height="471"></div>
         </div>
       </div>
-      <p class="proof"><b>Ми не продаємо теорію.</b> mech.vin — частина MECH Orbit: на цій системі мережа АвтоАтмосфера три роки веде свої СТО в Харкові й Черкасах.</p>
     </div>
   </section>
 
