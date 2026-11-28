@@ -2,209 +2,194 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>mech.vin — мобільний додаток автомеханіка</title>
 <meta name="description" content="Мобільний додаток автомеханіка, який працює на себе: прийом авто по фото, огляд голосом, кошторис клієнту посиланням, запис і гроші — в одному телефоні.">
+<meta name="theme-color" content="#F2F1EC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: прямо й по-робочому, як майстер на посту — коротко, без обіцянок, яких немає.
-   IDEA: одне авто механіка, що працює на себе: від фото до грошей у кишені.
-   PICTURE: справжні екрани застосунку (демо-дані) і фото гальм з посту.
-   COLOUR and TYPE: теплий світлий фон, графіт, сигнальний жовтий; Manrope 800/600.
-   LAYOUT: макет власника — 4 частини: перший екран, як це працює, можливості, підключення. */
-:root{color-scheme:light;--bg:#F2F1EC;--card:#fff;--ink:#141414;--mut:#6B675F;--line:#E2DFD9;--y:#FFD21F;--ysoft:#FBEFB6;--dark:#1F1F1E;--dark2:#2A2A28;--g:#1E6B33;--gsoft:#E3F1E5;--a:#7A5600}
+/* Один екран без прокрутки: 5 сторінок гортаються вбік (свайп, стрілки, клавіші ← →)
+   або перемикаються панеллю — на телефоні знизу, як у застосунку, на комп’ютері — у шапці. */
+:root{color-scheme:light;--bg:#F2F1EC;--card:#fff;--ink:#141414;--mut:#6B675F;--line:#E2DFD9;--y:#FFD21F;--ysoft:#FBEFB6;--dark:#1F1F1E;--g:#2E9E52;--head:60px;--bar:0px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  height:100dvh;overflow:hidden;display:grid;grid-template-rows:var(--head) minmax(0,1fr) auto}
 a{color:inherit}
-img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(38px,5vw,64px)}
-h2{font-size:clamp(32px,4.4vw,52px)}
-h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15}
-p{margin:0}
-.u{background:linear-gradient(var(--y),var(--y)) 0 92%/100% .14em no-repeat;padding-bottom:.04em}
-.lbl{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
-.lbl::before{content:"";width:10px;height:10px;background:var(--y)}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);line-height:1.45;max-width:36em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;background:var(--y);color:#141414;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
-.btn.dk{background:#141414;color:#fff}
-.btn.sm{min-height:42px;padding:0 16px;font-size:15px;border-radius:10px}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2A559E;outline-offset:3px}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,min(5.2vw,7.6vh),68px)}
+h2{font-size:clamp(24px,min(3.4vw,5vh),46px)}
+h3{font-size:clamp(19px,min(1.9vw,3vh),26px);line-height:1.15}
+.u{background:linear-gradient(var(--y),var(--y)) 0 92%/100% .14em no-repeat}
+.lbl{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.lbl::before{content:"";width:8px;height:8px;background:var(--y);border-radius:2px}
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;background:var(--y);color:#141414;font:800 16px/1 Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.dk{background:#141414;color:#fff}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.ghost{display:inline-flex;align-items:center;gap:6px;min-height:50px;padding:0 4px;font-weight:700;background:none;border:0;cursor:pointer;font:700 16px Manrope,sans-serif;color:var(--ink)}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid #2A559E;outline-offset:3px}
 .small{font-size:13px;color:var(--mut);line-height:1.4}
+.demo{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--mut)}
+.demo b{background:var(--ysoft);color:#7A5600;padding:2px 7px;border-radius:6px;font-size:11px;letter-spacing:.04em}
+
 /* шапка */
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none}
-.logo svg{width:28px;height:28px}
+.top{display:flex;align-items:center;gap:16px;padding:0 max(4vw,16px);border-bottom:1px solid var(--line);background:rgb(242 241 236/.92);position:relative;z-index:3}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;text-decoration:none;flex:none;cursor:pointer;background:none;border:0;padding:0}
+.logo svg{width:26px;height:26px}
 .logo i{font-style:normal;background:var(--y);padding:1px 6px 0;border-radius:4px}
-.menu{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
-.menu a{text-decoration:none;padding:8px 0}
-.menu a:hover{box-shadow:inset 0 -3px var(--y)}
-.lang{font-weight:800;font-size:14px}
-/* перший екран */
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
-.hero-t{display:flex;flex-direction:column;gap:22px}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.ghost{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 6px;font-weight:700;text-decoration:none}
-.stage{position:relative;height:clamp(460px,48vw,600px)}
-.stage .photo{position:absolute;right:0;top:8%;width:78%;height:70%;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgb(0 0 0/.45)}
-.stage .photo img{width:100%;height:100%!important;object-fit:cover}
-.phone{position:relative;border-radius:40px;background:#111;padding:30px 10px 12px;box-shadow:0 30px 60px -20px rgb(0 0 0/.45),inset 0 0 0 2px #333}
-.phone img{border-radius:22px;width:100%;height:auto}
-.phone::before{content:"";position:absolute;top:11px;left:50%;width:22%;height:10px;margin-left:-11%;border-radius:6px;background:#2b2b2b}
-.stage .phone{position:absolute;left:4%;top:0;width:min(46%,280px)}
-.chip{position:absolute;display:flex;align-items:center;gap:10px;background:var(--dark);color:#fff;border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.3;box-shadow:0 16px 30px -12px rgb(0 0 0/.5)}
+.tabs{display:flex;gap:4px;margin:0 auto}
+.tabs button{border:0;background:none;padding:8px 12px;border-radius:999px;font:700 14px Manrope,sans-serif;color:var(--mut);cursor:pointer}
+.tabs button[aria-current="page"]{background:#141414;color:#fff}
+.tabs button:hover:not([aria-current="page"]){color:var(--ink);background:#E8E6E0}
+
+/* сторінки */
+.pages{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;position:relative}
+.in{height:100%;max-width:1320px;margin:0 auto;padding:clamp(14px,3.2vh,40px) max(5vw,76px)}
+.side{position:fixed;top:50%;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgb(0 0 0/.3)}
+.side.prev{left:14px}.side.next{right:14px}
+.side.prev .ic{transform:rotate(-135deg)}.side.next .ic{transform:rotate(45deg)}
+.side[disabled]{opacity:0;pointer-events:none}
+
+/* 1. головна */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .t{display:flex;flex-direction:column;gap:clamp(12px,2.4vh,22px)}
+.lead{font-size:clamp(16px,min(1.5vw,2.4vh),19px);color:#3A3833;max-width:34em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.vis{position:relative;height:100%;min-height:0;container-type:size}
+.vis .photo{position:absolute;right:0;top:12%;width:76%;height:64%;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgb(0 0 0/.45)}
+.vis .photo img{width:100%;height:100%;object-fit:cover}
+.phone{border-radius:34px;background:#111;padding:22px 8px 9px;box-shadow:0 30px 60px -20px rgb(0 0 0/.45),inset 0 0 0 2px #333;display:inline-flex;height:100%}
+.phone img{height:100%;width:auto;border-radius:22px}
+.vis .phone{position:absolute;left:4%;top:2%;height:96%}
+.chip{position:absolute;right:4%;bottom:6%;display:flex;align-items:center;gap:10px;background:var(--dark);color:#fff;border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.3;box-shadow:0 16px 30px -12px rgb(0 0 0/.5)}
 .chip b{display:block;font-size:14px}
-.chip .ok{width:26px;height:26px;border-radius:50%;background:#2E9E52;display:grid;place-items:center;flex:none}
-.stage .chip{right:6%;bottom:4%}
-.band{background:var(--dark);color:#fff}
-.three .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:28px;padding-top:30px;padding-bottom:30px;align-items:center}
-.three .y{color:var(--y);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-.three h3{margin-top:6px}
-.step3{display:flex;gap:14px;align-items:flex-start;border-left:1px solid #444;padding-left:22px}
-.step3 b{display:block;font-size:17px}
-.step3 small{color:#C9C4BB;font-size:14px}
-.step3 .n{color:var(--y);font-size:13px;font-weight:800}
-/* як це працює */
-.sec{padding:clamp(56px,7vw,96px) 0}
-.sec-h{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
-.demo{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;align-self:flex-start;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700}
-.demo span{color:var(--mut);font-weight:700;font-size:12px;letter-spacing:.04em;padding-left:10px;border-left:1px solid var(--line)}
-.steps{position:relative;display:flex;flex-direction:column;gap:22px}
-.steps::before{content:"";position:absolute;left:21px;top:30px;bottom:30px;width:2px;background:var(--line)}
-.st{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:center}
-.num{width:44px;height:44px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-weight:800;font-size:15px;z-index:1}
-.st-t{display:flex;flex-direction:column;gap:8px}
-.st-t p{color:var(--mut);font-size:17px;max-width:24em}
-.slice{background:var(--bg);border:2px solid #1b1b1b;border-radius:26px;padding:10px;box-shadow:0 18px 40px -22px rgb(0 0 0/.35)}
-.slice img{border-radius:16px;width:100%}
-.slice.max{max-width:400px;justify-self:end;width:100%}
-.agreed{display:flex;align-items:center;gap:14px;margin:6px 0 6px 66px}
-.agreed hr{flex:1;border:0;border-top:1px solid var(--line)}
-.pill-ok{display:inline-flex;align-items:center;gap:8px;background:var(--gsoft);color:var(--g);border-radius:999px;padding:8px 16px;font-weight:800;white-space:nowrap}
-.st5{margin-top:14px;border-radius:24px;padding:28px}
-.st5 .num{color:#141414}
-.st5 .st-t p{color:#C9C4BB}
-.st5 .slice{border-color:#000}
-.cta-line{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:36px}
-.cta-line h3{font-size:clamp(24px,2.6vw,34px)}
-/* CRM — ілюстрація */
-.crm{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -22px rgb(0 0 0/.35);border:1px solid var(--line);color:var(--ink)}
-.crm-top{display:flex;align-items:center;gap:12px;background:var(--dark);color:#fff;padding:10px 16px;font-size:14px}
-.crm-top b{font-size:15px}
-.crm-top span{color:#C9C4BB;border-left:1px solid #555;padding-left:12px}
-.crm-top i{margin-left:auto;display:flex;gap:5px}
-.crm-top i::before,.crm-top i::after{content:"";width:7px;height:7px;border-radius:50%;background:#777;box-shadow:12px 0 #777}
-.crm-b{padding:16px;display:flex;flex-direction:column;gap:12px}
-.crm-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
-.crm-h b{display:block;font-size:19px}
-.crm-h small{color:var(--mut);font-size:14px}
-.tag{font-size:12px;font-weight:800;padding:5px 10px;border-radius:7px;white-space:nowrap}
-.tag.a{background:var(--ysoft);color:var(--a)}.tag.g{background:var(--gsoft);color:var(--g)}
-.crm-r{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:12px;padding:10px}
-.crm-r img{border-radius:8px;height:100%!important;max-height:150px;width:100%;object-fit:cover}
-.crm-r b{font-size:15px;line-height:1.25}
-.crm-r ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
-.crm-r li{display:flex;align-items:center;gap:8px;font-size:13px;padding:7px 0;border-top:1px solid var(--line)}
-.crm-r li::after{content:"›";margin-left:auto;font-weight:800}
-.crm-r .ic{width:16px;height:16px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px;font-weight:700;text-align:center}
-.tabs span{padding:8px;border-radius:8px;background:var(--bg)}
-.tabs span:first-child{background:var(--y)}
-.cap{margin-top:10px;font-size:13px;color:var(--mut);text-align:right}
-.band .cap{color:#A9A49B}
-/* можливості */
-.feat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:56px;align-items:center}
-.feat .phone{width:min(100%,300px);justify-self:center}
-.list{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column}
-.list li{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
-.list li:first-child{border-top:0}
-.list .ic{width:28px;height:28px;margin-top:2px}
-.list b{display:block;font-size:18px}
-.list span{color:var(--mut);font-size:15px}
-.owner .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)}
-.owner .lbl{color:var(--y)}.owner .lbl::before{background:var(--y)}
-.owner p.lead{color:#C9C4BB;margin-top:16px}
-.checks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px;font-weight:700}
-.checks li{display:flex;gap:12px;align-items:center}
-.checks .ic{color:var(--y)}
-/* підключення */
-.exp{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:40px;margin-bottom:48px}
-.exp h3{font-size:clamp(26px,3vw,40px)}
-.exp p{color:var(--mut);margin-top:8px}
-.how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0}
-.how3 div{border-top:3px solid var(--y);padding-top:16px}
-.how3 em{font-style:normal;font-size:38px;font-weight:800;color:#C9C4BB;display:block;line-height:1}
-.how3 .ic{width:34px;height:34px;margin:14px 0 10px}
-.how3 b{display:block;font-size:18px}
-.how3 span{color:var(--mut);font-size:15px}
-.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-weight:800;font-size:17px;cursor:pointer}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:26px;font-weight:600;flex:none}
-details[open] summary::after{content:"−"}
-details p{color:var(--mut);padding:0 0 16px;max-width:40em}
-.final{background:var(--y);overflow:hidden;position:relative}
-.final .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(40px,5vw,64px);position:relative}
-.final p{font-weight:600;margin-top:10px}
-.final svg.bg{position:absolute;right:-60px;top:-80px;width:340px;height:340px;opacity:.12}
-footer{background:#141414;color:#fff;padding:44px 0 28px;font-size:14px}
-footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
-footer h4{margin:0 0 10px;font-size:12px;letter-spacing:.06em;color:#A9A49B}
-footer a{display:block;text-decoration:none;color:#E2DFD9;padding:3px 0}
-footer a:hover{color:var(--y)}
-footer .low{border-top:1px solid #333;margin-top:32px;padding-top:18px;color:#A9A49B}
-footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:960px){
-  .menu{display:none}
-  .hero .wrap,.feat,.owner .wrap,.exp,.faq{grid-template-columns:minmax(0,1fr)}
-  .three .wrap{grid-template-columns:minmax(0,1fr)}
-  .step3{border-left:0;padding-left:0}
-  .st{grid-template-columns:44px minmax(0,1fr)}
-  .st .slice,.st .crm{grid-column:2}
-  .slice.max{justify-self:start}
+.chip .ok{width:26px;height:26px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex:none}
+.chip .ok .ic{width:16px;height:16px;stroke:#fff}
+
+/* 2–3. сторінки з кроками */
+.flow{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:clamp(12px,2.4vh,26px)}
+.fhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.fhead .tt{display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;overscroll-behavior-x:contain}
+.chips button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px 7px 7px;font:700 14px Manrope,sans-serif;cursor:pointer}
+.chips button i{font-style:normal}
+.chips button span{width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:800}
+.chips button[aria-selected="true"]{background:#141414;color:#fff;border-color:#141414}
+.chips button[aria-selected="true"] span{background:var(--y);color:#141414}
+.chips.np button{padding:7px 14px}
+.panes{position:relative;min-height:0}
+.pane{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,4vw,56px);align-items:center}
+.pane[hidden]{display:none}
+.pane .t{display:flex;flex-direction:column;gap:clamp(10px,1.8vh,16px)}
+.num{font-size:clamp(40px,8vh,84px);font-weight:800;line-height:.9;color:var(--y);-webkit-text-stroke:1.5px #B88A00}
+.pane p.d{font-size:clamp(15px,min(1.4vw,2.3vh),18px);color:#3A3833;max-width:30em}
+.shot{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.shot img.crop{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 50px -28px rgb(0 0 0/.35);background:#fff}
+.step-nav{display:flex;gap:8px}
+.step-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}
+.step-nav button[disabled]{opacity:.35;cursor:default}
+.step-nav .p .ic{transform:rotate(-135deg)}.step-nav .n .ic{transform:rotate(45deg)}
+.ok-line{display:inline-flex;align-items:center;gap:8px;background:#E3F1E5;color:#1E6B33;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;align-self:flex-start}
+.ok-line .ic{width:16px;height:16px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.6vh,14px)}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list .ic{width:26px;height:26px;margin-top:1px}
+.list b{display:block;font-size:16px}
+.list span{display:block;color:var(--mut);font-size:14.5px;line-height:1.4}
+.cap{font-size:12px;color:var(--mut);text-align:center;margin-top:6px}
+
+/* 4. почати */
+.start{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3.4vh,36px);align-content:center}
+.how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.how3 div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.4vh,24px)}
+.how3 em{font-style:normal;font-weight:800;font-size:13px;color:var(--mut)}
+.how3 .ic{width:30px;height:30px;margin:8px 0}
+.how3 b{display:block;font-size:17px}
+.how3 span{display:block;color:var(--mut);font-size:14.5px;line-height:1.4;margin-top:4px}
+.exp{display:flex;gap:14px;align-items:center;background:var(--dark);color:#fff;border-radius:18px;padding:clamp(14px,2.4vh,22px) 22px}
+.exp .lbl{color:var(--y);flex:none}
+.exp p{color:#D8D4CC}
+
+/* 5. питання */
+.faqp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:minmax(0,1fr) auto;gap:clamp(14px,3vh,32px) clamp(20px,4vw,56px)}
+.faq{align-self:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;padding:clamp(10px,1.8vh,16px) 0;font-weight:800;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--mut)}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding:0 0 14px;color:#3A3833;font-size:15px}
+.foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--mut)}
+.foot a{color:var(--mut)}
+.foot .sp{flex:1}
+
+/* нижня панель (телефон) */
+.bar{display:none}
+
+@media (max-width:860px){
+  :root{--head:54px}
+  .tabs,.side{display:none}
+  .top{justify-content:space-between}
+  .bar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+  .bar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;font:700 11px Manrope,sans-serif;color:var(--mut);cursor:pointer}
+  .bar .ic{width:23px;height:23px}
+  .bar button[aria-current="page"]{color:var(--ink)}
+  .bar button[aria-current="page"] .ic{background:var(--y);border-radius:8px;box-shadow:0 0 0 4px var(--y)}
+  .in{padding:14px 16px}
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;align-items:stretch}
+  .hero .lead{font-size:15.5px}
+  .vis .photo{display:none}
+  .vis .phone{left:50%;transform:translateX(-50%);top:0;height:100%}
+  .chip{right:auto;left:50%;transform:translateX(-50%);bottom:4%;white-space:nowrap}
+  @container (max-height:170px){.vis .phone,.chip{display:none}}
+  .fhead{flex-direction:column;align-items:stretch}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;font-size:13px}
+  .chips:not(.np) button:not([aria-selected="true"]){padding:7px}
+  .chips:not(.np) button:not([aria-selected="true"]) i{display:none}
+  .hero .ghost{display:none}
+  .pane{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;align-items:stretch}
+  .num{display:none}
+  .pane .t{gap:8px}
+  .pane .t .hide-m{display:none}
+  .list{gap:8px}.list b{font-size:15px}.list span{font-size:13.5px}.list .ic{width:22px;height:22px}
+  .how3{grid-template-columns:1fr;gap:8px}
+  .how3 div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:12px 14px}
+  .how3 em{display:none}
+  .how3 .ic{grid-row:span 2;margin:0}
+  .how3 span{margin-top:0;font-size:13.5px}
+  .exp{flex-direction:column;align-items:flex-start;gap:6px}
+  .faqp{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:10px}
+  .faqp .t .small{display:none}
+  .faq summary{font-size:15px}
+  .faq p{font-size:14px}
+  .foot{font-size:12px;gap:4px 12px}
+  .foot .sp{display:none}
 }
-@media(max-width:600px){
-  .top .wrap{gap:12px}.lang{margin-left:auto}
-  .top .btn{padding:0 12px}
-  .stage{height:520px}
-  .stage .phone{width:62%;left:0}
-  .stage .photo{width:72%;height:56%;top:24%}
-  .stage .chip{right:0;bottom:0}
-  .how3{grid-template-columns:minmax(0,1fr)}
-  .agreed{margin-left:0;flex-wrap:wrap}.agreed hr{display:none}
-  .st5{padding:20px 14px}
-  footer .cols{grid-template-columns:minmax(0,1fr)}
-  .crm-r{grid-template-columns:minmax(0,1fr)}
+@media (max-width:860px) and (max-height:700px){
+  .hero .small,.start .exp,.foot .eco{display:none}
+  .faq summary{padding:9px 0}
 }
-@media(prefers-reduced-motion:no-preference){.stage .chip{animation:pop .6s .4s both}@keyframes pop{from{opacity:0;transform:translateY(12px)}}}
-.five .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(5,minmax(0,1fr));gap:22px;padding-top:30px;padding-bottom:30px;align-items:start}
-.five .y{color:var(--y);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-.five h3{margin-top:6px}
-.tab5{border-left:1px solid #444;padding-left:16px;display:flex;flex-direction:column;gap:6px}
-.tab5 .ic{color:var(--y)}
-.tab5 b{font-size:17px}
-.tab5 small{color:#C9C4BB;font-size:14px;line-height:1.4}
-.feat.rev{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
-@media(max-width:1100px){.five .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.five .wrap>div:first-child{grid-column:1/-1}}
-@media(max-width:960px){.feat.rev{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.five .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.tab5{border-left:0;padding-left:0}}
+@media (prefers-reduced-motion:no-preference){
+  .chip{animation:pop .5s .5s both}@keyframes pop{from{opacity:0;translate:0 10px}}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
-  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
   <symbol id="okc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
   <symbol id="chk" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></symbol>
   <symbol id="arr" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
-  <symbol id="eye" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="mon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
   <symbol id="usr" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c1.2-3.6 3.8-5.5 7-5.5 1.4 0 2.6.3 3.6.9M18 14v6M15 17h6"/></symbol>
   <symbol id="tel" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></symbol>
@@ -212,171 +197,239 @@ footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;t
   <symbol id="wr" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
   <symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
   <symbol id="box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="steps" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.3 7.2l7.4 3.6M15.7 13.2l-7.4 3.6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6M12 16.8v.2"/></symbol>
   <symbol id="logo" viewBox="0 0 24 24"><path fill="#FFD21F" stroke="#B88A00" stroke-width="1.4" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
 </svg>
+
 <header class="top">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="MECH VIN — на початок"><svg><use href="#logo"/></svg>MECH <i>VIN</i></a>
-    <nav class="menu" aria-label="Розділи сторінки">
-      <a href="#how">Як це працює</a><a href="#features">Можливості</a><a href="#faq">Питання</a>
-    </nav>
-    <span class="lang" aria-label="Мова: українська">UA</span>
-    <a class="btn dk sm" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити <svg class="ic"><use href="#arr"/></svg></a>
-  </div>
+  <button class="logo" data-go="0" aria-label="MECH VIN — на початок"><svg><use href="#logo"/></svg>MECH <i>VIN</i></button>
+  <nav class="tabs" aria-label="Сторінки">
+    <button data-go="0">Головна</button><button data-go="1">Як це працює</button><button data-go="2">Можливості</button><button data-go="3">Почати</button><button data-go="4">Питання</button>
+  </nav>
+  <a class="btn dk sm" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити <svg class="ic"><use href="#arr"/></svg></a>
 </header>
 
-<main id="top">
-  <section class="hero" aria-labelledby="h1">
-    <div class="wrap">
-      <div class="hero-t">
+<main class="pages" tabindex="-1">
+
+  <!-- 1. Головна -->
+  <section class="page" id="home" aria-labelledby="h1">
+    <div class="in hero">
+      <div class="t">
         <span class="lbl">Для механіка, який працює на себе</span>
         <h1 id="h1">Мобільний додаток <span class="u">автомеханіка.</span></h1>
-        <p class="lead">Уся майстерня — в одному телефоні. Прийняли авто по фото, оглянули голосом, надіслали кошторис клієнту — і бачите, скільки заробили на кожній машині. Самі або з помічником — без адміністратора й паперового зошита.</p>
+        <p class="lead">Прийняли авто по фото, оглянули голосом, надіслали кошторис клієнту — і бачите, скільки заробили на кожній машині. Самі або з помічником.</p>
         <div class="row">
           <a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a>
-          <a class="ghost" href="#how"><svg class="ic"><use href="#eye"/></svg>Як це працює</a>
+          <button class="ghost" data-go="1">Як це працює →</button>
         </div>
         <p class="small">Android · Google Play · Реєстрація поштою</p>
       </div>
-      <div class="stage">
+      <div class="vis">
         <div class="photo"><img src="img/brake.jpg" alt="Передні гальма на підйомнику: диск і зношені колодки" width="1200" height="701"></div>
         <div class="phone"><img src="img/phone-point.jpg" alt="Екран застосунку: передні колодки — фото, статус «Потрібна заміна», голосове зауваження 0:08 і кнопка «Скласти кошторис»" width="720" height="1558"></div>
-        <div class="chip"><span class="ok"><svg class="ic" style="width:16px;height:16px;stroke:#fff"><use href="#okc"/></svg></span><span><b>Огляд збережено</b>Фото й голос — у картці авто</span></div>
-      </div>
-    </div>
-    <div class="band five">
-      <div class="wrap">
-        <div><span class="y">П’ять вкладок</span><h3>Уся робота майстерні — під рукою.</h3></div>
-        <div class="tab5"><svg class="ic"><use href="#wr"/></svg><b>Роботи</b><small>Авто в роботі, огляди, кошториси, ремонт.</small></div>
-        <div class="tab5"><svg class="ic"><use href="#cal"/></svg><b>Запис</b><small>Клієнти по постах, вільні вікна.</small></div>
-        <div class="tab5"><svg class="ic"><use href="#coin"/></svg><b>Гроші</b><small>Прибуток з кожного авто, зарплата помічника.</small></div>
-        <div class="tab5"><svg class="ic"><use href="#chk"/></svg><b>Прайс</b><small>Ваші ціни на роботи для двох класів авто.</small></div>
-        <div class="tab5"><svg class="ic"><use href="#usr"/></svg><b>Профіль</b><small>Клієнти зі знижками, майстерня, помічник.</small></div>
+        <div class="chip"><span class="ok"><svg class="ic"><use href="#okc"/></svg></span><span><b>Огляд збережено</b>Фото й голос — у картці авто</span></div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="how" aria-labelledby="h-how">
-    <div class="wrap">
-      <div class="sec-h">
-        <span class="lbl">Як це працює</span>
-        <h2 id="h-how">Одне авто.<br>Від фото — до <span class="u">грошей.</span></h2>
-        <p class="lead">Що механік робить з телефоном, поки авто стоїть на підйомнику.</p>
-        <p class="demo">Знімки з застосунку <span>ДЕМО-ДАНІ</span></p>
+  <!-- 2. Як це працює -->
+  <section class="page" id="how" aria-labelledby="h-how">
+    <div class="in flow" data-steps>
+      <div class="fhead">
+        <div class="tt"><span class="lbl">Як це працює</span><h2 id="h-how">Одне авто — від фото до <span class="u">грошей.</span></h2></div>
+        <div class="chips" role="tablist" aria-label="Кроки">
+          <button role="tab" data-step="0"><span>1</span><i>Прийняв</i></button><button role="tab" data-step="1"><span>2</span><i>Оглянув</i></button><button role="tab" data-step="2"><span>3</span><i>Кошторис</i></button><button role="tab" data-step="3"><span>4</span><i>Клієнту</i></button><button role="tab" data-step="4"><span>5</span><i>Гроші</i></button>
+        </div>
       </div>
-      <ol class="steps" style="list-style:none;margin:0;padding:0">
-        <li class="st"><span class="num">01</span>
-          <div class="st-t"><h3>Прийняв авто</h3><p>Сфотографували — номер розпізнано, клієнт і його знижка підставились самі. Якщо авто було записане — запис теж.</p></div>
-          <div class="slice max"><img src="img/crop-intake.jpg" alt="Приймання: Volkswagen Passat, запис о 13:00 знайдено за номером, клієнт Олег Мельник зі знижкою −10%" width="720" height="471" loading="lazy"></div>
-        </li>
-        <li class="st"><span class="num">02</span>
-          <div class="st-t"><h3>Оглянув</h3><p>Фото й голосові зауваження — по вузлах, у картці цього авто. Без набору тексту.</p></div>
-          <div class="slice max"><img src="img/crop-point.jpg" alt="Передні колодки: фото, статус «Потрібна заміна», голосове 0:08 — «Передні колодки зношені»" width="720" height="816" loading="lazy"></div>
-        </li>
-        <li class="st"><span class="num">03</span>
-          <div class="st-t"><h3>Склав кошторис</h3><p>Роботи — з вашого прайсу, для легкової чи позашляховика. Запчастини — з вашою ціною і закупкою, яку клієнт не бачить.</p></div>
-          <div class="slice max"><img src="img/crop-estimate.jpg" alt="Кошторис: заміна гальмівних колодок 1 500 ₴, заміна дисків 2 200 ₴, колодки передні 1 650 ₴ (закупка 1 200 ₴)" width="720" height="956" loading="lazy"></div>
-        </li>
-        <li class="st"><span class="num">04</span>
-          <div class="st-t"><h3>Надіслав клієнту</h3><p>Посилання — у Viber, Telegram чи WhatsApp. Клієнт бачить фото дефектів, відмічає, що робити, і погоджує.</p></div>
-          <div class="slice max"><img src="img/crop-client.jpg" alt="Сторінка клієнта: кошторис на Volkswagen Golf, фото й голосове механіка, роботи з галочками для погодження" width="720" height="1370" loading="lazy"></div>
-        </li>
-        <li class="agreed"><hr><span class="pill-ok"><svg class="ic"><use href="#okc"/></svg>Клієнт погодив</span><span class="small">Погоджене стає роботами в ремонті</span><hr></li>
-        <li class="st band st5"><span class="num">05</span>
-          <div class="st-t"><h3>Побачив гроші</h3><p>Роботи й націнка на запчастини мінус зарплата помічника й інші витрати — прибуток з кожного авто й за місяць.</p></div>
-          <div class="slice max"><img src="img/crop-money.jpg" alt="Гроші за листопад, закриті ремонти: прибуток 14 680 ₴ — націнка на запчастини 3 310 ₴, роботи й послуги 19 100 ₴, ЗП з робіт і послуг −7 130 ₴, інші витрати −600 ₴; прибуток по кожній машині" width="720" height="1265" loading="lazy"></div>
-        </li>
-      </ol>
-      <div class="cta-line"><h3>Встановіть — і пройдіть увесь шлях на демо-прикладі.</h3><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a></div>
-    </div>
-  </section>
-
-  <section class="sec" id="features" aria-labelledby="h-f" style="padding-top:0">
-    <div class="wrap feat">
-      <div><div class="phone"><img src="img/phone-sched.jpg" alt="Запис: субота, 28 листопада, 5 авто; колонки Пост 1 і Пост 2, записи блоками за часом, вільні вікна" width="720" height="1558" loading="lazy"></div><p class="cap" style="text-align:center">Вкладка «Запис» · демо-дані</p></div>
-      <div>
-        <span class="lbl">Запис · клієнти · історія</span>
-        <h2 id="h-f" style="margin-top:14px">Усе, що було в зошиті, — тепер у&nbsp;телефоні.</h2>
-        <ul class="list">
-          <li><svg class="ic"><use href="#cal"/></svg><div><b>Запис по постах</b><span>Видно вільні вікна. Авто приїхало — фото номера саме знаходить його запис.</span></div></li>
-          <li><svg class="ic"><use href="#usr"/></svg><div><b>Клієнти зі знижкою</b><span>5, 10, 20% на роботи — підставляється сама, щойно авто клієнта приїде.</span></div></li>
-          <li><svg class="ic"><use href="#chk"/></svg><div><b>Історія авто</b><span>Що робили раніше і що клієнт відклав на потім.</span></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="band owner" aria-labelledby="h-o">
-    <div class="wrap">
-      <div>
-        <span class="lbl">Є помічник?</span>
-        <h2 id="h-o" style="margin-top:14px">Помічник працює.<br>Ви — в курсі.</h2>
-        <p class="lead">Додайте помічника за поштою — він увійде в mech.vin зі свого телефону, огляне авто й передасть огляд вам. Кошторис складаєте ви. Зарплата — ставка плюс відсоток від робіт і націнки.</p>
-        <ul class="checks"><li><svg class="ic"><use href="#usr"/></svg>Хто на якому авто</li><li><svg class="ic"><use href="#coin"/></svg>Зарплата: ставка й відсоток</li><li><svg class="ic"><use href="#okc"/></svg>Аванси й виплати</li></ul>
-      </div>
-      <div>
-        <div class="slice" style="max-width:440px;margin-left:auto;border-color:#000"><img src="img/crop-team.jpg" alt="Зараз у роботі: Volkswagen Golf, Пост 2, механік Олег Коваль, огляд передніх гальм" width="720" height="639" loading="lazy"></div>
-        <p class="cap">Знімок з застосунку · демо-дані</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-p">
-    <div class="wrap feat rev">
-      <div>
-        <span class="lbl">Прайс</span>
-        <h2 id="h-p" style="margin-top:14px">Ваші ціни — не з <span class="u">голови.</span></h2>
-        <ul class="list">
-          <li><svg class="ic"><use href="#chk"/></svg><div><b>Прайс уже заповнений</b><span>99 робіт з цінами з реальних актів СТО — для легкової і для позашляховика. Змінюєте дотиком.</span></div></li>
-          <li><svg class="ic"><use href="#mon"/></svg><div><b>Ціни з ваших актів</b><span>Завантажте свої акти з Excel — ціни підставляться з них.</span></div></li>
-          <li><svg class="ic"><use href="#box"/></svg><div><b>Ваші постачальники</b><span>Підключіть їх логіном від сайту постачальника — ціни й наявність запчастин будуть прямо в кошторисі, спершу склади вашого міста.</span></div></li>
-        </ul>
-      </div>
-      <div><div class="phone"><img src="img/phone-prices.jpg" alt="Мій прайс: стартові ціни на роботи для легкової — розвал-сходження 900 ₴, заміна оливи 1 000 ₴, діагностика 500 ₴" width="720" height="1558" loading="lazy"></div><p class="cap" style="text-align:center">Вкладка «Прайс» · демо-дані</p></div>
-    </div>
-  </section>
-
-  <section class="sec" id="faq" aria-labelledby="h-c" style="padding-top:0">
-    <div class="wrap">
-      <div class="exp"><span class="lbl">З досвіду АвтоАтмосфери</span><div><h3>Створено на постах. Для роботи на постах.</h3><p>Досвід щоденної роботи автосервісу — у кожній дії.</p></div></div>
-      <span class="lbl">Як почати</span>
-      <h2 id="h-c" style="margin-top:14px">Три кроки — і можна <span class="u">приймати авто.</span></h2>
-      <div class="how3">
-        <div><em>01</em><svg class="ic"><use href="#tel"/></svg><b>Встановіть і створіть акаунт</b><span>mech.vin з Google Play, далі — пошта й пароль.</span></div>
-        <div><em>02</em><svg class="ic"><use href="#usr"/></svg><b>Знайдіть свою СТО</b><span>У довіднику або введіть вручну. І вкажіть: працюєте самі чи з механіками.</span></div>
-        <div><em>03</em><svg class="ic"><use href="#cam"/></svg><b>Сфотографуйте авто</b><span>Номер розпізнається — можна оглядати.</span></div>
-      </div>
-      <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">Android · Google Play</span></div>
-      <div class="faq">
-        <div><h3 style="font-size:clamp(26px,3vw,40px)">Що варто знати перед <span class="u">стартом.</span></h3><p class="small" style="margin-top:10px;font-size:15px">Коротко про роботу.</p></div>
-        <div>
-          <details open><summary>А що таке CRMmech?</summary><p>Кабінет MECH Orbit для комп’ютера. Щоденна робота — у застосунку, а розширені звіти, облік і друк документів — у CRMmech, коли знадобляться. Вхід — тією ж поштою й паролем, з профілю застосунку туди один дотик.</p></details>
-          <details><summary>А якщо в мене є помічник?</summary><p>Додайте його в Профілі → Моя майстерня за поштою. Йому прийде лист, щоб задати пароль, — і він побачить свої авто й заробіток. Огляд він передає вам, кошторис складаєте ви.</p></details>
-          <details><summary>Як клієнт погоджує кошторис?</summary><p>Застосунок дає посилання — вставляєте його клієнту у Viber, Telegram чи WhatsApp. Клієнт відкриває на телефоні, бачить фото дефектів, відмічає потрібне й погоджує. Погодження зберігається з датою й часом.</p></details>
-          <details><summary>Звідки беруться ціни?</summary><p>На старті прайс уже заповнений: 99 робіт з цінами з реальних актів СТО, для легкової і для позашляховика. Змініть ціни під себе дотиком або завантажте свої акти з Excel.</p></details>
-          <details><summary>На якому телефоні працює?</summary><p>На Android: встановіть mech.vin з Google Play.</p></details>
+      <div class="panes">
+        <div class="pane" data-pane role="tabpanel">
+          <div class="t"><div class="num">01</div><h3>Прийняв авто</h3><p class="d">Сфотографували — номер розпізнано, клієнт і його знижка підставились самі. Якщо авто записане — запис теж.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b></span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" src="img/crop-intake.jpg" alt="Приймання: Volkswagen Passat, запис о 13:00 знайдено за номером, клієнт Олег Мельник зі знижкою −10%" width="720" height="471"></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><div class="num">02</div><h3>Оглянув</h3><p class="d">Фото й голосові зауваження — по вузлах, у картці цього авто. Без набору тексту.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b></span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-point.jpg" alt="Передні колодки: фото, статус «Потрібна заміна», голосове 0:08 — «Передні колодки зношені»" width="720" height="816"></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><div class="num">03</div><h3>Склав кошторис</h3><p class="d">Роботи — з вашого прайсу, для легкової чи позашляховика. Запчастини — з вашою ціною й закупкою, яку клієнт не бачить.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b></span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-estimate.jpg" alt="Кошторис: заміна гальмівних колодок 1 500 ₴, заміна дисків 2 200 ₴, колодки передні 1 650 ₴ (закупка 1 200 ₴)" width="720" height="956"></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><div class="num">04</div><h3>Надіслав клієнту</h3><p class="d">Посилання — у Viber, Telegram чи WhatsApp. Клієнт бачить фото дефектів, відмічає, що робити, і погоджує.</p><span class="ok-line"><svg class="ic"><use href="#okc"/></svg>Погоджене стає роботами в ремонті</span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-client.jpg" alt="Сторінка клієнта: кошторис на Volkswagen Golf, фото й зауваження механіка, роботи з галочками для погодження" width="720" height="1370"></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><div class="num">05</div><h3>Побачив гроші</h3><p class="d">Роботи й націнка на запчастини мінус зарплата помічника й інші витрати — прибуток з кожного авто й за місяць.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b></span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-money.jpg" alt="Гроші за листопад, закриті ремонти: прибуток 14 680 ₴ — націнка на запчастини 3 310 ₴, роботи й послуги 19 100 ₴, ЗП з робіт і послуг −7 130 ₴, інші витрати −600 ₴; прибуток по кожній машині" width="720" height="1265"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="final" aria-labelledby="h-final">
-    <svg class="bg" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo"/></svg>
-    <div class="wrap">
-      <div><h2 id="h-final">Почніть з першого авто.</h2><p>Встановіть mech.vin з Google Play — у застосунку є демо, щоб пройти весь шлях на прикладі.</p></div>
-      <a class="btn dk" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a>
+  <!-- 3. Можливості -->
+  <section class="page" id="features" aria-labelledby="h-f">
+    <div class="in flow" data-steps>
+      <div class="fhead">
+        <div class="tt"><span class="lbl">Можливості</span><h2 id="h-f">Що ще є в застосунку.</h2></div>
+        <div class="chips np" role="tablist" aria-label="Можливості">
+          <button role="tab" data-step="0">Запис і клієнти</button><button role="tab" data-step="1">Помічник</button><button role="tab" data-step="2">Прайс</button>
+        </div>
+      </div>
+      <div class="panes">
+        <div class="pane" data-pane role="tabpanel">
+          <div class="t"><h3>Усе, що було в зошиті, — у телефоні.</h3>
+            <ul class="list">
+              <li><svg class="ic"><use href="#cal"/></svg><div><b>Запис по постах</b><span>Вільні вікна видно одразу. Авто приїхало — фото номера знаходить його запис.</span></div></li>
+              <li><svg class="ic"><use href="#usr"/></svg><div><b>Клієнти зі знижкою</b><span>5, 10, 20% на роботи — підставляється сама за номером авто.</span></div></li>
+              <li><svg class="ic"><use href="#chk"/></svg><div><b>Історія авто</b><span>Що робили раніше і що клієнт відклав на потім.</span></div></li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><img loading="lazy" src="img/phone-sched.jpg" alt="Запис: субота, 28 листопада, 5 авто; колонки Пост 1 і Пост 2, записи блоками за часом, вільні вікна" width="720" height="1558"></div></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><h3>Помічник працює. Ви — в курсі.</h3>
+            <ul class="list">
+              <li><svg class="ic"><use href="#usr"/></svg><div><b>Додаєте за поштою</b><span>Він входить зі свого телефону й бачить свої авто й заробіток.</span></div></li>
+              <li><svg class="ic"><use href="#wr"/></svg><div><b>Огляд — помічник, кошторис — ви</b><span>Він передає вам огляд, ви складаєте кошторис клієнту.</span></div></li>
+              <li><svg class="ic"><use href="#coin"/></svg><div><b>Зарплата без калькулятора</b><span>Ставка плюс відсоток від робіт і націнки, аванси й виплати.</span></div></li>
+            </ul>
+          </div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-team.jpg" alt="Зараз у роботі: Volkswagen Golf, Пост 2, механік Олег Коваль, огляд передніх гальм" width="720" height="639"></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><h3>Ваші ціни — не з <span class="u">голови.</span></h3>
+            <ul class="list">
+              <li><svg class="ic"><use href="#chk"/></svg><div><b>Прайс уже заповнений</b><span>99 робіт з цінами з реальних актів СТО — для легкової і позашляховика.</span></div></li>
+              <li><svg class="ic"><use href="#mon"/></svg><div><b>Ціни з ваших актів</b><span>Завантажте свої акти з Excel — ціни підставляться з них.</span></div></li>
+              <li><svg class="ic"><use href="#box"/></svg><div><b>Ваші постачальники</b><span>Ціни й наявність запчастин — прямо в кошторисі, спершу склади вашого міста.</span></div></li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><img loading="lazy" src="img/phone-prices.jpg" alt="Мій прайс: стартові ціни на роботи для легкової — розвал-сходження 900 ₴, заміна оливи 1 000 ₴, діагностика 500 ₴" width="720" height="1558"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Почати -->
+  <section class="page" id="start" aria-labelledby="h-s">
+    <div class="in start">
+      <div><span class="lbl">Як почати</span><h2 id="h-s" style="margin-top:10px">Три кроки — і можна <span class="u">приймати авто.</span></h2></div>
+      <div class="how3">
+        <div><em>01</em><svg class="ic"><use href="#tel"/></svg><b>Встановіть mech.vin</b><span>З Google Play на Android.</span></div>
+        <div><em>02</em><svg class="ic"><use href="#usr"/></svg><b>Створіть акаунт</b><span>Пошта й пароль, знайдіть свою СТО в довіднику.</span></div>
+        <div><em>03</em><svg class="ic"><use href="#cam"/></svg><b>Сфотографуйте авто</b><span>Номер розпізнається — можна оглядати.</span></div>
+      </div>
+      <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">У застосунку є демо — можна пройти весь шлях на прикладі.</span></div>
+      <div class="exp"><span class="lbl">З досвіду АвтоАтмосфери</span><p>Створено на постах — для роботи на постах.</p></div>
+    </div>
+  </section>
+
+  <!-- 5. Питання -->
+  <section class="page" id="faq" aria-labelledby="h-q">
+    <div class="in faqp">
+      <div class="t"><span class="lbl">Питання</span><h2 id="h-q" style="margin-top:10px">Що варто знати перед <span class="u">стартом.</span></h2><p class="small" style="margin-top:12px;font-size:15px">Не знайшли відповідь — напишіть на info@mechorbit.com.</p></div>
+      <div class="faq">
+        <details name="faq" open><summary>А що таке CRMmech?</summary><p>Кабінет MECH Orbit для комп’ютера. Щоденна робота — у застосунку, а розширені звіти, облік і друк документів — у CRMmech, коли знадобляться. Вхід — тією ж поштою й паролем, з профілю застосунку туди один дотик.</p></details>
+        <details name="faq"><summary>А якщо в мене є помічник?</summary><p>Додайте його в Профілі → Моя майстерня за поштою. Йому прийде лист, щоб задати пароль, — і він побачить свої авто й заробіток. Огляд він передає вам, кошторис складаєте ви.</p></details>
+        <details name="faq"><summary>Як клієнт погоджує кошторис?</summary><p>Застосунок дає посилання — вставляєте його клієнту у Viber, Telegram чи WhatsApp. Клієнт відкриває на телефоні, бачить фото дефектів, відмічає потрібне й погоджує. Погодження зберігається з датою й часом.</p></details>
+        <details name="faq"><summary>Звідки беруться ціни?</summary><p>На старті прайс уже заповнений: 99 робіт з цінами з реальних актів СТО, для легкової і для позашляховика. Змініть ціни під себе дотиком або завантажте свої акти з Excel.</p></details>
+        <details name="faq"><summary>На якому телефоні працює?</summary><p>На Android: встановіть mech.vin з Google Play.</p></details>
+      </div>
+      <footer class="foot">
+        <span>© 2026 MECHORBIT OÜ</span>
+        <a class="eco" href="https://mechorbit.com/ua" target="_blank" rel="noopener">MECH Orbit</a>
+        <a class="eco" href="https://app.crmmech.com" target="_blank" rel="noopener">CRMmech</a>
+        <a class="eco" href="https://book.vin" target="_blank" rel="noopener">book.vin</a>
+        <span class="sp"></span>
+        <a href="mailto:info@mechorbit.com">info@mechorbit.com</a>
+        <a class="eco" href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram</a>
+        <a href="/ua/privacy-policy">Політика конфіденційності</a>
+        <a href="https://mechorbit.com/ua/terms-of-use" target="_blank" rel="noopener">Умови</a>
+        <a href="https://mechorbit.com/ua/public-offer" target="_blank" rel="noopener">Оферта</a>
+      </footer>
     </div>
   </section>
 </main>
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div><a class="logo" href="#top" style="color:#fff;padding:0"><svg><use href="#logo"/></svg>MECH <i style="color:#141414">VIN</i></a><p style="color:#A9A49B;margin-top:8px">Частина MECH Orbit</p></div>
-      <div><h4>ЕКОСИСТЕМА</h4><a href="https://mechorbit.com/ua" target="_blank" rel="noopener">MECH Orbit</a><a href="https://app.crmmech.com" target="_blank" rel="noopener">CRMmech</a><a href="#top">mech.vin</a><a href="https://book.vin" target="_blank" rel="noopener">book.vin</a></div>
-      <div><h4>КОНТАКТИ</h4><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
-    </div>
-    <p class="low">© 2026 MECHORBIT OÜ · <a href="/ua/privacy-policy">Політика конфіденційності</a> · <a href="https://mechorbit.com/ua/terms-of-use" target="_blank" rel="noopener">Умови використання</a> · <a href="https://mechorbit.com/ua/public-offer" target="_blank" rel="noopener">Публічна оферта</a></p>
-  </div>
-</footer>
+
+<button class="side prev" aria-label="Попередня сторінка"><svg class="ic"><use href="#arr"/></svg></button>
+<button class="side next" aria-label="Наступна сторінка"><svg class="ic"><use href="#arr"/></svg></button>
+
+<nav class="bar" aria-label="Сторінки">
+  <button data-go="0"><svg class="ic"><use href="#home"/></svg>Головна</button>
+  <button data-go="1"><svg class="ic"><use href="#steps"/></svg>Як працює</button>
+  <button data-go="2"><svg class="ic"><use href="#grid"/></svg>Можливості</button>
+  <button data-go="3"><svg class="ic"><use href="#dl"/></svg>Почати</button>
+  <button data-go="4"><svg class="ic"><use href="#q"/></svg>Питання</button>
+</nav>
+
+<script>
+(() => {
+  const box = document.querySelector('.pages');
+  const pages = [...box.querySelectorAll('.page')];
+  const gos = [...document.querySelectorAll('[data-go]')];
+  const prev = document.querySelector('.side.prev'), next = document.querySelector('.side.next');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = -1;
+  const mark = (i) => {
+    if (i === cur) return; cur = i;
+    gos.forEach((b) => b.closest('.tabs,.bar') && b.setAttribute('aria-current', +b.dataset.go === i ? 'page' : 'false'));
+    prev.disabled = i === 0; next.disabled = i === pages.length - 1;
+    pages.forEach((p, k) => p.inert = k !== i);
+    history.replaceState(null, '', i ? '#' + pages[i].id : location.pathname);
+  };
+  const go = (i, smooth = true) => {
+    i = Math.max(0, Math.min(pages.length - 1, i));
+    box.scrollTo({ left: i * box.clientWidth, behavior: smooth && !calm ? 'smooth' : 'auto' });
+    mark(i);
+  };
+  let raf = 0;
+  box.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => mark(Math.round(box.scrollLeft / box.clientWidth))); }, { passive: true });
+  gos.forEach((b) => b.addEventListener('click', () => go(+b.dataset.go)));
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('summary,input,textarea')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+  addEventListener('resize', () => go(cur, false));
+  // колесо миші на комп’ютері: вертикальний крок = перехід на сусідню сторінку
+  let lock = 0;
+  box.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || Math.abs(e.deltaY) < 8) return;
+    e.preventDefault();
+    const now = Date.now(); if (now - lock < 700) return; lock = now;
+    go(cur + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  // кроки всередині сторінки
+  document.querySelectorAll('[data-steps]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[data-step]')];
+    const panes = [...root.querySelectorAll('[data-pane]')];
+    const show = (i) => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+      panes.forEach((p, k) => p.hidden = k !== i);
+      const c = tabs[i].parentElement; if (c.scrollWidth > c.clientWidth) c.scrollLeft = tabs[i].offsetLeft - 16;
+    };
+    tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+    panes.forEach((p, k) => {
+      const nav = p.querySelector('.step-nav'); if (!nav) return;
+      nav.innerHTML = '<button class="p" aria-label="Попередній крок"><svg class="ic"><use href="#arr"/></svg></button><button class="n" aria-label="Наступний крок"><svg class="ic"><use href="#arr"/></svg></button>';
+      nav.querySelector('.p').disabled = k === 0;
+      nav.querySelector('.n').disabled = k === panes.length - 1;
+      nav.querySelector('.p').onclick = () => show(k - 1);
+      nav.querySelector('.n').onclick = () => show(k + 1);
+    });
+    show(0);
+  });
+
+  const start = pages.findIndex((p) => '#' + p.id === location.hash);
+  requestAnimationFrame(() => go(start > 0 ? start : 0, false));
+})();
+</script>
 </body>
 </html>
