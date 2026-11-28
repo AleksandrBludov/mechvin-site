@@ -221,6 +221,7 @@ footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;t
 @media(max-width:960px){.feat.rev{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.five .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.tab5{border-left:0;padding-left:0}}
 
+.facts{display:none}
 /* «Навіщо» — болі й як стало */
 .why{display:flex;flex-direction:column;gap:clamp(48px,7vw,88px)}
 .wr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -232,8 +233,8 @@ footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;t
 .was .ic{width:18px;height:18px;stroke:#C0392B}
 .win{display:flex;gap:8px;align-items:flex-start;font-weight:700;color:#1E6B33;font-size:16px;line-height:1.4}
 .win .ic{width:20px;height:20px;flex:none;margin-top:1px}
-.st5 .win{color:#8FD19E}
-.st-t .win{max-width:26em}
+.st-t .win{max-width:26em;color:#1E6B33;font-size:16px}
+.st5 .st-t .win{color:#8FD19E}
 .sec-h .tt{max-width:40em}
 .feat h3.big,.owner h3.big{font-size:clamp(30px,3.8vw,46px);margin-top:14px}
 .how3 .slice{margin-top:18px}
@@ -258,6 +259,21 @@ footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;t
   .stage .chip{right:0;bottom:0}
   .how3 .phone{width:min(70vw,260px)}
   .wr .slice{max-width:none}
+  /* без води: тільки заголовки, факти, «як стало» і знімки */
+  .hero-t{gap:16px}
+  .hero-t .lead,.hero-t .small,.hero .ghost,.st-t p:not(.win),.list span:not(.k),.checks br,.checks li span,.how3>div>span,.final p,.cap,.dup,.sec-h .lead{display:none}
+  .facts{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
+  .facts li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--y);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.3}
+  .facts .ic{width:20px;height:20px}
+  .facts b{font-weight:800}
+  .list li{padding:12px 0}.list b{font-size:17px}
+  .list span.k{display:inline-block;margin-top:6px;color:var(--ink);font-weight:700;font-size:14px;background:var(--ysoft);padding:3px 8px;border-radius:6px}
+  .checks li{font-size:16px}
+  .sec{padding:44px 0}
+  .why{gap:44px}
+  .wr-t{gap:10px}
+  .st-t{gap:6px}
+  .how3{gap:28px}
 }
 </style>
 </head>
@@ -303,6 +319,11 @@ footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;t
         <span class="lbl">Для механіка, який працює на себе</span>
         <h1 id="h1">Мобільний додаток <span class="u">автомеханіка.</span></h1>
         <p class="lead">Сфотографували авто, наговорили огляд, надіслали кошторис — клієнт сам бачить фото дефектів і погоджує ремонт. А ви бачите, скільки заробили на кожній машині. Без зошита, пояснень по телефону й «мені цього не казали».</p>
+        <ul class="facts">
+          <li><svg class="ic"><use href="#cam"/></svg><span><b>Огляд</b> — фото й голосом, без набору тексту</span></li>
+          <li><svg class="ic"><use href="#tel"/></svg><span><b>Кошторис</b> — клієнту посиланням, погоджує сам</span></li>
+          <li><svg class="ic"><use href="#coin"/></svg><span><b>Прибуток</b> — видно з кожної машини</span></li>
+        </ul>
         <div class="row">
           <a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a>
           <a class="ghost" href="#why">Навіщо це вам →</a>
@@ -352,7 +373,7 @@ footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;t
         </li>
         <li class="st"><span class="num">03</span>
           <div class="st-t"><h3>Склав кошторис</h3><p>Роботи — з вашого прайсу, для легкової чи позашляховика. Запчастини — з вашою ціною й закупкою, яку клієнт не бачить.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Нічого не забуто, ціна не з голови — і видно вашу націнку.</p></div>
-          <div class="slice max"><img loading="lazy" src="img/crop-estimate.jpg" alt="Кошторис: заміна гальмівних колодок 1 500 ₴, заміна дисків 2 200 ₴, колодки передні 1 650 ₴ (закупка 1 200 ₴)" width="720" height="956"></div>
+          <div class="slice max dup"><img loading="lazy" src="img/crop-estimate.jpg" alt="Кошторис: заміна гальмівних колодок 1 500 ₴, заміна дисків 2 200 ₴, колодки передні 1 650 ₴ (закупка 1 200 ₴)" width="720" height="956"></div>
         </li>
         <li class="st"><span class="num">04</span>
           <div class="st-t"><h3>Надіслав клієнту</h3><p>Посилання — у Viber, Telegram чи WhatsApp. Клієнт бачить фото дефектів, відмічає, що робити, і погоджує.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Не треба пояснювати по телефону — і є підтвердження, що клієнт погодив.</p></div>
@@ -378,7 +399,7 @@ footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;t
           <h3 class="big">Усе, що було в зошиті, — у телефоні.</h3>
           <ul class="list">
           <li><svg class="ic"><use href="#cal"/></svg><div><b>Запис по постах</b><span>Не тримаєте запис у голові: вільні вікна видно одразу, а авто знаходить свій запис за фото номера.</span></div></li>
-          <li><svg class="ic"><use href="#usr"/></svg><div><b>Клієнти зі знижкою</b><span>5, 10, 20% на роботи — підставляється сама за номером авто.</span></div></li>
+          <li><svg class="ic"><use href="#usr"/></svg><div><b>Клієнти зі знижкою</b><span class=k>5, 10, 20% на роботи — підставляється сама за номером авто.</span></div></li>
           <li><svg class="ic"><use href="#box"/></svg><div><b>Історія авто</b><span>Що робили минулого разу і що клієнт відклав — можна нагадати й продати.</span></div></li>
           </ul>
         </div>
@@ -410,7 +431,7 @@ footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;t
         <span class="lbl">Прайс</span>
         <h3 class="big" id="h-p">Ваші ціни — не з <span class="u">голови.</span></h3>
         <ul class="list">
-          <li><svg class="ic"><use href="#wr"/></svg><div><b>Прайс уже заповнений</b><span>99 робіт з цінами з реальних актів СТО — для легкової і позашляховика.</span></div></li>
+          <li><svg class="ic"><use href="#wr"/></svg><div><b>Прайс уже заповнений</b><span class=k>99 робіт з цінами з реальних актів СТО — для легкової і позашляховика.</span></div></li>
           <li><svg class="ic"><use href="#box"/></svg><div><b>Ціни з ваших актів</b><span>Завантажте свої акти з Excel — ціни підставляться з них.</span></div></li>
           <li><svg class="ic"><use href="#tel"/></svg><div><b>Ваші постачальники</b><span>Ціни й наявність запчастин — прямо в кошторисі, спершу склади вашого міста.</span></div></li>
         </ul>
@@ -426,7 +447,7 @@ footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;t
       <div class="how3">
         <div><em>01</em><b>Встановіть mech.vin</b><span>З Google Play на Android. Немає акаунта — «Створити». Хочете спершу подивитись — «Подивитись демо».</span><div class="phone"><img loading="lazy" src="img/phone-login.jpg" alt="Перший екран mech.vin: вхід, «Створити» акаунт і кнопка «Подивитись демо»" width="720" height="1558"></div></div>
         <div><em>02</em><b>Створіть акаунт</b><span>Пошта й пароль, далі — ваша СТО з довідника й хто працює: самі чи з механіками.</span><div class="slice"><img loading="lazy" src="img/crop-signup.jpg" alt="Реєстрація, крок 2: назва СТО з довідника, місто, адреса, ім’я, телефон, «Працюю сам» або «Є механіки»" width="720" height="1222"></div></div>
-        <div><em>03</em><b>Сфотографуйте авто</b><span>Номер розпізнається, клієнт і знижка підставляються — можна оглядати.</span><div class="slice"><img loading="lazy" src="img/crop-intake.jpg" alt="Приймання: Volkswagen Passat, запис о 13:00 знайдено за номером, клієнт Олег Мельник зі знижкою −10%" width="720" height="471"></div></div>
+        <div><em>03</em><b>Сфотографуйте авто</b><span>Номер розпізнається, клієнт і знижка підставляються — можна оглядати.</span><div class="slice dup"><img loading="lazy" src="img/crop-intake.jpg" alt="Приймання: Volkswagen Passat, запис о 13:00 знайдено за номером, клієнт Олег Мельник зі знижкою −10%" width="720" height="471"></div></div>
       </div>
       <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">Android · Google Play</span></div>
     </div>
@@ -474,6 +495,7 @@ footer .low a{display:inline;padding:0;color:#A9A49B;text-decoration:underline;t
   document.querySelectorAll('.slice img, .phone img').forEach((im) => im.addEventListener('click', () => { lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt; lb.hidden = false; lb.querySelector('button').focus(); }));
   lb.addEventListener('click', () => { lb.hidden = true; });
   addEventListener('keydown', (e) => { if (!lb.hidden && e.key === 'Escape') lb.hidden = true; });
+  if (matchMedia('(max-width:600px)').matches) document.querySelectorAll('details[open]').forEach((d) => d.open = false);
 })();
 </script>
 </body>
