@@ -1,0 +1,305 @@
+# Збирає mech.vin на 8 мовах: / (uk), /ru/, /en/, /pl/, /de/, /cs/, /fr/, /es/
+import json, re, os, html as H, shutil
+from PIL import Image
+import sys
+sys.path.insert(0, os.path.dirname(__file__))
+from strings_a import S as SA
+from strings_b import S as SB
+S = {**SA, **SB}
+
+SITE = '/home/claude/mechvin-site'
+BASE = open('' + os.path.join(os.path.dirname(__file__), 'base.html') + '', encoding='utf-8').read()   # поточна сторінка: стилі й іконки
+LANGS = ['uk', 'ru', 'en', 'pl', 'de', 'cs', 'fr', 'es']
+PATH = {l: '/' if l == 'uk' else f'/{l}/' for l in LANGS}
+PLAY = 'https://play.google.com/store/apps/details?id=com.expansecode.mechvin'
+MO_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'es': 'es'}
+BV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en'}
+PRIV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en'}
+SHOTS = ['crop-agree', 'crop-client', 'crop-estimate', 'crop-intake', 'crop-money', 'crop-point', 'crop-profit', 'crop-salary',
+         'crop-sched', 'crop-send', 'crop-signup', 'crop-team', 'phone-login', 'phone-point', 'phone-prices', 'phone-sched']
+
+style = re.search(r'<style>.*?</style>', BASE, re.S).group(0)
+style = style.replace('</style>', '''
+/* перемикач мови */
+.langs{position:relative}
+.langs summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:14px;padding:8px 4px;min-height:44px}
+.langs summary::-webkit-details-marker{display:none}
+.langs summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:4px}
+.langs .lm{position:absolute;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px rgb(0 0 0/.35);padding:6px;display:grid;min-width:170px;z-index:20}
+.langs .lm a{text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.langs .lm a:hover{background:var(--bg)}
+.langs .lm a[aria-current]{background:var(--ysoft);font-weight:800}
+.langs .lm small{color:var(--mut);font-weight:700}
+.foot-langs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px}
+.foot-langs a{display:inline;padding:0;color:#A9A49B}
+.foot-langs a[aria-current]{color:#fff}
+/* «Kfz-Mechaniker» не розриваємо на дефісі */
+html[lang="de"] h1 .u{white-space:nowrap}
+@media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
+</style>''')
+sprite = BASE[BASE.index('<svg width="0" height="0"'):BASE.index('</svg>', BASE.rindex('</symbol>')) + 6]
+
+def esc(s): return H.escape(s, quote=True)
+def ic(k): return f'<svg class="ic"><use href="#{k}"/></svg>'
+ARR = ic('arr')
+
+def build(l):
+    T = S[l]
+    root = '' if l == 'uk' else '../'
+    imgdir = f'{root}img/' if l == 'uk' else f'{root}img/{l}/'
+    def img(name, alt, lazy=True):
+        w, h = Image.open(f'{SITE}/img/{"" if l == "uk" else l + "/"}{name}.jpg').size
+        return f'<img{" loading=\"lazy\"" if lazy else ""} src="{imgdir}{name}.jpg" alt="{esc(alt)}" width="{w}" height="{h}">'
+    MO = f'https://mechorbit.com/{MO_LOC.get(l, "en")}'
+    BV = f'https://book.vin/{BV_LOC.get(l, "en")}'
+    CRM = 'https://app.crmmech.com'
+    PRIV = f'/{PRIV_LOC.get(l, "en")}/privacy-policy'
+    url = 'https://mech.vin' + PATH[l]
+    cta = lambda cls='btn': f'<a class="{cls}" href="{PLAY}" target="_blank" rel="noopener">{T["cta"]} {ARR}</a>'
+    fill = lambda s: s.replace('{MO}', MO).replace('{CRM}', CRM).replace('{BV}', BV).replace('{PLAY}', PLAY)
+
+    alts = '\n'.join(f'<link rel="alternate" hreflang="{S[x]["html_lang"]}" href="https://mech.vin{PATH[x]}">' for x in LANGS)
+    alts += '\n<link rel="alternate" hreflang="x-default" href="https://mech.vin/en/">'
+    faq_items = [(q, fill(a)) for q, a in T['faq']]
+    strip = lambda h: H.unescape(re.sub(r'<[^>]+>', '', h))
+    org = {"@type": "Organization", "@id": "https://mechorbit.com/#organization", "name": "MECH Orbit", "legalName": "MECHORBIT OÜ", "url": MO, "email": "info@mechorbit.com", "sameAs": ["https://t.me/mechorbit"]}
+    graph = [org,
+      {"@type": "WebSite", "@id": "https://mech.vin/#website", "url": "https://mech.vin/", "name": "mech.vin", "inLanguage": [S[x]['html_lang'] for x in LANGS], "publisher": {"@id": "https://mechorbit.com/#organization"}},
+      {"@type": "MobileApplication", "@id": "https://mech.vin/#app", "name": "mech.vin", "alternateName": "MechVin", "url": url,
+       "description": T['ld_desc'], "operatingSystem": "Android", "applicationCategory": "BusinessApplication", "applicationSubCategory": T['ld_sub'],
+       "installUrl": PLAY, "downloadUrl": PLAY, "sameAs": [PLAY], "inLanguage": [S[x]['html_lang'] for x in LANGS], "featureList": T['ld_feat'],
+       "screenshot": [f'https://mech.vin/{imgdir.replace("../", "")}{n}.jpg' for n in ('phone-point', 'phone-sched', 'phone-prices')],
+       "publisher": {"@id": "https://mechorbit.com/#organization"},
+       "isPartOf": {"@type": "SoftwareApplication", "name": "MECH Orbit", "url": MO, "applicationCategory": "BusinessApplication"}},
+      {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": T['title'], "description": T['desc'], "inLanguage": T['html_lang'], "isPartOf": {"@id": "https://mech.vin/#website"}, "about": {"@id": "https://mech.vin/#app"}, "primaryImageOfPage": "https://mech.vin/img/og.jpg"},
+      {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": T['html_lang'], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faq_items]}]
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(',', ':'))
+    og = f'https://mech.vin/img/og{"" if l == "uk" else "-" + l}.jpg'
+
+    head = f'''<!DOCTYPE html>
+<html lang="{T['html_lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(T['title'])}</title>
+<meta name="description" content="{esc(T['desc'])}">
+<meta name="theme-color" content="#F2F1EC">
+<link rel="canonical" href="{url}">
+{alts}
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="application-name" content="mech.vin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mech.vin">
+<meta property="og:locale" content="{T['og_locale']}">
+{chr(10).join(f'<meta property="og:locale:alternate" content="{S[x]["og_locale"]}">' for x in LANGS if x != l)}
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{esc(T['og_title'])}">
+<meta property="og:description" content="{esc(T['desc'])}">
+<meta property="og:image" content="{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(T['og_alt'])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(T['og_title'])}">
+<meta name="twitter:description" content="{esc(T['desc'])}">
+<meta name="twitter:image" content="{og}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{ld}</script>
+{style}
+</head>'''
+
+    langmenu = ''.join(f'<a href="{root}{"" if x == "uk" else x + "/"}" hreflang="{S[x]["html_lang"]}" lang="{S[x]["html_lang"]}"{" aria-current=\"page\"" if x == l else ""}>{S[x]["name"]}<small>{S[x]["code"]}</small></a>' for x in LANGS)
+    nav = ''.join(f'<a href="#{a}">{b}</a>' for a, b in zip(['why', 'how', 'features', 'start', 'faq'], T['nav']))
+    why = '\n'.join(f'      <div class="wr"><div class="wr-t"><p class="was">{ic("x")}<s>{w}</s></p><h3>{h3}</h3><p class="win">{ic("okc")}{win}</p></div><div class="slice">{img(n, alt)}</div></div>'
+                    for (w, h3, win, alt), n in zip(T['why'], ['crop-agree', 'crop-send', 'crop-estimate', 'crop-sched', 'crop-money', 'crop-salary']))
+    steps = []
+    for k, ((h3, d, win, alt), n) in enumerate(zip(T['steps'], ['crop-intake', 'crop-point', 'crop-estimate', 'crop-client', 'crop-profit'])):
+        steps.append(f'<li class="st{" band st5" if k == 4 else ""}"><span class="num">0{k + 1}</span>\n          <div class="st-t"><h3>{h3}</h3><p>{d}</p><p class="win">{ic("okc")}{win}</p></div>\n          <div class="slice max{" dup" if k == 2 else ""}">{img(n, alt)}</div>\n        </li>')
+        if k == 3: steps.append(f'<li class="agreed"><hr><span class="pill-ok">{ic("okc")}{T["agreed"]}</span><hr></li>')
+    def ul(items, icons):
+        return '\n'.join(f'          <li>{ic(i)}<div><b>{b}</b><span{" class=k" if re.search(r"\d", s) else ""}>{s}</span></div></li>' for (b, s), i in zip(items, icons))
+    checks = '\n'.join(f'          <li>{ic(i)}<div><b>{b}</b><br><span style="font-weight:500;color:#C9C4BB">{s}</span></div></li>' for (b, s), i in zip(T['own'], ['usr', 'eye', 'coin']))
+    st = T['start']
+    faq = '\n'.join(f'          <details name="faq"{" open" if k == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for k, (q, a) in enumerate(faq_items))
+    foot_langs = ''.join(f'<a href="{root}{"" if x == "uk" else x + "/"}" hreflang="{S[x]["html_lang"]}" lang="{S[x]["html_lang"]}"{" aria-current=\"page\"" if x == l else ""}>{S[x]["name"]}</a>' for x in LANGS)
+    mo = MO_LOC.get(l, 'en')
+
+    body = f'''
+<body>
+{sprite}
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="{esc(T['home_aria'])}"><svg aria-hidden="true"><use href="#logo"/></svg>MECH <i>VIN</i></a>
+    <nav class="menu" aria-label="{esc(T['nav_aria'])}">
+      {nav}
+    </nav>
+    <details class="langs"><summary aria-label="{esc(T['lang_aria'])}">{T['code']}</summary><div class="lm">{langmenu}</div></details>
+    <a class="btn dk sm" href="{PLAY}" target="_blank" rel="noopener">{T['download']} {ARR}</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero-t">
+        <span class="lbl">{T['eyebrow']}</span>
+        <h1 id="h1">{T['h1a']} <span class="u">{T['h1u']}</span></h1>
+        <p class="lead">{T['lead']}</p>
+        <ul class="facts">
+{chr(10).join(f'          <li>{ic(i)}<span><b>{b}</b> — {s}</span></li>' for (b, s), i in zip(T['facts'], ['cam', 'tel', 'coin']))}
+        </ul>
+        <div class="row">
+          {cta()}
+          <a class="ghost" href="#why">{T['ghost']}</a>
+        </div>
+        <p class="small">{T['small']}</p>
+      </div>
+      <div class="stage">
+        <div class="photo"><img src="{root}img/brake.jpg" alt="{esc(T['alt_brake'])}" width="1200" height="701"></div>
+        <div class="phone">{img('phone-point', T['alt_phone'], lazy=False)}</div>
+        <div class="chip"><span class="ok">{ic('okc')}</span><span><b>{T['chip_b']}</b>{T['chip']}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="why" aria-labelledby="h-why">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="lbl">{T['why_lbl']}</span>
+        <h2 id="h-why">{T['why_h2a']} <span class="u">{T['why_h2u']}</span></h2>
+        <p class="demo">{T['demo']} <span>{T['demo_tag']}</span></p>
+      </div>
+      <div class="why">
+{why}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how" aria-labelledby="h-how" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="lbl">{T['how_lbl']}</span>
+        <h2 id="h-how">{T['how_h2a']} <span class="u">{T['how_h2u']}</span></h2>
+      </div>
+      <ol class="steps" style="list-style:none;margin:0;padding:0">
+        {(chr(10) + '        ').join(steps)}
+      </ol>
+      <div class="cta-line"><h3>{T['how_cta']}</h3>{cta()}</div>
+    </div>
+  </section>
+
+  <section class="sec" id="features" aria-labelledby="h-f" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><span class="lbl">{T['f_lbl']}</span><h2 id="h-f">{T['f_h2']}</h2></div>
+      <div class="feat">
+        <div><div class="phone">{img('phone-sched', T['rec_alt'])}</div><p class="cap" style="text-align:center">{T['rec_cap']}</p></div>
+        <div>
+          <span class="lbl">{T['rec_lbl']}</span>
+          <h3 class="big">{T['rec_h3']}</h3>
+          <ul class="list">
+{ul(T['rec'], ['cal', 'usr', 'box'])}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band owner" aria-labelledby="h-o">
+    <div class="wrap">
+      <div>
+        <span class="lbl">{T['own_lbl']}</span>
+        <h3 class="big" id="h-o">{T['own_h3']}</h3>
+        <ul class="checks">
+{checks}
+        </ul>
+      </div>
+      <div>
+        <div class="slice" style="max-width:440px;margin-left:auto;border-color:#000">{img('crop-team', T['own_alt'])}</div>
+        <p class="cap">{T['own_cap']}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-p">
+    <div class="wrap feat rev">
+      <div>
+        <span class="lbl">{T['pr_lbl']}</span>
+        <h3 class="big" id="h-p">{T['pr_h3a']} <span class="u">{T['pr_h3u']}</span></h3>
+        <ul class="list">
+{ul(T['pr'], ['wr', 'box', 'tel'])}
+        </ul>
+      </div>
+      <div><div class="phone">{img('phone-prices', T['pr_alt'])}</div><p class="cap" style="text-align:center">{T['pr_cap']}</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="start" aria-labelledby="h-s" style="padding-top:0">
+    <div class="wrap">
+      <span class="lbl">{T['s_lbl']}</span>
+      <h2 id="h-s" style="margin-top:14px">{T['s_h2a']} <span class="u">{T['s_h2u']}</span></h2>
+      <div class="how3">
+        <div><em>01</em><b>{st[0][0]}</b><span>{st[0][1]}</span><div class="phone">{img('phone-login', st[0][2])}</div></div>
+        <div><em>02</em><b>{st[1][0]}</b><span>{st[1][1]}</span><div class="slice">{img('crop-signup', st[1][2])}</div></div>
+        <div><em>03</em><b>{st[2][0]}</b><span>{st[2][1]}</span><div class="slice dup">{img('crop-intake', st[2][2])}</div></div>
+      </div>
+      <div class="row">{cta()}<span class="small">{T['small2']}</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="h-q" style="padding-top:0">
+    <div class="wrap">
+      <div class="faq" style="margin-top:0">
+        <div><span class="lbl">{T['q_lbl']}</span><h2 id="h-q" style="margin-top:14px;font-size:clamp(28px,3.2vw,42px)">{T['q_h2a']} <span class="u">{T['q_h2u']}</span></h2><p class="small" style="margin-top:12px;font-size:15px">{T['q_ask']} <a href="mailto:info@mechorbit.com">info@mechorbit.com</a>.</p></div>
+        <div>
+{faq}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="h-final">
+    <svg class="bg" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo"/></svg>
+    <div class="wrap">
+      <div><h2 id="h-final">{T['fin_h2']}</h2><p>{T['fin_p']}</p></div>
+      {cta('btn dk')}
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#top" style="color:#fff;padding:0"><svg aria-hidden="true"><use href="#logo"/></svg>MECH <i style="color:#141414">VIN</i></a><p style="color:#A9A49B;margin-top:8px">{T['foot_tag']}</p><nav class="foot-langs" aria-label="{esc(T['lang_aria'])}">{foot_langs}</nav></div>
+      <div><h4>{T['foot_eco']}</h4><a href="{MO}">{T['foot_mo']}</a><a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{mo}/academy">{T['foot_acad']}</a></div>
+      <div><h4>{T['foot_contacts']}</h4><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
+    </div>
+    <p class="low">© 2026 MECHORBIT OÜ · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{mo}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{mo}/public-offer" target="_blank" rel="noopener">{T['offer']}</a></p>
+  </div>
+</footer>
+
+<div class="lb" hidden role="dialog" aria-modal="true" aria-label="{esc(T['lb_aria'])}"><img alt=""><button aria-label="{esc(T['close'])}">×</button></div>
+<script>
+(() => {{
+  const lb = document.querySelector('.lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.slice img, .phone img').forEach((im) => im.addEventListener('click', () => {{ lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt; lb.hidden = false; lb.querySelector('button').focus(); }}));
+  lb.addEventListener('click', () => {{ lb.hidden = true; }});
+  addEventListener('keydown', (e) => {{ if (e.key !== 'Escape') return; if (!lb.hidden) lb.hidden = true; document.querySelectorAll('details.langs[open]').forEach((d) => d.open = false); }});
+  document.addEventListener('click', (e) => {{ document.querySelectorAll('details.langs[open]').forEach((d) => {{ if (!d.contains(e.target)) d.open = false; }}); }});
+  if (matchMedia('(max-width:600px)').matches) document.querySelectorAll('details[name="faq"][open]').forEach((d) => d.open = false);
+}})();
+</script>
+</body>
+</html>
+'''
+    out = f'{SITE}/index.html' if l == 'uk' else f'{SITE}/{l}/index.html'
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w', encoding='utf-8').write(head + body)
+    return out
+
+if __name__ == '__main__':
+    for l in LANGS:
+        print(build(l))

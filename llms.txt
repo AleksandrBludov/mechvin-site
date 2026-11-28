@@ -16,6 +16,17 @@
 - Постачальники: ціни й наявність запчастин у підключених постачальників — прямо в кошторисі.
 - Реєстрація поштою; розширені звіти, облік і друк документів — у CRMmech з тим самим входом.
 
+## Мовні версії сайту
+
+- [Українська](https://mech.vin/)
+- [Русский](https://mech.vin/ru/)
+- [English](https://mech.vin/en/)
+- [Polski](https://mech.vin/pl/)
+- [Deutsch](https://mech.vin/de/)
+- [Čeština](https://mech.vin/cs/)
+- [Français](https://mech.vin/fr/)
+- [Español](https://mech.vin/es/)
+
 ## Посилання
 
 - [mech.vin — головна](https://mech.vin/)

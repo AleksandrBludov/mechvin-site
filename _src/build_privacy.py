@@ -17,6 +17,7 @@ ul{padding-left:22px}
 li{margin:4px 0}"""
 LANGS = [('ua', 'uk', '← На головну'), ('ru', 'ru', '← На главную'), ('en', 'en', '← Home')]
 def build(lang, code, back):
+    home = '/' if lang == 'ua' else f'/{lang}/'
     rows = [l.split('|', 1) for l in open(f'{HERE}/privacy-{lang}.txt', encoding='utf-8').read().strip().split('\n')]
     out, inlist, title = [], False, ''
     for tag, txt in rows:
@@ -52,7 +53,7 @@ def build(lang, code, back):
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="logo" href="/">MECH<i>VIN</i></a><span><a href="/">{html.escape(back)}</a><span class="langs">{langs}</span></span></div>
+<div class="top"><a class="logo" href="{home}">MECH<i>VIN</i></a><span><a href="{home}">{html.escape(back)}</a><span class="langs">{langs}</span></span></div>
 {chr(10).join(out)}
 </div>
 </body>

@@ -4,7 +4,105 @@
     <loc>https://mech.vin/</loc>
     <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mech.vin/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mech.vin/de/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://mech.vin/cs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mech.vin/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mech.vin/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/en/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/ru/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mech.vin/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mech.vin/de/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://mech.vin/cs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mech.vin/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mech.vin/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/en/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/en/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mech.vin/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mech.vin/de/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://mech.vin/cs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mech.vin/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mech.vin/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/en/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/pl/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mech.vin/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mech.vin/de/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://mech.vin/cs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mech.vin/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mech.vin/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/en/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/de/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mech.vin/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mech.vin/de/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://mech.vin/cs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mech.vin/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mech.vin/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/en/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/cs/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mech.vin/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mech.vin/de/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://mech.vin/cs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mech.vin/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mech.vin/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/en/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/fr/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mech.vin/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mech.vin/de/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://mech.vin/cs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mech.vin/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mech.vin/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/en/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/es/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://mech.vin/pl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mech.vin/de/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://mech.vin/cs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mech.vin/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mech.vin/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/en/"/>
   </url>
   <url>
     <loc>https://mech.vin/ua/privacy-policy</loc>
