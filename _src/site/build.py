@@ -36,6 +36,15 @@ style = style.replace('</style>', '''
 /* «Kfz-Mechaniker» не розриваємо на дефісі */
 html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
+.own-shot{max-width:440px;margin-left:auto;border-color:#000}
+/* телефон і планшет: знімки екранів — по центру */
+@media(max-width:960px){
+  .wr .slice,.slice.max{justify-self:center;width:100%;max-width:360px}
+  .st .slice{grid-column:1/-1}
+  .own-shot{margin:0 auto}
+  .feat .phone,.how3 .phone{margin-left:auto;margin-right:auto}
+  .how3 .slice{max-width:360px;margin-left:auto;margin-right:auto}
+}
 </style>''')
 sprite = BASE[BASE.index('<svg width="0" height="0"'):BASE.index('</svg>', BASE.rindex('</symbol>')) + 6]
 
@@ -219,7 +228,7 @@ def build(l):
         </ul>
       </div>
       <div>
-        <div class="slice" style="max-width:440px;margin-left:auto;border-color:#000">{img('crop-team', T['own_alt'])}</div>
+        <div class="slice own-shot">{img('crop-team', T['own_alt'])}</div>
         <p class="cap">{T['own_cap']}</p>
       </div>
     </div>
