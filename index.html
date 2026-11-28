@@ -108,14 +108,11 @@ button{font-family:inherit;color:inherit}
 .cap{font-size:12px;color:var(--mut);text-align:center;margin-top:6px}
 
 /* навіщо */
-.whyp{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,3vh,32px);align-content:center}
-.whyp .tt{display:flex;flex-direction:column;gap:8px}
-.pains{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,18px);align-content:center}
-.pains li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.2vh,22px);display:flex;flex-direction:column;gap:8px}
-.pains s{display:flex;gap:8px;align-items:flex-start;text-decoration:none;font-weight:800;font-size:clamp(15px,1.3vw,18px);color:#8B2E2E;line-height:1.25}
-.pains s .ic{width:20px;height:20px;flex:none;margin-top:1px;stroke:#C0392B}
-.pains p{font-size:clamp(14px,1.15vw,15.5px);color:#3A3833;line-height:1.45}
 .proof{font-size:clamp(14px,1.2vw,16px);color:#3A3833;border-left:4px solid var(--y);padding-left:14px;max-width:62em}
+.was{display:flex;gap:8px;align-items:center;font-weight:800;color:#8B2E2E;font-size:clamp(14px,1.3vw,17px)}
+.was s{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#C0392B}
+.was .ic{width:18px;height:18px;stroke:#C0392B}
+#start .flow{grid-template-rows:auto minmax(0,1fr) auto}
 .win{display:flex;gap:8px;align-items:flex-start;font-weight:700;color:#1E6B33;font-size:clamp(14px,1.25vw,16px);line-height:1.35}
 .win .ic{width:20px;height:20px;flex:none;margin-top:1px}
 
@@ -143,6 +140,13 @@ button{font-family:inherit;color:inherit}
 .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--mut)}
 .foot a{color:var(--mut)}
 .foot .sp{flex:1}
+
+/* збільшення знімка */
+.shot img,.vis .phone img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:20;background:rgb(18 18 17/.94);display:grid;place-items:center;padding:clamp(12px,3vh,32px)}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:16px;box-shadow:0 30px 80px -20px #000}
+.lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font:800 22px/1 Manrope,sans-serif;cursor:pointer}
 
 /* нижня панель (телефон) */
 .bar{display:none}
@@ -181,12 +185,6 @@ button{font-family:inherit;color:inherit}
   .how3 .ic{grid-row:span 2;margin:0}
   .how3 span{margin-top:0;font-size:13.5px}
   .exp{flex-direction:column;align-items:flex-start;gap:6px}
-  .whyp{align-content:start;gap:12px}
-  .pains{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .pains li{padding:9px 10px;gap:3px;border-radius:14px}
-  .pains s{font-size:13.5px;gap:4px}
-  .pains s .ic{width:15px;height:15px;margin-top:1px}
-  .pains p{font-size:12px;line-height:1.32}
   .proof{font-size:13px;padding-left:10px}
   .win{font-size:13.5px}
   .faqp{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:10px}
@@ -197,7 +195,7 @@ button{font-family:inherit;color:inherit}
   .foot .sp{display:none}
 }
 @media (max-width:860px) and (max-height:700px){
-  .hero .small,.start .exp,.foot .eco,.whyp .proof{display:none}
+  .hero .small,.start .exp,.foot .eco,#start .proof{display:none}
   .faq summary{padding:9px 0}
 }
 @media (prefers-reduced-motion:no-preference){
@@ -261,17 +259,37 @@ button{font-family:inherit;color:inherit}
 
   <!-- 2. Навіщо -->
   <section class="page" id="why" aria-labelledby="h-why">
-    <div class="in whyp">
-      <div class="tt"><span class="lbl">Навіщо це вам</span><h2 id="h-why">Що зникне з вашого <span class="u">дня.</span></h2></div>
-      <ul class="pains">
-        <li><s><svg class="ic"><use href="#x"/></svg>«Мені цього не казали»</s><p>Клієнт бачить фото дефекту й сам відмічає, що робити. Погодження зберігається з датою й часом.</p></li>
-        <li><s><svg class="ic"><use href="#x"/></svg>Пояснення по телефону</s><p>Надіслали посилання — клієнт сам бачить фото, роботи й ціни. Ви в цей час працюєте.</p></li>
-        <li><s><svg class="ic"><use href="#x"/></svg>Ціни з голови й забуті роботи</s><p>Кошторис збирається з вашого прайсу. Закупка запчастин поруч — клієнт її не бачить.</p></li>
-        <li><s><svg class="ic"><use href="#x"/></svg>Зошит, листочки, записи у Viber</s><p>Запис по постах і вільні вікна — в одному місці. Авто приїхало — запис знайшовся за номером.</p></li>
-        <li><s><svg class="ic"><use href="#x"/></svg>«Скільки ж я заробив цього місяця?»</s><p>Прибуток з кожного авто й за місяць: роботи, націнка, зарплата помічника, витрати.</p></li>
-        <li><s><svg class="ic"><use href="#x"/></svg>Суперечки з помічником про гроші</s><p>Ставка й відсоток рахуються самі, аванси й виплати записані — обом видно одне й те саме.</p></li>
-      </ul>
-      <p class="proof"><b>Ми не продаємо теорію.</b> mech.vin — частина MECH Orbit: на цій системі мережа АвтоАтмосфера три роки веде свої СТО в Харкові й Черкасах.</p>
+    <div class="in flow" data-steps>
+      <div class="fhead">
+        <div class="tt"><span class="lbl">Навіщо це вам</span><h2 id="h-why">Що зникне з вашого <span class="u">дня.</span></h2></div>
+        <div class="chips" role="tablist" aria-label="Що зникне"><button role="tab" data-step="0"><span>1</span><i>«Не казали»</i></button><button role="tab" data-step="1"><span>2</span><i>Дзвінки</i></button><button role="tab" data-step="2"><span>3</span><i>Ціни</i></button><button role="tab" data-step="3"><span>4</span><i>Зошит</i></button><button role="tab" data-step="4"><span>5</span><i>Заробіток</i></button><button role="tab" data-step="5"><span>6</span><i>Помічник</i></button></div>
+      </div>
+      <div class="panes">
+        <div class="pane" data-pane role="tabpanel">
+          <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>«Мені цього не казали»</s></p><h3>Клієнт бачить фото дефекту й сам відмічає, що робити.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>Погодження зберігається з датою й часом — суперечку закриває один екран.</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-client.jpg" alt="Сторінка клієнта: кошторис на Volkswagen Golf, фото дефекту, зауваження механіка, позиції з галочками" width="720" height="1370"></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>Пояснення по телефону</s></p><h3>Надіслали посилання — клієнт усе бачить сам.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>Фото, роботи й ціни — у клієнта на телефоні. Ви в цей час працюєте.</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-send.jpg" alt="Надіслати клієнту: кошторис 11 750 ₴, посилання app.book.vin, перемикач «Показати фото дефектів»" width="720" height="720"></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>Ціни з голови й забуті роботи</s></p><h3>Кошторис збирається з вашого прайсу.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>Нічого не забуто, а закупку запчастин бачите тільки ви.</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-estimate.jpg" alt="Кошторис: заміна гальмівних колодок 1 500 ₴, заміна дисків 2 200 ₴, колодки передні 1 650 ₴ (закупка 1 200 ₴)" width="720" height="956"></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>Зошит, листочки, записи у Viber</s></p><h3>Запис по постах — в одному місці.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>Вільні вікна видно одразу, а авто знаходить свій запис за фото номера.</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
+          <div class="shot"><div class="phone"><img loading="lazy" src="img/phone-sched.jpg" alt="Запис: субота, 28 листопада, 5 авто; колонки Пост 1 і Пост 2, вільні вікна" width="720" height="1558"></div></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>«Скільки ж я заробив?»</s></p><h3>Прибуток видно ще до ремонту.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>На кожному авто: роботи + націнка − зарплата помічника. За місяць — у вкладці «Гроші».</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-approved.jpg" alt="Наряд Volkswagen Golf: буде прибутку 1 350 ₴ — роботи 1 500 ₴ + націнка 450 ₴ − механіку 600 ₴; клієнт погодив кошторис 3 150 ₴" width="720" height="1056"></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><p class="was"><svg class="ic"><use href="#x"/></svg><s>Суперечки з помічником про гроші</s></p><h3>Зарплата помічника рахується сама.</h3><p class="win"><svg class="ic"><use href="#okc"/></svg>Ставка, відсоток, виплати й баланс — обом видно одні й ті самі цифри.</p><span class="demo hide-m">Знімок з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-salary.jpg" alt="Зарплата: Олег Коваль, ставка 8 000 ₴ + 40% робіт; нараховано 5 200 ₴, виплачено 5 000 ₴, баланс 8 200 ₴" width="720" height="858"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -286,15 +304,15 @@ button{font-family:inherit;color:inherit}
       </div>
       <div class="panes">
         <div class="pane" data-pane role="tabpanel">
-          <div class="t"><div class="num">01</div><h3>Прийняв авто</h3><p class="d">Сфотографували — номер розпізнано, клієнт і його знижка підставились самі. Якщо авто записане — запис теж.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Не переписуєте номер і не шукаєте клієнта в телефоні.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b></span><div class="step-nav"></div></div>
+          <div class="t"><div class="num">01</div><h3>Прийняв авто</h3><p class="d">Сфотографували — номер розпізнано, клієнт і його знижка підставились самі. Якщо авто записане — запис теж.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Не переписуєте номер і не шукаєте клієнта в телефоні.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
           <div class="shot"><img class="crop" src="img/crop-intake.jpg" alt="Приймання: Volkswagen Passat, запис о 13:00 знайдено за номером, клієнт Олег Мельник зі знижкою −10%" width="720" height="471"></div>
         </div>
         <div class="pane" data-pane role="tabpanel" hidden>
-          <div class="t"><div class="num">02</div><h3>Оглянув</h3><p class="d">Фото й голосові зауваження — по вузлах, у картці цього авто. Без набору тексту.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Руки в мастилі — не завада: сфотографували й сказали.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b></span><div class="step-nav"></div></div>
+          <div class="t"><div class="num">02</div><h3>Оглянув</h3><p class="d">Фото й голосові зауваження — по вузлах, у картці цього авто. Без набору тексту.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Руки в мастилі — не завада: сфотографували й сказали.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
           <div class="shot"><img class="crop" loading="lazy" src="img/crop-point.jpg" alt="Передні колодки: фото, статус «Потрібна заміна», голосове 0:08 — «Передні колодки зношені»" width="720" height="816"></div>
         </div>
         <div class="pane" data-pane role="tabpanel" hidden>
-          <div class="t"><div class="num">03</div><h3>Склав кошторис</h3><p class="d">Роботи — з вашого прайсу, для легкової чи позашляховика. Запчастини — з вашою ціною й закупкою, яку клієнт не бачить.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Нічого не забуто, ціна не з голови — і видно вашу націнку.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b></span><div class="step-nav"></div></div>
+          <div class="t"><div class="num">03</div><h3>Склав кошторис</h3><p class="d">Роботи — з вашого прайсу, для легкової чи позашляховика. Запчастини — з вашою ціною й закупкою, яку клієнт не бачить.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Нічого не забуто, ціна не з голови — і видно вашу націнку.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
           <div class="shot"><img class="crop" loading="lazy" src="img/crop-estimate.jpg" alt="Кошторис: заміна гальмівних колодок 1 500 ₴, заміна дисків 2 200 ₴, колодки передні 1 650 ₴ (закупка 1 200 ₴)" width="720" height="956"></div>
         </div>
         <div class="pane" data-pane role="tabpanel" hidden>
@@ -302,7 +320,7 @@ button{font-family:inherit;color:inherit}
           <div class="shot"><img class="crop" loading="lazy" src="img/crop-client.jpg" alt="Сторінка клієнта: кошторис на Volkswagen Golf, фото й зауваження механіка, роботи з галочками для погодження" width="720" height="1370"></div>
         </div>
         <div class="pane" data-pane role="tabpanel" hidden>
-          <div class="t"><div class="num">05</div><h3>Побачив гроші</h3><p class="d">Роботи й націнка на запчастини мінус зарплата помічника й інші витрати — прибуток з кожного авто й за місяць.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Наприкінці місяця не гадаєте, скільки заробили.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b></span><div class="step-nav"></div></div>
+          <div class="t"><div class="num">05</div><h3>Побачив гроші</h3><p class="d">Роботи й націнка на запчастини мінус зарплата помічника й інші витрати — прибуток з кожного авто й за місяць.</p><p class="win"><svg class="ic"><use href="#okc"/></svg>Наприкінці місяця не гадаєте, скільки заробили.</p><span class="demo hide-m">Знімки з застосунку <b>ДЕМО-ДАНІ</b> · натисніть, щоб збільшити</span><div class="step-nav"></div></div>
           <div class="shot"><img class="crop" loading="lazy" src="img/crop-money.jpg" alt="Гроші за листопад, закриті ремонти: прибуток 14 680 ₴ — націнка на запчастини 3 310 ₴, роботи й послуги 19 100 ₴, ЗП з робіт і послуг −7 130 ₴, інші витрати −600 ₴; прибуток по кожній машині" width="720" height="1265"></div>
         </div>
       </div>
@@ -355,15 +373,26 @@ button{font-family:inherit;color:inherit}
 
   <!-- 5. Почати -->
   <section class="page" id="start" aria-labelledby="h-s">
-    <div class="in start">
-      <div><span class="lbl">Як почати</span><h2 id="h-s" style="margin-top:10px">Три кроки — і можна <span class="u">приймати авто.</span></h2></div>
-      <div class="how3">
-        <div><em>01</em><svg class="ic"><use href="#tel"/></svg><b>Встановіть mech.vin</b><span>З Google Play на Android.</span></div>
-        <div><em>02</em><svg class="ic"><use href="#usr"/></svg><b>Створіть акаунт</b><span>Пошта й пароль, знайдіть свою СТО в довіднику.</span></div>
-        <div><em>03</em><svg class="ic"><use href="#cam"/></svg><b>Сфотографуйте авто</b><span>Номер розпізнається — можна оглядати.</span></div>
+    <div class="in flow" data-steps>
+      <div class="fhead">
+        <div class="tt"><span class="lbl">Як почати</span><h2 id="h-s">Три кроки — і можна <span class="u">приймати авто.</span></h2></div>
+        <div class="chips" role="tablist" aria-label="Як почати"><button role="tab" data-step="0"><span>1</span><i>Встановіть</i></button><button role="tab" data-step="1"><span>2</span><i>Акаунт</i></button><button role="tab" data-step="2"><span>3</span><i>Перше авто</i></button></div>
       </div>
-      <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">У застосунку є демо — можна пройти весь шлях на прикладі.</span></div>
-      <div class="exp"><span class="lbl">З досвіду АвтоАтмосфери</span><p>Створено на постах — для роботи на постах. Ми не продаємо теорію: ми так працюємо самі.</p></div>
+      <div class="panes">
+        <div class="pane" data-pane role="tabpanel">
+          <div class="t"><h3>Встановіть mech.vin</h3><p class="d">З Google Play на Android. Немає акаунта — «Створити». Хочете спершу подивитись — «Подивитись демо».</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a><div class="step-nav"></div></div>
+          <div class="shot"><div class="phone"><img loading="lazy" src="img/phone-login.jpg" alt="Перший екран mech.vin: вхід, «Створити» акаунт і кнопка «Подивитись демо»" width="720" height="1558"></div></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><h3>Створіть акаунт</h3><p class="d">Пошта й пароль, далі — ваша СТО з довідника й хто працює: самі чи з механіками.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-signup.jpg" alt="Реєстрація, крок 2: назва СТО з довідника, місто, адреса, ім’я, телефон, «Працюю сам» або «Є механіки»" width="720" height="1222"></div>
+        </div>
+        <div class="pane" data-pane role="tabpanel" hidden>
+          <div class="t"><h3>Сфотографуйте авто</h3><p class="d">Номер розпізнається, клієнт і знижка підставляються — можна оглядати.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Завантажити в Google Play <svg class="ic"><use href="#arr"/></svg></a><div class="step-nav"></div></div>
+          <div class="shot"><img class="crop" loading="lazy" src="img/crop-intake.jpg" alt="Приймання: Volkswagen Passat, запис о 13:00 знайдено за номером, клієнт Олег Мельник зі знижкою −10%" width="720" height="471"></div>
+        </div>
+      </div>
+      <p class="proof"><b>Ми не продаємо теорію.</b> mech.vin — частина MECH Orbit: на цій системі мережа АвтоАтмосфера три роки веде свої СТО в Харкові й Черкасах.</p>
     </div>
   </section>
 
@@ -396,6 +425,8 @@ button{font-family:inherit;color:inherit}
 
 <button class="side prev" aria-label="Попередня сторінка"><svg class="ic"><use href="#arr"/></svg></button>
 <button class="side next" aria-label="Наступна сторінка"><svg class="ic"><use href="#arr"/></svg></button>
+
+<div class="lb" hidden role="dialog" aria-modal="true" aria-label="Знімок з застосунку"><img alt=""><button aria-label="Закрити">×</button></div>
 
 <nav class="bar" aria-label="Сторінки">
   <button data-go="0"><svg class="ic"><use href="#home"/></svg>Головна</button>
@@ -431,7 +462,11 @@ button{font-family:inherit;color:inherit}
   gos.forEach((b) => b.addEventListener('click', () => go(+b.dataset.go)));
   prev.addEventListener('click', () => go(cur - 1));
   next.addEventListener('click', () => go(cur + 1));
+  const lb = document.querySelector('.lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.shot img, .vis .phone img').forEach((im) => im.addEventListener('click', () => { lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt; lb.hidden = false; lb.querySelector('button').focus(); }));
+  lb.addEventListener('click', () => { lb.hidden = true; });
   addEventListener('keydown', (e) => {
+    if (!lb.hidden) { if (e.key === 'Escape') lb.hidden = true; return; }
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('summary,input,textarea')) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
