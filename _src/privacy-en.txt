@@ -1,0 +1,71 @@
+H1|Privacy Policy for MECH.VIN
+P|MECH.VIN is a mobile application for auto mechanics, part of the MECHOrbit ecosystem. In it, the mechanic receives tasks, goes through diagnostic checklists, takes photos and voice notes and updates job statuses, and the app calculates their earnings. MECH.VIN does not perform video surveillance. This Privacy Policy explains what information we collect, how we use it and how we protect it.
+P|By using MECH.VIN, you agree to the terms of this Policy. The app is available on Google Play, but only a mechanic whose service station (a MECHOrbit client) has added them in CRMmech can sign in.
+H4|1. Information We Collect
+H5|1.1 Vehicle and Work Order Data
+P|MECH.VIN receives vehicle data from the work order in CRMmech, where it is entered by the service station staff. In the app, the mechanic sees:
+LI|The license plate number, make and model from the work order;
+LI|Assigned tasks and the diagnostic checklist;
+LI|Job stages and when they changed;
+LI|Parts status for that vehicle.
+P|MECH.VIN does not record video and does not recognize license plates. Only authorized service station staff have access to vehicle data.
+H5|1.2 Photos and Voice Notes
+P|The mechanic takes photos and voice notes in the app themselves — they are attached to the work order in CRMmech. Photos may show:
+LI|Vehicle damage and defects upon intake;
+LI|Worn or defective parts during repair;
+LI|Completed work to confirm quality;
+LI|Vehicle condition after service completion.
+P|Photos and voice notes are stored in the service station’s secure archive in CRMmech. Car owners currently see only the estimate and approve its items; defect photos are not shared with customers.
+H5|1.3 Mechanic and Staff Data
+P|The system records for each mechanic:
+LI|Assigned tasks and checklists;
+LI|Time spent on each operation;
+LI|Salary accrued per day/week/month;
+LI|Workload and productivity metrics;
+LI|Status of ordered spare parts.
+H5|1.4 Technical Data
+P|When using the app, the following is automatically collected:
+LI|Device IP address;
+LI|Mobile device type, model and OS version;
+LI|Date and time of actions performed;
+LI|App feature usage data;
+LI|Access to the phone’s camera and microphone — only at the moment the mechanic takes a photo or records a voice note.
+H4|2. Phone Camera and Microphone
+P|MECH.VIN is not a video surveillance system. Please note the following:
+LI|The app does not record video or stream images from service bays;
+LI|The phone camera is turned on only when the mechanic takes a photo;
+LI|The microphone is turned on only while a voice note is being recorded;
+LI|The app does not recognize license plates;
+LI|Photos and voice notes are not shared with third parties without your consent.
+H4|3. How We Use Collected Data
+P|Collected data is used exclusively to:
+LI|Automate accounting and management processes at the service station;
+LI|Build a transparent service history for each vehicle;
+LI|Calculate mechanic salaries based on completed work;
+LI|Protect service stations from unfounded client complaints;
+LI|Give station owners a real picture of workload and efficiency;
+LI|Improve service quality and eliminate situations where "nobody told me that".
+H4|4. Data Storage and Security
+P|All data is stored on secure servers in EU countries. We use bank-level encryption.
+LI|Mechanic data is deactivated upon dismissal, but the work history is retained;
+LI|Vehicle and service data is stored indefinitely in the client card.
+H4|5. Sharing Data with Third Parties
+P|We do not sell or share your data with third parties for marketing purposes. Data may only be shared:
+LI|With MECHOrbit technical partners maintaining the infrastructure;
+LI|With law enforcement authorities upon lawful request;
+LI|With the explicit consent of the service station owner or mechanic.
+H4|6. User Rights
+P|Every mechanic and service station administrator has the right to:
+LI|View their own data in the system;
+LI|Request correction of incorrect data;
+LI|Request account deactivation;
+LI|Receive information about what data is stored.
+H4|7. Minors
+P|MECH.VIN is intended exclusively for business use. We do not collect data from individuals under 18 years of age.
+H4|8. Cookies
+P|The MECHOrbit web interface uses cookies to maintain sessions and for analytics. You may disable cookies in your browser settings.
+H4|9. Changes to This Policy
+P|We may update this Privacy Policy. We will notify you of significant changes through the app interface or by email.
+H4|10. Contact Us
+P|For privacy and data protection inquiries, please contact us:
+P|Email: forbludov@gmail.com | Phone: +380 (68) 550 42 02
