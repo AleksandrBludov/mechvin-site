@@ -160,7 +160,7 @@ def build(l):
 </head>'''
 
     langmenu = ''.join(f'<a href="{root}{"" if x == "uk" else x + "/"}" hreflang="{S[x]["html_lang"]}" lang="{S[x]["html_lang"]}"{" aria-current=\"page\"" if x == l else ""}>{S[x]["name"]}<small>{S[x]["code"]}</small></a>' for x in LANGS)
-    nav = ''.join(f'<a href="#{a}">{b}</a>' for a, b in zip(['why', 'how', 'features', 'price', 'start', 'faq'], T['nav'][:3] + [PR['nav']] + T['nav'][3:]))
+    nav = ''.join(f'<a href="#{a}">{b}</a>' for a, b in zip(['why', 'price', 'start', 'faq'], [T['nav'][0], PR['nav'], T['nav'][3], T['nav'][4]]))
     why = '\n'.join(f'      <div class="wr"><div class="wr-t"><p class="was">{ic("x")}<s>{w}</s></p><h3>{h3}</h3><p class="win">{ic("okc")}{win}</p></div><div class="slice">{img(n, alt)}</div></div>'
                     for (w, h3, win, alt), n in zip(T['why'], ['crop-agree', 'crop-send', 'crop-estimate', 'crop-sched', 'crop-money', 'crop-salary']))
     steps = []
@@ -226,64 +226,6 @@ def build(l):
       <div class="why">
 {why}
       </div>
-    </div>
-  </section>
-
-  <section class="sec" id="how" aria-labelledby="h-how" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-h">
-        <span class="lbl">{T['how_lbl']}</span>
-        <h2 id="h-how">{T['how_h2a']} <span class="u">{T['how_h2u']}</span></h2>
-      </div>
-      <ol class="steps" style="list-style:none;margin:0;padding:0">
-        {(chr(10) + '        ').join(steps)}
-      </ol>
-      <div class="cta-line"><h3>{T['how_cta']}</h3>{cta()}</div>
-    </div>
-  </section>
-
-  <section class="sec" id="features" aria-labelledby="h-f" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-h"><span class="lbl">{T['f_lbl']}</span><h2 id="h-f">{T['f_h2']}</h2></div>
-      <div class="feat">
-        <div><div class="slice clients-shot">{img('crop-clients', T['rec_alt'])}</div><p class="cap" style="text-align:center">{T['rec_cap']}</p></div>
-        <div>
-          <span class="lbl">{T['rec_lbl']}</span>
-          <h3 class="big">{T['rec_h3']}</h3>
-          <ul class="list">
-{ul(T['rec'][1:], ['usr', 'box'])}
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band owner" aria-labelledby="h-o">
-    <div class="wrap">
-      <div>
-        <span class="lbl">{T['own_lbl']}</span>
-        <h3 class="big" id="h-o">{T['own_h3']}</h3>
-        <ul class="checks">
-{checks}
-        </ul>
-      </div>
-      <div>
-        <div class="slice own-shot">{img('crop-team', T['own_alt'])}</div>
-        <p class="cap">{T['own_cap']}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-p">
-    <div class="wrap feat rev">
-      <div>
-        <span class="lbl">{T['pr_lbl']}</span>
-        <h3 class="big" id="h-p">{T['pr_h3a']} <span class="u">{T['pr_h3u']}</span></h3>
-        <ul class="list">
-{ul([(b, s + (PR['sup'] if k == 2 else '')) for k, (b, s) in enumerate(T['pr'])], ['wr', 'box', 'tel'])}
-        </ul>
-      </div>
-      <div><div class="phone">{img('phone-prices', T['pr_alt'])}</div><p class="cap" style="text-align:center">{T['pr_cap']}</p></div>
     </div>
   </section>
 
