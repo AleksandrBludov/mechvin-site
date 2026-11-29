@@ -311,6 +311,13 @@ html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
 .clients-shot{max-width:380px;margin:0 auto}
+/* QR на компʼютері, підказка для iPhone */
+.qr{display:none}
+@media(min-width:961px) and (hover:hover){.qr{display:flex;align-items:center;gap:14px;margin-top:4px}.qr img{width:96px;height:96px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}.qr span{font-size:14px;font-weight:600;color:var(--mut);max-width:15em}}
+.ios-note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--y);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.ios-note[hidden]{display:none}
+.ios-note p{font-weight:600;font-size:15px}
+.ios-note .row{gap:14px;align-items:center}
 /* «Три кроки»: три телефони однакового розміру на одній лінії */
 .how3>div{display:flex;flex-direction:column}
 .how3>div>span{margin-bottom:18px}
@@ -382,7 +389,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
       <a href="#why">Para qué</a><a href="#price">Precios</a><a href="#start">Empezar</a><a href="#faq">Preguntas</a>
     </nav>
     <details class="langs"><summary aria-label="Idioma del sitio">ES</summary><div class="lm"><a href="../" hreflang="uk" lang="uk">Українська<small>UA</small></a><a href="../ru/" hreflang="ru" lang="ru">Русский<small>RU</small></a><a href="../en/" hreflang="en" lang="en">English<small>EN</small></a><a href="../pl/" hreflang="pl" lang="pl">Polski<small>PL</small></a><a href="../de/" hreflang="de" lang="de">Deutsch<small>DE</small></a><a href="../cs/" hreflang="cs" lang="cs">Čeština<small>CS</small></a><a href="../fr/" hreflang="fr" lang="fr">Français<small>FR</small></a><a href="../es/" hreflang="es" lang="es" aria-current="page">Español<small>ES</small></a></div></details>
-    <a class="btn dk sm" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Descargar <svg class="ic"><use href="#arr"/></svg></a>
+    <a class="btn dk sm" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin&hl=es&referrer=utm_source%3Dmech.vin%26utm_medium%3Dsite%26utm_campaign%3Des%26utm_content%3Dheader" target="_blank" rel="noopener" data-cta="header">Descargar <svg class="ic"><use href="#arr"/></svg></a>
   </div>
   <nav class="secnav" aria-label="Secciones de la página"><a href="#why">Para qué</a><a href="#price">Precios</a><a href="#start">Empezar</a><a href="#faq">Preguntas</a></nav>
 </header>
@@ -399,11 +406,13 @@ html[lang="de"] h1 .u{white-space:nowrap}
           <li><svg class="ic"><use href="#tel"/></svg><span><b>Presupuesto</b> — por enlace, el cliente lo aprueba</span></li>
           <li><svg class="ic"><use href="#coin"/></svg><span><b>Beneficio</b> — visible en cada coche</span></li>
         </ul>
+        <div class="ios-note" hidden><p>Todavía no hay versión para iPhone. Sigue nuestro canal de Telegram: allí lo anunciaremos primero.</p><div class="row"><a class="btn dk sm" href="https://t.me/mechorbit" target="_blank" rel="noopener">Canal de Telegram</a><a class="ghost" href="mailto:info@mechorbit.com?subject=mech.vin%20para%20iPhone">Escríbenos</a></div></div>
         <div class="row">
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Disponible en Google Play <svg class="ic"><use href="#arr"/></svg></a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin&hl=es&referrer=utm_source%3Dmech.vin%26utm_medium%3Dsite%26utm_campaign%3Des%26utm_content%3Dhero" target="_blank" rel="noopener" data-cta="hero">Descargar gratis <svg class="ic"><use href="#arr"/></svg></a>
           <a class="ghost" href="#why">Para qué te sirve →</a>
         </div>
         <p class="small">Android · Google Play · Registro con e-mail</p>
+        <div class="qr"><img src="../img/qr-es.svg" alt="QR: mech.vin — Google Play" width="96" height="96"><span>Escanea con la cámara del móvil para instalar</span></div>
       </div>
       <div class="stage">
         <div class="photo"><img src="../img/brake.jpg" alt="Frenos delanteros en el elevador: disco y pastillas desgastadas" width="1200" height="701"></div>
@@ -439,7 +448,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
         <div class="tier pro"><h3>Taller Pro</h3><p class="pr">€10<small> / mes</small></p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Propietario y 2 mecánicos</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Vehículos ilimitados</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Revisión y presupuesto por voz</span></li><li><svg class="ic"><use href="#okc"/></svg><span>VIN y kilometraje desde una foto</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Historial del vehículo y recordatorios a clientes</span></li></ul><p class="seats">Cada mecánico más +€5 / mes</p></div>
         <div class="tier"><h3>CRMmech</h3><p class="pr">€29<small> / mes</small></p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Todo lo de Pro</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Tus proveedores: precios, almacenes, stock</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Informes, almacén, nóminas de todo el personal</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Versión completa en el ordenador</span></li></ul></div>
       </div>
-      <div class="row tiers-foot"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Empezar gratis <svg class="ic"><use href="#arr"/></svg></a><span class="small">Cualquier plan de pago de CRMmech ya incluye Pro.</span></div>
+      <div class="row tiers-foot"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin&hl=es&referrer=utm_source%3Dmech.vin%26utm_medium%3Dsite%26utm_campaign%3Des%26utm_content%3Dprice" target="_blank" rel="noopener" data-cta="price">Empezar gratis <svg class="ic"><use href="#arr"/></svg></a><span class="small">Cualquier plan de pago de CRMmech ya incluye Pro.</span></div>
     </div>
   </section>
 
@@ -452,7 +461,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
         <div><em>02</em><b>Crea una cuenta</b><span>E-mail y contraseña; después, tu taller del directorio y quién trabaja: tú solo o con mecánicos.</span><div class="phone"><img loading="lazy" src="../img/es/phone-signup.jpg" alt="Registro, paso 2: nombre del taller, ciudad, dirección, nombre, teléfono, «Trabajo solo» o «Tengo mecánicos»" width="720" height="1558"></div></div>
         <div><em>03</em><b>Fotografía el coche</b><span>La matrícula se reconoce y el cliente y el descuento se rellenan: ya puedes revisar.</span><div class="phone"><img loading="lazy" src="../img/es/phone-photo.jpg" alt="Recepción del coche: foto hecha, reconociendo la matrícula — ya puedes dictar" width="720" height="1558"></div></div>
       </div>
-      <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Disponible en Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">Android · Google Play</span></div>
+      <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin&hl=es&referrer=utm_source%3Dmech.vin%26utm_medium%3Dsite%26utm_campaign%3Des%26utm_content%3Dstart" target="_blank" rel="noopener" data-cta="start">Disponible en Google Play <svg class="ic"><use href="#arr"/></svg></a><span class="small">Android · Google Play</span></div>
     </div>
   </section>
 
@@ -467,7 +476,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
           <details name="faq"><summary>¿Y si tengo un ayudante?</summary><p>Añádelo por e-mail en Perfil → Mi taller. Le llega un correo para crear su contraseña y verá sus coches y lo que gana. Él te pasa la revisión y tú haces el presupuesto.</p></details>
           <details name="faq"><summary>¿Cómo aprueba el cliente el presupuesto?</summary><p>La app te da un enlace: se lo pegas al cliente en Viber, Telegram o WhatsApp. El cliente lo abre en el móvil (una página de <a href="https://book.vin/en">Bookvin</a>), ve las fotos de los defectos, marca lo que quiere y aprueba. La aprobación se guarda con fecha y hora.</p></details>
           <details name="faq"><summary>¿De dónde salen los precios?</summary><p>Las tarifas vienen rellenadas desde el principio: 99 trabajos con precios de facturas reales de talleres, para turismos y SUV. Cambia los precios con un toque o sube tus facturas desde Excel.</p></details>
-          <details name="faq"><summary>¿En qué móviles funciona?</summary><p>En Android: instala mech.vin desde <a href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin">Google Play</a>.</p></details>
+          <details name="faq"><summary>¿En qué móviles funciona?</summary><p>En Android: instala mech.vin desde <a href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin&hl=es&referrer=utm_source%3Dmech.vin%26utm_medium%3Dsite%26utm_campaign%3Des%26utm_content%3Dfaq">Google Play</a>.</p></details>
         </div>
       </div>
     </div>
@@ -477,7 +486,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
     <svg class="bg" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo"/></svg>
     <div class="wrap">
       <div><h2 id="h-final">Empieza por el primer coche.</h2><p>Instala mech.vin desde Google Play: la app tiene una demo para recorrer todo el proceso con un ejemplo.</p></div>
-      <a class="btn dk" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin" target="_blank" rel="noopener">Disponible en Google Play <svg class="ic"><use href="#arr"/></svg></a>
+      <a class="btn dk" href="https://play.google.com/store/apps/details?id=com.expansecode.mechvin&hl=es&referrer=utm_source%3Dmech.vin%26utm_medium%3Dsite%26utm_campaign%3Des%26utm_content%3Dfinal" target="_blank" rel="noopener" data-cta="final">Disponible en Google Play <svg class="ic"><use href="#arr"/></svg></a>
     </div>
   </section>
 </main>
@@ -501,6 +510,8 @@ html[lang="de"] h1 .u{white-space:nowrap}
   addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!lb.hidden) lb.hidden = true; document.querySelectorAll('details.langs[open]').forEach((d) => d.open = false); });
   document.addEventListener('click', (e) => { document.querySelectorAll('details.langs[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
   if (matchMedia('(max-width:600px)').matches) document.querySelectorAll('details[name="faq"][open]').forEach((d) => d.open = false);
+  // iPhone / iPad: Google Play не підходить — показуємо, як дізнатися про версію для iPhone
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('.ios-note')?.removeAttribute('hidden');
   // поточний розділ підсвічується в меню й у рядку розділів
   const links = [...document.querySelectorAll('.menu a, .secnav a')], bar = document.querySelector('.secnav');
   const mark = (id) => links.forEach((a) => {

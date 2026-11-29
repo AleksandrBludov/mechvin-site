@@ -1,0 +1,11 @@
+# Кнопка першого екрана, QR на компʼютері й блок для iPhone
+I = {
+ 'uk': dict(cta='Завантажити безкоштовно', qr='Наведіть камеру телефона — і встановіть', ios='Версії для iPhone поки немає. Підпишіться на наш Telegram — там першими повідомимо, коли вона зʼявиться.', tg='Telegram-канал', mail='Написати на пошту', subj='mech.vin для iPhone'),
+ 'ru': dict(cta='Скачать бесплатно', qr='Наведите камеру телефона — и установите', ios='Версии для iPhone пока нет. Подпишитесь на наш Telegram — там первыми сообщим, когда она появится.', tg='Telegram-канал', mail='Написать на почту', subj='mech.vin для iPhone'),
+ 'en': dict(cta='Download for free', qr='Point your phone camera here to install', ios='There is no iPhone version yet. Follow our Telegram channel — we’ll announce it there first.', tg='Telegram channel', mail='Email us', subj='mech.vin for iPhone'),
+ 'pl': dict(cta='Pobierz za darmo', qr='Zeskanuj aparatem telefonu i zainstaluj', ios='Wersji na iPhone’a jeszcze nie ma. Obserwuj nasz kanał na Telegramie — tam pierwsi damy znać, gdy się pojawi.', tg='Kanał na Telegramie', mail='Napisz e-mail', subj='mech.vin na iPhone'),
+ 'de': dict(cta='Kostenlos herunterladen', qr='Mit der Handykamera scannen und installieren', ios='Eine iPhone-Version gibt es noch nicht. Folgen Sie unserem Telegram-Kanal — dort melden wir sie zuerst.', tg='Telegram-Kanal', mail='E-Mail schreiben', subj='mech.vin für iPhone'),
+ 'cs': dict(cta='Stáhnout zdarma', qr='Naskenujte fotoaparátem telefonu a nainstalujte', ios='Verze pro iPhone zatím není. Sledujte náš kanál na Telegramu — tam dáme vědět jako první, až bude.', tg='Kanál na Telegramu', mail='Napsat e-mail', subj='mech.vin pro iPhone'),
+ 'fr': dict(cta='Télécharger gratuitement', qr='Scannez avec l’appareil photo de votre téléphone pour installer', ios='Pas encore de version iPhone. Suivez notre canal Telegram — nous l’y annoncerons en premier.', tg='Canal Telegram', mail='Nous écrire', subj='mech.vin pour iPhone'),
+ 'es': dict(cta='Descargar gratis', qr='Escanea con la cámara del móvil para instalar', ios='Todavía no hay versión para iPhone. Sigue nuestro canal de Telegram: allí lo anunciaremos primero.', tg='Canal de Telegram', mail='Escríbenos', subj='mech.vin para iPhone'),
+}

@@ -7,6 +7,9 @@ from strings_a import S as SA
 from strings_b import S as SB
 S = {**SA, **SB}
 from strings_price import P as PRICE, tiers as TIERS
+from strings_install import I as INST
+from urllib.parse import quote
+import qrcode, qrcode.image.svg
 PHOTO_ALT = {'uk': 'Приймання авто: фото зроблено, номер розпізнається — можна вже диктувати', 'ru': 'Приёмка авто: фото сделано, номер распознаётся — можно уже диктовать', 'en': 'Car check-in: photo taken, plate being recognised — you can start dictating', 'pl': 'Przyjęcie auta: zdjęcie zrobione, tablica jest rozpoznawana — można już dyktować', 'de': 'Fahrzeugannahme: Foto gemacht, Kennzeichen wird erkannt — Sie können schon diktieren', 'cs': 'Příjem auta: fotka pořízena, SPZ se rozpoznává — už můžete diktovat', 'fr': 'Réception du véhicule : photo prise, plaque en cours de lecture — vous pouvez déjà dicter', 'es': 'Recepción del coche: foto hecha, reconociendo la matrícula — ya puedes dictar'}
 
 SITE = '/home/claude/mechvin-site'
@@ -40,6 +43,13 @@ html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
 .clients-shot{max-width:380px;margin:0 auto}
+/* QR на компʼютері, підказка для iPhone */
+.qr{display:none}
+@media(min-width:961px) and (hover:hover){.qr{display:flex;align-items:center;gap:14px;margin-top:4px}.qr img{width:96px;height:96px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}.qr span{font-size:14px;font-weight:600;color:var(--mut);max-width:15em}}
+.ios-note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--y);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.ios-note[hidden]{display:none}
+.ios-note p{font-weight:600;font-size:15px}
+.ios-note .row{gap:14px;align-items:center}
 /* «Три кроки»: три телефони однакового розміру на одній лінії */
 .how3>div{display:flex;flex-direction:column}
 .how3>div>span{margin-bottom:18px}
@@ -97,8 +107,12 @@ def build(l):
     CRM = 'https://app.crmmech.com'
     PRIV = f'/{PRIV_LOC.get(l, "en")}/privacy-policy'
     url = 'https://mech.vin' + PATH[l]
-    cta = lambda cls='btn': f'<a class="{cls}" href="{PLAY}" target="_blank" rel="noopener">{T["cta"]} {ARR}</a>'
-    fill = lambda s: s.replace('{MO}', MO).replace('{CRM}', CRM).replace('{BV}', BV).replace('{PLAY}', PLAY)
+    IN = INST[l]
+    def play(place):
+        ref = quote(f'utm_source=mech.vin&utm_medium=site&utm_campaign={l}&utm_content={place}', safe='')
+        return f'{PLAY}&hl={T["html_lang"]}&referrer={ref}'
+    cta = lambda cls='btn', place='cta', text=None: f'<a class="{cls}" href="{play(place)}" target="_blank" rel="noopener" data-cta="{place}">{text or T["cta"]} {ARR}</a>'
+    fill = lambda s: s.replace('{MO}', MO).replace('{CRM}', CRM).replace('{BV}', BV).replace('{PLAY}', play('faq'))
 
     alts = '\n'.join(f'<link rel="alternate" hreflang="{S[x]["html_lang"]}" href="https://mech.vin{PATH[x]}">' for x in LANGS)
     alts += '\n<link rel="alternate" hreflang="x-default" href="https://mech.vin/en/">'
@@ -187,7 +201,7 @@ def build(l):
       {nav}
     </nav>
     <details class="langs"><summary aria-label="{esc(T['lang_aria'])}">{T['code']}</summary><div class="lm">{langmenu}</div></details>
-    <a class="btn dk sm" href="{PLAY}" target="_blank" rel="noopener">{T['download']} {ARR}</a>
+    <a class="btn dk sm" href="{play('header')}" target="_blank" rel="noopener" data-cta="header">{T['download']} {ARR}</a>
   </div>
   <nav class="secnav" aria-label="{esc(T['nav_aria'])}">{nav}</nav>
 </header>
@@ -202,11 +216,13 @@ def build(l):
         <ul class="facts">
 {chr(10).join(f'          <li>{ic(i)}<span><b>{b}</b> — {s}</span></li>' for (b, s), i in zip(T['facts'], ['cam', 'tel', 'coin']))}
         </ul>
+        <div class="ios-note" hidden><p>{IN['ios']}</p><div class="row"><a class="btn dk sm" href="https://t.me/mechorbit" target="_blank" rel="noopener">{IN['tg']}</a><a class="ghost" href="mailto:info@mechorbit.com?subject={quote(IN['subj'])}">{IN['mail']}</a></div></div>
         <div class="row">
-          {cta()}
+          {cta(place='hero', text=IN['cta'])}
           <a class="ghost" href="#why">{T['ghost']}</a>
         </div>
         <p class="small">{T['small']}</p>
+        <div class="qr"><img src="{root}img/qr-{l}.svg" alt="QR: mech.vin — Google Play" width="96" height="96"><span>{IN['qr']}</span></div>
       </div>
       <div class="stage">
         <div class="photo"><img src="{root}img/brake.jpg" alt="{esc(T['alt_brake'])}" width="1200" height="701"></div>
@@ -235,7 +251,7 @@ def build(l):
       <div class="tiers">
 {tiers_html}
       </div>
-      <div class="row tiers-foot"><a class="btn" href="{PLAY}" target="_blank" rel="noopener">{PR['cta']} {ARR}</a><span class="small">{PR['note']}</span></div>
+      <div class="row tiers-foot">{cta(place='price', text=PR['cta'])}<span class="small">{PR['note']}</span></div>
     </div>
   </section>
 
@@ -248,7 +264,7 @@ def build(l):
         <div><em>02</em><b>{st[1][0]}</b><span>{st[1][1]}</span><div class="phone">{img('phone-signup', st[1][2])}</div></div>
         <div><em>03</em><b>{st[2][0]}</b><span>{st[2][1]}</span><div class="phone">{img('phone-photo', PHOTO_ALT[l])}</div></div>
       </div>
-      <div class="row">{cta()}<span class="small">{T['small2']}</span></div>
+      <div class="row">{cta(place='start')}<span class="small">{T['small2']}</span></div>
     </div>
   </section>
 
@@ -267,7 +283,7 @@ def build(l):
     <svg class="bg" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo"/></svg>
     <div class="wrap">
       <div><h2 id="h-final">{T['fin_h2']}</h2><p>{T['fin_p']}</p></div>
-      {cta('btn dk')}
+      {cta('btn dk', place='final')}
     </div>
   </section>
 </main>
@@ -291,6 +307,8 @@ def build(l):
   addEventListener('keydown', (e) => {{ if (e.key !== 'Escape') return; if (!lb.hidden) lb.hidden = true; document.querySelectorAll('details.langs[open]').forEach((d) => d.open = false); }});
   document.addEventListener('click', (e) => {{ document.querySelectorAll('details.langs[open]').forEach((d) => {{ if (!d.contains(e.target)) d.open = false; }}); }});
   if (matchMedia('(max-width:600px)').matches) document.querySelectorAll('details[name="faq"][open]').forEach((d) => d.open = false);
+  // iPhone / iPad: Google Play не підходить — показуємо, як дізнатися про версію для iPhone
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('.ios-note')?.removeAttribute('hidden');
   // поточний розділ підсвічується в меню й у рядку розділів
   const links = [...document.querySelectorAll('.menu a, .secnav a')], bar = document.querySelector('.secnav');
   const mark = (id) => links.forEach((a) => {{
@@ -305,6 +323,9 @@ def build(l):
 </body>
 </html>
 '''
+    q = qrcode.QRCode(border=1, error_correction=qrcode.constants.ERROR_CORRECT_M, image_factory=qrcode.image.svg.SvgPathImage)
+    q.add_data(play('qr')); q.make(fit=True)
+    q.make_image().save(f'{SITE}/img/qr-{l}.svg')
     out = f'{SITE}/index.html' if l == 'uk' else f'{SITE}/{l}/index.html'
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(head + body)
