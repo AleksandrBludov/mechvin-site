@@ -7,6 +7,7 @@ from strings_a import S as SA
 from strings_b import S as SB
 S = {**SA, **SB}
 from strings_price import P as PRICE, tiers as TIERS
+PHOTO_ALT = {'uk': 'Приймання авто: фото зроблено, номер розпізнається — можна вже диктувати', 'ru': 'Приёмка авто: фото сделано, номер распознаётся — можно уже диктовать', 'en': 'Car check-in: photo taken, plate being recognised — you can start dictating', 'pl': 'Przyjęcie auta: zdjęcie zrobione, tablica jest rozpoznawana — można już dyktować', 'de': 'Fahrzeugannahme: Foto gemacht, Kennzeichen wird erkannt — Sie können schon diktieren', 'cs': 'Příjem auta: fotka pořízena, SPZ se rozpoznává — už můžete diktovat', 'fr': 'Réception du véhicule : photo prise, plaque en cours de lecture — vous pouvez déjà dicter', 'es': 'Recepción del coche: foto hecha, reconociendo la matrícula — ya puedes dictar'}
 
 SITE = '/home/claude/mechvin-site'
 BASE = open('' + os.path.join(os.path.dirname(__file__), 'base.html') + '', encoding='utf-8').read()   # поточна сторінка: стилі й іконки
@@ -39,13 +40,27 @@ html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
 .clients-shot{max-width:380px;margin:0 auto}
+/* «Три кроки»: три телефони однакового розміру на одній лінії */
+.how3>div{display:flex;flex-direction:column}
+.how3>div>span{margin-bottom:18px}
+.how3 .phone{margin-top:auto;width:min(100%,250px);align-self:center}
+/* розділи вгорі */
+.menu a.on{box-shadow:inset 0 -3px var(--y)}
+.secnav{display:none}
+@media(max-width:960px){
+  html{scroll-padding-top:118px}
+  .secnav{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .secnav::-webkit-scrollbar{display:none}
+  .secnav a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);white-space:nowrap}
+  .secnav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+}
 /* ціни */
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px;align-items:stretch}
 .tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
 .tier h3{font-size:20px;font-weight:800}
 .tier .pr{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .tier .pr small{font-size:17px;font-weight:700;letter-spacing:0;color:var(--mut)}
-.tier .seats{font-size:14px;font-weight:600;color:var(--mut)}
+.tier .seats{font-size:14px;font-weight:600;color:var(--mut);margin-top:auto;padding-top:6px}
 .tier ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .tier li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;line-height:1.35}
 .tier li .ic{width:18px;height:18px;flex:none;margin-top:1px;color:#15803D}
@@ -160,7 +175,7 @@ def build(l):
     faq = '\n'.join(f'          <details name="faq"{" open" if k == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for k, (q, a) in enumerate(faq_items))
     foot_langs = ''.join(f'<a href="{root}{"" if x == "uk" else x + "/"}" hreflang="{S[x]["html_lang"]}" lang="{S[x]["html_lang"]}"{" aria-current=\"page\"" if x == l else ""}>{S[x]["name"]}</a>' for x in LANGS)
     mo = MO_LOC.get(l, 'en')
-    tiers_html = '\n'.join(f'''        <div class="tier{' pro' if x.get('pro') else ''}"><h3>{x['name']}</h3><p class="pr">{x['price']}{f'<small> / {x["per"]}</small>' if x['per'] else ''}</p>{f'<p class="seats">{x["seats"]}</p>' if x['seats'] else ''}<ul>{''.join(f'<li>{ic("okc")}<span>{t}</span></li>' for t in x['ticks'])}</ul></div>''' for x in TIERS(l))
+    tiers_html = '\n'.join(f'''        <div class="tier{' pro' if x.get('pro') else ''}"><h3>{x['name']}</h3><p class="pr">{x['price']}{f'<small> / {x["per"]}</small>' if x['per'] else ''}</p><ul>{''.join(f'<li>{ic("okc")}<span>{t}</span></li>' for t in x['ticks'])}</ul>{f'<p class="seats">{x["seats"]}</p>' if x['seats'] else ''}</div>''' for x in TIERS(l))
 
     body = f'''
 <body>
@@ -174,6 +189,7 @@ def build(l):
     <details class="langs"><summary aria-label="{esc(T['lang_aria'])}">{T['code']}</summary><div class="lm">{langmenu}</div></details>
     <a class="btn dk sm" href="{PLAY}" target="_blank" rel="noopener">{T['download']} {ARR}</a>
   </div>
+  <nav class="secnav" aria-label="{esc(T['nav_aria'])}">{nav}</nav>
 </header>
 
 <main id="top">
@@ -287,8 +303,8 @@ def build(l):
       <h2 id="h-s" style="margin-top:14px">{T['s_h2a']} <span class="u">{T['s_h2u']}</span></h2>
       <div class="how3">
         <div><em>01</em><b>{st[0][0]}</b><span>{st[0][1]}</span><div class="phone">{img('phone-login', st[0][2])}</div></div>
-        <div><em>02</em><b>{st[1][0]}</b><span>{st[1][1]}</span><div class="slice">{img('crop-signup', st[1][2])}</div></div>
-        <div><em>03</em><b>{st[2][0]}</b><span>{st[2][1]}</span></div>
+        <div><em>02</em><b>{st[1][0]}</b><span>{st[1][1]}</span><div class="phone">{img('phone-signup', st[1][2])}</div></div>
+        <div><em>03</em><b>{st[2][0]}</b><span>{st[2][1]}</span><div class="phone">{img('phone-photo', PHOTO_ALT[l])}</div></div>
       </div>
       <div class="row">{cta()}<span class="small">{T['small2']}</span></div>
     </div>
@@ -333,6 +349,15 @@ def build(l):
   addEventListener('keydown', (e) => {{ if (e.key !== 'Escape') return; if (!lb.hidden) lb.hidden = true; document.querySelectorAll('details.langs[open]').forEach((d) => d.open = false); }});
   document.addEventListener('click', (e) => {{ document.querySelectorAll('details.langs[open]').forEach((d) => {{ if (!d.contains(e.target)) d.open = false; }}); }});
   if (matchMedia('(max-width:600px)').matches) document.querySelectorAll('details[name="faq"][open]').forEach((d) => d.open = false);
+  // поточний розділ підсвічується в меню й у рядку розділів
+  const links = [...document.querySelectorAll('.menu a, .secnav a')], bar = document.querySelector('.secnav');
+  const mark = (id) => links.forEach((a) => {{
+    const on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on);
+    if (on && a.parentElement === bar) bar.scrollTo({{ left: a.offsetLeft - 16, behavior: 'smooth' }});
+  }});
+  const secs = [...document.querySelectorAll('main section[id]')].filter((x) => links.some((a) => a.getAttribute('href') === '#' + x.id));
+  const spy = () => {{ const y = scrollY + innerHeight * 0.3; let cur = ''; secs.forEach((x) => {{ if (x.offsetTop <= y) cur = x.id; }}); mark(cur); }};
+  addEventListener('scroll', spy, {{ passive: true }}); spy();
 }})();
 </script>
 </body>

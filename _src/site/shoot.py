@@ -69,12 +69,16 @@ async def main():
         await pg.click('main button.btn.y'); await pg.wait_for_timeout(800)
         await pg.locator('form.login-form input.in').first.focus(); await pg.wait_for_timeout(200)
         await crop('crop-signup', 'form.login-form .back-link', 'form.login-form button.btn.y')
+        await pg.evaluate("document.activeElement && document.activeElement.blur()"); await pg.wait_for_timeout(200)
+        await full('phone-signup')
 
         # 2. Демо: головна, приймання авто
         await fresh_demo()
         await crop('crop-team', 'section.now', 'section.now')
-        await pg.click('.add-car'); await pg.wait_for_timeout(400)
-        await pg.set_input_files('label.shot input', '/home/claude/repo-v2/src/assets/car-golf.jpg'); await pg.wait_for_timeout(2600)
+        await pg.click('.add-car'); await pg.wait_for_timeout(700)
+        await pg.set_input_files('label.shot input', '/home/claude/repo-v2/src/assets/car-golf.jpg'); await pg.wait_for_timeout(450)
+        await full('phone-photo')   # момент після фото: «Розпізнаємо номер…»
+        await pg.wait_for_timeout(2400)
         await crop('crop-intake', 'p.car-line', '.client-card')
         await pg.click('header.bar button.icon-btn'); await pg.wait_for_timeout(700)
 
