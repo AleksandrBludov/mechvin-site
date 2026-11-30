@@ -120,6 +120,13 @@ def build(l):
     faq_items = [(q, fill(a)) for q, a in T['faq']]
     faq_items.insert(1, (PR['q'], fill(PR['a'])))
     strip = lambda h: H.unescape(re.sub(r'<[^>]+>', '', h))
+    # Телефон у героблоці: ролик «крок 1, 2, 3 → результат» розміром з екран, якщо він є для мови; інакше — знімок
+    vfile = f'{SITE}/video/demo-{l}.mp4'
+    if os.path.exists(vfile):
+        hero_phone = (f'<video class="demo-v" autoplay muted loop playsinline preload="metadata" poster="{imgdir}demo-poster.jpg" '
+                      f'width="720" height="1558" aria-label="{esc(T["alt_phone"])}"><source src="{root}video/demo-{l}.mp4" type="video/mp4"></video>')
+    else:
+        hero_phone = img('phone-point', T['alt_phone'], lazy=False)
     org = {"@type": "Organization", "@id": "https://mechorbit.com/#organization", "name": "MECH Orbit", "legalName": "MECHORBIT OÜ", "url": MO, "email": "info@mechorbit.com", "sameAs": ["https://t.me/mechorbit"]}
     graph = [org,
       {"@type": "WebSite", "@id": "https://mech.vin/#website", "url": "https://mech.vin/", "name": "mech.vin", "inLanguage": [S[x]['html_lang'] for x in LANGS], "publisher": {"@id": "https://mechorbit.com/#organization"}},
@@ -226,7 +233,7 @@ def build(l):
       </div>
       <div class="stage">
         <div class="photo"><img src="{root}img/brake.jpg" alt="{esc(T['alt_brake'])}" width="1200" height="701"></div>
-        <div class="phone">{img('phone-point', T['alt_phone'], lazy=False)}</div>
+        <div class="phone">{hero_phone}</div>
         <div class="chip"><span class="ok">{ic('okc')}</span><span><b>{T['chip_b']}</b>{T['chip']}</span></div>
       </div>
     </div>
@@ -307,6 +314,12 @@ def build(l):
   addEventListener('keydown', (e) => {{ if (e.key !== 'Escape') return; if (!lb.hidden) lb.hidden = true; document.querySelectorAll('details.langs[open]').forEach((d) => d.open = false); }});
   document.addEventListener('click', (e) => {{ document.querySelectorAll('details.langs[open]').forEach((d) => {{ if (!d.contains(e.target)) d.open = false; }}); }});
   if (matchMedia('(max-width:600px)').matches) document.querySelectorAll('details[name="faq"][open]').forEach((d) => d.open = false);
+  const dv = document.querySelector('.demo-v');
+  if (dv) {{
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+    if (still) {{ dv.removeAttribute('autoplay'); dv.preload = 'none'; dv.pause(); dv.currentTime = 0; }}
+    else if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? dv.play().catch(() => {{}}) : dv.pause())).observe(dv);
+  }}
   // iPhone / iPad: Google Play не підходить — показуємо, як дізнатися про версію для iPhone
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('.ios-note')?.removeAttribute('hidden');
   // поточний розділ підсвічується в меню й у рядку розділів
