@@ -18,9 +18,9 @@
 
 ## Ціни
 
-- Безкоштовно — €0: власник і 1 механік, до 30 авто на місяць; номер з фото, кошторис із прайсу або вручну, посилання клієнту й погодження, ваші ціни з актів.
+- Перший місяць — €0: усе, що в Pro і CRMmech, включно з вашими постачальниками. Після першого місяця без оплати все збережене видно, а нові авто додати не можна.
 - Майстерня Pro — €10 на місяць: авто без ліміту, огляд і кошторис голосом, VIN і пробіг з фото, історія авто й нагадування клієнтам; власник і 2 механіки, кожен наступний +€5 на місяць.
-- CRMmech — від €29 на місяць: усе, що в Pro, плюс ваші постачальники (ціни, склади, наявність), звіти, склад, зарплата всього персоналу, повна версія на компʼютері. Будь-який оплачений тариф CRMmech уже включає Pro.
+- CRMmech — €29 на місяць: усе, що в Pro, плюс ваші постачальники (ціни, склади, наявність), звіти, склад, зарплата всього персоналу, повна версія на компʼютері. Будь-який оплачений тариф CRMmech уже включає Pro.
 
 ## Мовні версії сайту
 
@@ -48,4 +48,4 @@
 
 ## In English
 
-mech.vin is a mobile app for auto mechanics (Android, Google Play) by MECH Orbit, a management platform for independent car repair shops. Pricing: free (owner + 1 mechanic, up to 30 cars a month), Workshop Pro €10/month (unlimited cars, voice inspection and estimates, owner + 2 mechanics, +€5 per extra mechanic), CRMmech from €29/month (adds suppliers, reports and stock). It covers vehicle intake by photo with plate recognition, inspection with photos and voice notes, estimates from the shop's own price list sent to the customer as an approval link, bookings by service bay, profit per car and helper's pay.
+mech.vin is a mobile app for auto mechanics (Android, Google Play) by MECH Orbit, a management platform for independent car repair shops. Pricing: the first month is free with everything, suppliers included; without payment after that, saved data stays visible but no new cars can be added. Then Workshop Pro €10/month (unlimited cars, voice inspection and estimates, owner + 2 mechanics, +€5 per extra mechanic) or CRMmech €29/month (adds suppliers, reports and stock). It covers vehicle intake by photo with plate recognition, inspection with photos and voice notes, estimates from the shop's own price list sent to the customer as an approval link, bookings by service bay, profit per car and helper's pay.
