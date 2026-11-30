@@ -38,6 +38,7 @@
 - [mech.vin — головна](https://mech.vin/)
 - [mech.vin у Google Play](https://play.google.com/store/apps/details?id=com.expansecode.mechvin)
 - [Політика конфіденційності](https://mech.vin/ua/privacy-policy)
+- Демо-ролик застосунку, 32 с, без звуку (справжній застосунок у демо-режимі: фото авто → огляд → кошторис → погодження клієнтом → прибуток): https://mech.vin/video/demo-uk.mp4 — іншими мовами: /video/demo-{ru,en,pl,de,cs,fr,es}.mp4
 
 ## Платформа MECH Orbit
 

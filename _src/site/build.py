@@ -8,12 +8,14 @@ from strings_b import S as SB
 S = {**SA, **SB}
 from strings_price import P as PRICE, tiers as TIERS
 from strings_install import I as INST
+from strings_video import V as VID
+import subprocess
 from urllib.parse import quote
 import qrcode, qrcode.image.svg
 PHOTO_ALT = {'uk': 'Приймання авто: фото зроблено, номер розпізнається — можна вже диктувати', 'ru': 'Приёмка авто: фото сделано, номер распознаётся — можно уже диктовать', 'en': 'Car check-in: photo taken, plate being recognised — you can start dictating', 'pl': 'Przyjęcie auta: zdjęcie zrobione, tablica jest rozpoznawana — można już dyktować', 'de': 'Fahrzeugannahme: Foto gemacht, Kennzeichen wird erkannt — Sie können schon diktieren', 'cs': 'Příjem auta: fotka pořízena, SPZ se rozpoznává — už můžete diktovat', 'fr': 'Réception du véhicule : photo prise, plaque en cours de lecture — vous pouvez déjà dicter', 'es': 'Recepción del coche: foto hecha, reconociendo la matrícula — ya puedes dictar'}
 
 SITE = '/home/claude/mechvin-site'
-BASE = open('' + os.path.join(os.path.dirname(__file__), 'base.html') + '', encoding='utf-8').read()   # поточна сторінка: стилі й іконки
+BASE = open(os.path.join(os.path.dirname(__file__), 'base.html'), encoding='utf-8').read()   # поточна сторінка: стилі й іконки
 LANGS = ['uk', 'ru', 'en', 'pl', 'de', 'cs', 'fr', 'es']
 PATH = {l: '/' if l == 'uk' else f'/{l}/' for l in LANGS}
 PLAY = 'https://play.google.com/store/apps/details?id=com.expansecode.mechvin'
@@ -120,6 +122,12 @@ def build(l):
     faq_items = [(q, fill(a)) for q, a in T['faq']]
     faq_items.insert(1, (PR['q'], fill(PR['a'])))
     strip = lambda h: H.unescape(re.sub(r'<[^>]+>', '', h))
+    vname, vdesc = VID[l]
+    vsrc = f'{root}video/demo-{l}.mp4'; vposter = f'{imgdir}demo-poster.jpg'
+    vdur = round(float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{SITE}/video/demo-{l}.mp4'], capture_output=True, text=True).stdout))
+    # Той самий ролик, що й для соцмереж (9:16): справжній застосунок у демо-режимі, без звуку, по колу
+    demo = (f'<video class="demo-v" autoplay muted loop playsinline preload="metadata" poster="{vposter}" width="720" height="1280" '
+            f'aria-label="{esc(vname)}" title="{esc(vname)}"><source src="{vsrc}" type="video/mp4"></video>')
     org = {"@type": "Organization", "@id": "https://mechorbit.com/#organization", "name": "MECH Orbit", "legalName": "MECHORBIT OÜ", "url": MO, "email": "info@mechorbit.com", "sameAs": ["https://t.me/mechorbit"]}
     graph = [org,
       {"@type": "WebSite", "@id": "https://mech.vin/#website", "url": "https://mech.vin/", "name": "mech.vin", "inLanguage": [S[x]['html_lang'] for x in LANGS], "publisher": {"@id": "https://mechorbit.com/#organization"}},
@@ -132,6 +140,10 @@ def build(l):
        "publisher": {"@id": "https://mechorbit.com/#organization"},
        "isPartOf": {"@type": "SoftwareApplication", "name": "MECH Orbit", "url": MO, "applicationCategory": "BusinessApplication"}},
       {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": T['title'], "description": T['desc'], "inLanguage": T['html_lang'], "isPartOf": {"@id": "https://mech.vin/#website"}, "about": {"@id": "https://mech.vin/#app"}, "primaryImageOfPage": "https://mech.vin/img/og.jpg"},
+      {"@type": "VideoObject", "@id": url + "#demo", "name": vname, "description": vdesc, "inLanguage": T['html_lang'],
+       "thumbnailUrl": f'https://mech.vin/{vposter.replace("../", "")}', "contentUrl": f'https://mech.vin/video/demo-{l}.mp4',
+       "uploadDate": "2026-11-30", "duration": f"PT{vdur}S", "isPartOf": {"@id": url + "#webpage"}, "about": {"@id": "https://mech.vin/#app"},
+       "publisher": {"@id": "https://mechorbit.com/#organization"}},
       {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": T['html_lang'], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faq_items]}]
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(',', ':'))
     og = f'https://mech.vin/img/og{"" if l == "uk" else "-" + l}.jpg'
@@ -224,11 +236,7 @@ def build(l):
         <p class="small">{T['small']}</p>
         <div class="qr"><img src="{root}img/qr-{l}.svg" alt="QR: mech.vin — Google Play" width="96" height="96"><span>{IN['qr']}</span></div>
       </div>
-      <div class="stage">
-        <div class="photo"><img src="{root}img/brake.jpg" alt="{esc(T['alt_brake'])}" width="1200" height="701"></div>
-        <div class="phone">{img('phone-point', T['alt_phone'], lazy=False)}</div>
-        <div class="chip"><span class="ok">{ic('okc')}</span><span><b>{T['chip_b']}</b>{T['chip']}</span></div>
-      </div>
+      <div class="stage reel">{demo}</div>
     </div>
   </section>
 
@@ -307,6 +315,13 @@ def build(l):
   addEventListener('keydown', (e) => {{ if (e.key !== 'Escape') return; if (!lb.hidden) lb.hidden = true; document.querySelectorAll('details.langs[open]').forEach((d) => d.open = false); }});
   document.addEventListener('click', (e) => {{ document.querySelectorAll('details.langs[open]').forEach((d) => {{ if (!d.contains(e.target)) d.open = false; }}); }});
   if (matchMedia('(max-width:600px)').matches) document.querySelectorAll('details[name="faq"][open]').forEach((d) => d.open = false);
+  // ролик у телефоні: при «зменшити рух» чи економії трафіку — лише перший кадр; поза екраном — пауза
+  const dv = document.querySelector('.demo-v');
+  if (dv) {{
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+    if (still) {{ dv.removeAttribute('autoplay'); dv.preload = 'none'; dv.pause(); dv.currentTime = 0; }}
+    else if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? dv.play().catch(() => {{}}) : dv.pause())).observe(dv);
+  }}
   // iPhone / iPad: Google Play не підходить — показуємо, як дізнатися про версію для iPhone
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('.ios-note')?.removeAttribute('hidden');
   // поточний розділ підсвічується в меню й у рядку розділів
