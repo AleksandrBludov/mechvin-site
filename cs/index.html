@@ -346,12 +346,14 @@ html[lang="de"] h1 .u{white-space:nowrap}
   html{scroll-padding-top:118px}
   /* на телефоні — вкладки на всю ширину дрібними великими літерами, як підписи розділів; поточний — яскравіший і підкреслений жовтим; шапка майже непрозора */
   .top{background:color-mix(in srgb,var(--bg) 97%,transparent)}
-  .secnav{display:flex;justify-content:space-between;padding:0 max(5vw,16px);border-top:1px solid var(--line)}
-  .secnav a:first-child{padding-left:0}.secnav a:last-child{padding-right:0}   /* крайні вкладки — по лінії тексту сторінки */
-  .secnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);opacity:.55;text-decoration:none;white-space:nowrap;box-shadow:inset 0 -3px transparent;transition:opacity .2s,box-shadow .2s}
+  /* вкладки — щільною групою по центру; якщо мова довга й не влазить (.fit, ставить скрипт) — на всю ширину, крайні по лінії тексту */
+  .secnav{display:flex;justify-content:center;gap:clamp(8px,3.5vw,16px);padding:0 16px;border-top:1px solid var(--line)}
+  .secnav.fit{justify-content:space-between;gap:0;padding:0 max(5vw,16px)}
+  .secnav.fit a{padding:0 6px}.secnav.fit a:first-child{padding-left:0}.secnav.fit a:last-child{padding-right:0}
+  .secnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);opacity:.55;text-decoration:none;white-space:nowrap;box-shadow:inset 0 -3px transparent;transition:opacity .2s,box-shadow .2s}
   .secnav a.on{opacity:1;box-shadow:inset 0 -3px var(--y)}
 }
-@media(max-width:350px){.secnav a{letter-spacing:.02em;font-size:11.5px;padding:0 4px}}   /* найвужчі телефони: усі вкладки в один рядок */
+@media(max-width:350px){.secnav a,.secnav.fit a{letter-spacing:.02em;font-size:11.5px;padding:0 4px}}   /* найвужчі телефони: усі вкладки в один рядок */
 /* ціни */
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px;align-items:stretch}
 .tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
@@ -539,6 +541,14 @@ html[lang="de"] h1 .u{white-space:nowrap}
     const on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on);
     if (on && a.parentElement === bar) bar.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
   });
+  // вкладки по центру; якщо в цій мові не влазять — розтягуємо на всю ширину
+  const fit = () => {
+    if (!bar) return; bar.classList.remove('fit');
+    const cs = getComputedStyle(bar), a = [...bar.children];
+    const need = a.reduce((s, e) => s + e.offsetWidth, 0) + (parseFloat(cs.columnGap) || 0) * (a.length - 1) + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    bar.classList.toggle('fit', need > bar.clientWidth + 0.5);
+  };
+  fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
   const secs = [...document.querySelectorAll('main section[id]')].filter((x) => links.some((a) => a.getAttribute('href') === '#' + x.id));
   const spy = () => { const y = scrollY + innerHeight * 0.3; let cur = ''; secs.forEach((x) => { if (x.offsetTop <= y) cur = x.id; }); mark(cur); };
   addEventListener('scroll', spy, { passive: true }); spy();
