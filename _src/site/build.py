@@ -54,16 +54,32 @@ html[lang="de"] h1 .u{white-space:nowrap}
 .how3>div{display:flex;flex-direction:column}
 .how3>div>span{margin-bottom:18px}
 .how3 .phone{margin-top:auto;width:min(100%,250px);align-self:center}
+/* MECH і VIN — одним словом: між ними лише 2px */
+.logo .wm{display:inline-flex;align-items:center;flex:none}.logo .wm i{margin-left:2px}
+/* логотип ніколи не стискається (інакше «VIN» вилазить за жовту плашку) — на вузьких телефонах місце віддає кнопка */
+.logo,.logo svg,.logo i{flex:none}
+@media(max-width:400px){
+  .top .wrap{gap:8px}
+  .logo{font-size:18px;gap:6px}.logo svg{width:24px;height:24px}.logo i{padding:1px 5px 0}
+  .top .btn.sm{padding:0 10px;font-size:14px;gap:6px}
+  .top .btn.sm svg{display:none}
+  .langs summary{padding:8px 2px}
+}
+@media(max-width:350px){.langs summary::after{display:none}}
+@media(max-width:960px){.top .langs{margin-left:auto}}
 /* розділи вгорі */
 .menu a.on{box-shadow:inset 0 -3px var(--y)}
 .secnav{display:none}
 @media(max-width:960px){
   html{scroll-padding-top:118px}
-  .secnav{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .secnav::-webkit-scrollbar{display:none}
-  .secnav a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);white-space:nowrap}
-  .secnav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  /* на телефоні — вкладки на всю ширину дрібними великими літерами, як підписи розділів; поточний — яскравіший і підкреслений жовтим; шапка майже непрозора */
+  .top{background:color-mix(in srgb,var(--bg) 97%,transparent)}
+  .secnav{display:flex;justify-content:space-between;padding:0 max(5vw,16px);border-top:1px solid var(--line)}
+  .secnav a:first-child{padding-left:0}.secnav a:last-child{padding-right:0}   /* крайні вкладки — по лінії тексту сторінки */
+  .secnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);opacity:.55;text-decoration:none;white-space:nowrap;box-shadow:inset 0 -3px transparent;transition:opacity .2s,box-shadow .2s}
+  .secnav a.on{opacity:1;box-shadow:inset 0 -3px var(--y)}
 }
+@media(max-width:350px){.secnav a{letter-spacing:.02em;font-size:11.5px;padding:0 4px}}   /* найвужчі телефони: усі вкладки в один рядок */
 /* ціни */
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px;align-items:stretch}
 .tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
@@ -203,7 +219,7 @@ def build(l):
 {sprite}
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="{esc(T['home_aria'])}"><svg aria-hidden="true"><use href="#logo"/></svg>MECH <i>VIN</i></a>
+    <a class="logo" href="#top" aria-label="{esc(T['home_aria'])}"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">MECH<i>VIN</i></span></a>
     <nav class="menu" aria-label="{esc(T['nav_aria'])}">
       {nav}
     </nav>
@@ -220,9 +236,6 @@ def build(l):
         <span class="lbl">{T['eyebrow']}</span>
         <h1 id="h1">{T['h1a']} <span class="u">{T['h1u']}</span></h1>
         <p class="lead">{T['lead']}</p>
-        <ul class="facts">
-{chr(10).join(f'          <li>{ic(i)}<span><b>{b}</b> — {s}</span></li>' for (b, s), i in zip(T['facts'], ['cam', 'tel', 'coin']))}
-        </ul>
         <div class="ios-note" hidden><p>{IN['ios']}</p><div class="row"><a class="btn dk sm" href="https://t.me/mechorbit" target="_blank" rel="noopener">{IN['tg']}</a><a class="ghost" href="mailto:info@mechorbit.com?subject={quote(IN['subj'])}">{IN['mail']}</a></div></div>
         <div class="row">
           {cta(place='hero', text=IN['cta'])}
