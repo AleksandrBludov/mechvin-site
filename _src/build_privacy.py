@@ -6,7 +6,7 @@ body{margin:0;background:#F2F1EC;color:#141414;font:16px/1.6 Manrope,system-ui,s
 .wrap{max-width:780px;margin:0 auto;padding:28px max(5vw,16px) 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
 .logo{font-weight:800;text-decoration:none;color:#141414;font-size:18px}
-.logo i{font-style:normal;background:#FFD21F;padding:0 5px;border-radius:4px;margin-left:4px}
+.logo i{font-style:normal;background:#FFD21F;padding:0 5px;border-radius:4px;margin-left:2px}
 .langs a{margin-left:10px}
 a{color:#141414}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px}

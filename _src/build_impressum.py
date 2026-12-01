@@ -1,0 +1,64 @@
+# Impressum / Legal notice: python3 _src/build_impressum.py → /impressum.html (mech.vin/impressum)
+# Дані — з виписки естонського комерційного реєстру від 05.03.2026 (Google Drive, «Full Extract English - MECHORBIT OÜ»).
+# Особистий код директора на сайт не виносимо. Номер ПДВ (KMKR) не вказуємо, поки його не підтвердили.
+import os
+import re
+# той самий стиль, що в політиці конфіденційності (build_privacy.py), без запуску її збирання
+CSS = re.search(r'CSS = """(.*?)"""', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_privacy.py'), encoding='utf-8').read(), re.S).group(1)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+PAGE = '''<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum · Legal notice — mech.vin</title>
+<link rel="canonical" href="https://mech.vin/impressum">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+''' + CSS + '''
+.card{background:#fff;border-radius:14px;padding:18px 20px;margin:0 0 12px}
+.card p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="logo" href="/">MECH<i>VIN</i></a><span><a href="/de/">← Startseite</a><span class="langs"><a href="#en">EN</a></span></span></div>
+
+<h1>Impressum</h1>
+<p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+<div class="card">
+<p><b>MECHORBIT OÜ</b></p>
+<p>Tuukri tn 19-202<br>10120 Tallinn<br>Estland</p>
+</div>
+<div class="card">
+<p>Vertreten durch das Vorstandsmitglied (juhatuse liige): Oleksandr Bludov</p>
+<p>Registergericht: Landgericht Tartu, Registerabteilung (Tartu Maakohus) — estnisches Handelsregister (Äriregister)</p>
+<p>Registernummer (registrikood): 17451190</p>
+</div>
+<div class="card">
+<p>E-Mail: <a href="mailto:info@mechorbit.com">info@mechorbit.com</a></p>
+<p>Telefon: <a href="tel:+380685504202">+380 68 550 42 02</a></p>
+</div>
+<p>Verbraucherstreitbeilegung: Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+<h2 id="en">Legal notice</h2>
+<div class="card">
+<p><b>MECHORBIT OÜ</b>, private limited company registered in Estonia</p>
+<p>Tuukri tn 19-202, 10120 Tallinn, Estonia</p>
+<p>Registry code: 17451190 (Estonian Commercial Register, Tartu County Court Registration Department)</p>
+<p>Management board member: Oleksandr Bludov</p>
+<p>E-mail: <a href="mailto:info@mechorbit.com">info@mechorbit.com</a> · Phone: <a href="tel:+380685504202">+380 68 550 42 02</a></p>
+</div>
+<p>mech.vin is part of MECH Orbit, operated by MECHORBIT OÜ.</p>
+</div>
+</body>
+</html>
+'''
+
+open(f'{ROOT}/impressum.html', 'w', encoding='utf-8').write(PAGE)
+print('ok')

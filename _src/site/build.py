@@ -20,6 +20,8 @@ PLAY = 'https://play.google.com/store/apps/details?id=com.expansecode.mechvin'
 MO_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'es': 'es'}
 BV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en'}
 PRIV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en'}
+# Реквізити компанії (Impressum) — одна сторінка /impressum, німецькою та англійською
+IMPRINT = {'uk': 'Реквізити', 'ru': 'Реквизиты', 'en': 'Legal notice', 'pl': 'Nota prawna', 'de': 'Impressum', 'cs': 'Právní informace', 'fr': 'Mentions légales', 'es': 'Aviso legal'}
 SHOTS = ['crop-agree', 'crop-client', 'crop-estimate', 'crop-intake', 'crop-money', 'crop-point', 'crop-profit', 'crop-salary',
          'crop-sched', 'crop-send', 'crop-signup', 'crop-team', 'phone-login', 'phone-point', 'phone-prices', 'phone-sched']
 
@@ -316,7 +318,7 @@ def build(l):
       <div><h4>{T['foot_eco']}</h4><a href="{MO}">{T['foot_mo']}</a><a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{mo}/academy">{T['foot_acad']}</a></div>
       <div><h4>{T['foot_contacts']}</h4><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
     </div>
-    <p class="low">© 2026 MECHORBIT OÜ · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{mo}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{mo}/public-offer" target="_blank" rel="noopener">{T['offer']}</a></p>
+    <p class="low">© 2026 MECHORBIT OÜ · <a href="/impressum">{IMPRINT[l]}</a> · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{mo}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{mo}/public-offer" target="_blank" rel="noopener">{T['offer']}</a></p>
   </div>
 </footer>
 
