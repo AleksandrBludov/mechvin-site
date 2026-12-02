@@ -16,9 +16,7 @@ PAGE = '''<!DOCTYPE html>
 <title>Impressum · Legal notice — mech.vin</title>
 <link rel="canonical" href="https://mech.vin/impressum">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/manrope.css">
 <style>
 ''' + CSS + '''
 .card{background:#fff;border-radius:14px;padding:18px 20px;margin:0 0 12px}

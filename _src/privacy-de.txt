@@ -1,0 +1,76 @@
+H1|Datenschutzerklärung von mech.vin
+P|Stand: 1. Dezember 2026.
+P|mech.vin ist eine mobile App für Kfz-Mechaniker und Teil des Systems MECH Orbit. Sie wird auf zwei Arten genutzt: von Mechanikern einer Werkstatt, die mit CRMmech arbeitet (die Werkstatt legt den Mechaniker an, danach sieht er seine Fahrzeuge und seinen Verdienst), oder von einer Werkstatt, die sich in der App per E-Mail registriert — ein selbstständiger Mechaniker oder ein Inhaber mit Mechanikern.
+P|Diese Erklärung beschreibt, welche Daten wir erheben, wofür, an wen wir sie weitergeben und wie Sie sie löschen. Die App wird von MECH Orbit (MECHORBIT OÜ, Estland) entwickelt und betrieben.
+P|Verantwortlicher: MECHORBIT OÜ, Registernummer 17451190, Tuukri tn 19-202, 10120 Tallinn, Estland, info@mechorbit.com. Für die Daten der Kunden einer Werkstatt, die die Werkstatt selbst in die App einträgt (Abschnitt 1.4), ist die Werkstatt verantwortlich; wir verarbeiten diese Daten in ihrem Auftrag und nach ihren Weisungen.
+H4|1. Welche Daten wir erheben
+H5|1.1 Konto und Werkstatt
+LI|E-Mail und Passwort für die Anmeldung;
+LI|Name, Stadt und Adresse der Werkstatt, Vor- und Nachname des Inhabers, Telefonnummer;
+LI|Wer dort arbeitet (allein oder mit Mechanikern), Arbeitsplätze und Öffnungszeiten sowie ein Logo, wenn Sie eines hinzufügen.
+P|Bei der Registrierung wird für die Werkstatt ein CRMmech-Konto mit derselben E-Mail und demselben Passwort angelegt — dort werden die Daten der Werkstatt gespeichert.
+H5|1.2 Mechaniker im Team
+LI|Name und E-Mail des Mechanikers für die Anmeldung; er erhält eine E-Mail, um ein Passwort festzulegen;
+LI|Vergütung: Fixum, Prozentsatz an der Arbeit und am Teileaufschlag;
+LI|Verdienst, Auszahlungen und Vorschüsse.
+H5|1.3 Fahrzeuge
+LI|Fotos des Fahrzeugs, Kennzeichen, Marke, Modell, Baujahr und Motor, FIN, Kilometerstand, Beanstandung des Kunden;
+LI|Die App kann Kennzeichen und Fahrzeugdaten auf einem Foto erkennen — das Ergebnis sollte geprüft werden.
+H5|1.4 Kunden der Werkstatt
+LI|Name, Telefonnummer, Rabatt, Besuchshistorie;
+LI|Termine: Datum, Uhrzeit, Arbeitsplatz, Arbeiten.
+P|Diese Daten trägt die Werkstatt selbst ein. Kunden registrieren sich nicht in der App.
+H5|1.5 Prüfung, Kostenvoranschlag und Reparatur
+LI|Fotos von Bauteilen und Mängeln, Sprachnotizen und ihre Abschrift, Textkommentare;
+LI|Arbeiten und Teile mit Preisen, der Einkaufspreis der Teile (den der Kunde nicht sieht);
+LI|Status der Arbeiten und der bestellten Teile.
+H5|1.6 Geld, Preisliste und Lieferanten
+LI|Umsatz, Aufschlag, aufgelaufene Löhne, Auszahlungen und sonstige Ausgaben der Werkstatt;
+LI|Arbeitspreise und Arbeitsaufträge, die Sie aus Excel hochladen, um Ihre Preisliste zu erstellen;
+LI|Ihr Login und Passwort für die Website eines Lieferanten, wenn Sie den Lieferanten in der App verbinden. Sie werden in Ihrem CRMmech-Konto gespeichert und nur verwendet, um Preise und Verfügbarkeit von Teilen anzuzeigen.
+H5|1.7 Supportanfragen und technische Daten
+LI|Der Text Ihrer Anfrage, ihre Art und angehängte Fotos;
+LI|IP-Adresse, Gerätetyp, Betriebssystem- und App-Version, Datum und Uhrzeit von Aktionen, Nutzungsdaten der Funktionen.
+H4|2. Kamera und Mikrofon
+LI|Die Kamera schaltet sich nur ein, wenn Sie ein Foto aufnehmen;
+LI|Das Mikrofon schaltet sich nur ein, während Sie eine Sprachnotiz aufnehmen;
+LI|mech.vin zeichnet kein Video auf und überträgt keine Bilder von Arbeitsplätzen.
+H4|3. Wofür wir die Daten verwenden
+LI|Damit die App funktioniert: Fahrzeugannahme, Prüfung, Kostenvoranschlag, Reparatur, Termine, Preisliste;
+LI|Damit der Kunde den Kostenvoranschlag sehen und freigeben kann;
+LI|Um den Gewinn der Werkstatt und den Lohn der Mechaniker zu berechnen;
+LI|Um Preise und Verfügbarkeit von Teilen bei Ihren Lieferanten anzuzeigen;
+LI|Um Supportanfragen zu beantworten, Fehler zu finden und die App zu verbessern.
+P|Wir verkaufen Ihre Daten nicht und nutzen sie nicht für Werbung Dritter.
+H4|4. Rechtsgrundlagen der Verarbeitung
+LI|Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) — Ihr Konto, die Werkstatt, Fahrzeuge, Kostenvoranschläge, Termine, das Team und die Lohnberechnung;
+LI|Berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO) — Sicherheit, Support, Fehlersuche und Verbesserung der App;
+LI|Rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO) — Zahlungs- und Buchhaltungsunterlagen;
+LI|Die Daten der Kunden der Werkstatt werden nach Weisung der Werkstatt verarbeitet (Art. 28 DSGVO); für die Rechtsgrundlage ist die Werkstatt verantwortlich.
+H4|5. Was der Kunde der Werkstatt sieht
+P|Wenn Sie einen Kostenvoranschlag senden, erhält der Kunde einen Link zu einer Seite auf app.book.vin. Dort sieht er den Namen der Werkstatt, das Fahrzeug und das Kennzeichen, die Positionen mit Preisen, Mängelfotos und die Notiz des Mechanikers — und gibt die gewünschten Positionen frei. Den Einkaufspreis sieht der Kunde nicht. Die Freigabe wird mit Datum und Uhrzeit gespeichert. Den Link senden Sie dem Kunden selbst, per Messenger oder SMS.
+H4|6. An wen wir Daten weitergeben
+LI|Hosting: Hetzner Online GmbH (Deutschland) — die Server, auf denen die Daten der App gespeichert werden. Die Website mech.vin wird bei GitHub Pages (GitHub, Inc., USA) gehostet, das die IP-Adressen der Besucher verarbeitet, um die Seiten auszuliefern;
+LI|Google (Google Play) — wenn Sie die App installieren oder darin ein Abonnement bezahlen;
+LI|Dienste für künstliche Intelligenz (u. a. OpenAI) — Fahrzeugfotos, um Kennzeichen und Fahrzeugdaten zu erkennen, und Sprachnotizen zur Abschrift. Wir übermitteln nur, was für die Erkennung nötig ist;
+LI|Teilelieferanten, die Sie mit Ihrem eigenen Login verbunden haben — um Preise und Verfügbarkeit abzurufen;
+LI|Behörden — nur auf rechtmäßige Anforderung.
+P|Messenger, über die Sie dem Kunden den Link senden (Viber, Telegram, WhatsApp usw.), arbeiten nach ihren eigenen Bedingungen.
+H4|7. Übermittlung in Länder außerhalb der EU
+P|Einige Anbieter haben ihren Sitz außerhalb der EU, zum Beispiel OpenAI und GitHub in den USA. In diesen Fällen stützen wir uns auf den Angemessenheitsbeschluss der Europäischen Kommission zum EU-US Data Privacy Framework, sofern der Anbieter danach zertifiziert ist, oder auf die Standardvertragsklauseln der Europäischen Kommission.
+H4|8. Speicherung und Sicherheit
+P|Die wesentlichen Daten werden auf Servern in EU-Ländern gespeichert, die Übertragung ist verschlüsselt (HTTPS). Die Erkennungsdienste aus Abschnitt 6 können Fotos und Sprache außerhalb der EU verarbeiten. Zugriff auf die Daten haben Ihre Werkstatt — der Inhaber und die Mechaniker im Rahmen ihrer Rechte — sowie Administratoren von MECH Orbit, wenn es für den Support nötig ist.
+P|Die Daten werden gespeichert, solange das Konto besteht. Arbeitet ein Mechaniker über CRMmech für eine Werkstatt, deaktiviert die Werkstatt sein Konto, und die Arbeitshistorie der Fahrzeuge bleibt bei der Werkstatt. Nach dem Löschen eines Kontos werden seine Daten gelöscht oder anonymisiert, außer Unterlagen, die wir gesetzlich aufbewahren müssen — zum Beispiel Zahlungs- und Buchhaltungsunterlagen, die nach estnischem Recht 7 Jahre aufbewahrt werden.
+H4|9. Konto löschen
+P|Eine Werkstatt, die sich selbst in der App registriert hat, kann ihr Konto in der App löschen: Profil → Konto löschen. Dabei werden die Werkstatt, die Fahrzeuge, die Kostenvoranschläge und das CRMmech-Konto gelöscht; sie lassen sich nicht wiederherstellen. Ein Mechaniker einer Werkstatt wendet sich an seine Werkstatt. Sie können uns auch an info@mechorbit.com schreiben.
+H4|10. Ihre Rechte
+P|Nach der DSGVO haben Sie das Recht auf Auskunft über Ihre Daten, auf Berichtigung, Löschung, Einschränkung der Verarbeitung, auf Erhalt der Daten in einem maschinenlesbaren Format (Datenübertragbarkeit) und auf Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen. Schreiben Sie an info@mechorbit.com — wir antworten innerhalb eines Monats.
+P|Sie können sich auch bei der estnischen Datenschutzaufsicht (Andmekaitse Inspektsioon, www.aki.ee) oder bei der Datenschutzaufsichtsbehörde des EU-Landes beschweren, in dem Sie leben oder arbeiten.
+H4|11. Minderjährige
+P|mech.vin ist ein Arbeitswerkzeug und nicht für Personen unter 18 Jahren bestimmt. Wir erheben wissentlich keine Daten von ihnen.
+H4|12. Cookies und Browserspeicher
+P|Die Website mech.vin verwendet keine Werbe-Cookies. Sie lädt keine Schriften, Analysen oder anderen Skripte von Drittanbietern. Die Webversion der App speichert Ihre Anmeldung und Einstellungen im Speicher Ihres Browsers.
+H4|13. Änderungen dieser Erklärung
+P|Wir können diese Erklärung aktualisieren. Das Datum der letzten Änderung steht oben auf der Seite. Über wesentliche Änderungen informieren wir in der App oder per E-Mail.
+H4|14. Kontakt
+P|MECHORBIT OÜ · Registernummer 17451190 · Tuukri tn 19-202, 10120 Tallinn, Estland · E-Mail: info@mechorbit.com · Telefon: +380 (68) 550 42 02

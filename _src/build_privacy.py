@@ -15,7 +15,7 @@ h3{font-size:17px;margin:20px 0 8px}
 p,ul{margin:0 0 12px}
 ul{padding-left:22px}
 li{margin:4px 0}"""
-LANGS = [('ua', 'uk', '← На головну'), ('ru', 'ru', '← На главную'), ('en', 'en', '← Home')]
+LANGS = [('ua', 'uk', '← На головну'), ('ru', 'ru', '← На главную'), ('en', 'en', '← Home'), ('de', 'de', '← Startseite')]
 def build(lang, code, back):
     home = '/' if lang == 'ua' else f'/{lang}/'
     rows = [l.split('|', 1) for l in open(f'{HERE}/privacy-{lang}.txt', encoding='utf-8').read().strip().split('\n')]
@@ -42,11 +42,10 @@ def build(lang, code, back):
 <link rel="alternate" hreflang="uk" href="https://mech.vin/ua/privacy-policy">
 <link rel="alternate" hreflang="ru" href="https://mech.vin/ru/privacy-policy">
 <link rel="alternate" hreflang="en" href="https://mech.vin/en/privacy-policy">
+<link rel="alternate" hreflang="de" href="https://mech.vin/de/privacy-policy">
 <link rel="alternate" hreflang="x-default" href="https://mech.vin/ua/privacy-policy">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/manrope.css">
 <style>
 {CSS}
 </style>

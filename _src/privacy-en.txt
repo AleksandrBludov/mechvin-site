@@ -1,7 +1,8 @@
 H1|mech.vin Privacy Policy
-P|Last updated: 28 November 2026.
+P|Last updated: 1 December 2026.
 P|mech.vin is a mobile app for auto mechanics and part of the MECH Orbit system. It is used in two ways: by a mechanic of a service station that works in CRMmech (the station adds the mechanic, who then sees their cars and earnings), or by a workshop that signs up in the app by email — a self-employed mechanic, or an owner with mechanics.
-P|This Policy explains what data we collect, why, who we share it with and how to delete it. The app is developed and operated by MECH Orbit (MECHORBIT OÜ, Estonia). By using mech.vin, you agree to this Policy.
+P|This Policy explains what data we collect, why, who we share it with and how to delete it. The app is developed and operated by MECH Orbit (MECHORBIT OÜ, Estonia).
+P|Controller: MECHORBIT OÜ, registry code 17451190, Tuukri tn 19-202, 10120 Tallinn, Estonia, info@mechorbit.com. For the data of a workshop’s customers that the workshop enters in the app (section 1.4), the workshop is the controller; we process that data on its behalf and on its instructions.
 H4|1. Data We Collect
 H5|1.1 Account and workshop
 LI|Email and password to sign in;
@@ -41,26 +42,35 @@ LI|To calculate the workshop’s profit and mechanics’ pay;
 LI|To show parts prices and availability from your suppliers;
 LI|To answer support requests, fix bugs and improve the app.
 P|We do not sell your data or use it for third-party advertising.
-H4|4. What the Workshop’s Customer Sees
+H4|4. Legal Basis for Processing
+LI|Performance of a contract (Art. 6(1)(b) GDPR) — your account, the workshop, vehicles, estimates, bookings, the team and pay calculation;
+LI|Legitimate interests (Art. 6(1)(f) GDPR) — security, support, finding bugs and improving the app;
+LI|Legal obligation (Art. 6(1)(c) GDPR) — payment and accounting records;
+LI|The data of the workshop’s customers is processed on the workshop’s instructions (Art. 28 GDPR); the workshop is responsible for having a legal basis for it.
+H4|5. What the Workshop’s Customer Sees
 P|When you send an estimate, the customer gets a link to a page on app.book.vin. There they see the workshop name, the vehicle and plate, the estimate items with prices, defect photos and the mechanic’s note — and approve the items they choose. The customer does not see the purchase price. The approval is saved with the date and time. You send the link to the customer yourself, by messenger or SMS.
-H4|5. Who We Share Data With
-LI|Hosting and infrastructure providers that MECH Orbit runs on;
+H4|6. Who We Share Data With
+LI|Hosting: Hetzner Online GmbH (Germany) — the servers where the app’s data is stored. The mech.vin website is hosted on GitHub Pages (GitHub, Inc., USA), which processes visitors’ IP addresses to deliver the pages;
+LI|Google (Google Play) — when you install the app or pay for a subscription in it;
 LI|Artificial intelligence services (including OpenAI) — vehicle photos to recognise the plate and vehicle details, and voice notes for transcription. We send only what is needed for recognition;
 LI|Parts suppliers you have connected with your own login — to get prices and availability;
 LI|Public authorities — only upon a lawful request.
 P|Messengers you use to send the link to a customer (Viber, Telegram, WhatsApp, etc.) operate under their own terms.
-H4|6. Storage and Security
-P|Core data is stored on servers in EU countries, and data in transit is encrypted (HTTPS). The recognition services in section 5 may process photos and voice outside the EU. Access to data is limited to your workshop — the owner and mechanics within their rights — and MECH Orbit administrators when needed for support.
-P|Data is kept for as long as the account exists. If a mechanic works for a service station through CRMmech, the station deactivates their account, and the job history for the vehicles stays with the station.
-H4|7. Deleting Your Account
+H4|7. Transfers Outside the EU
+P|Some providers are located outside the EU, for example OpenAI and GitHub in the USA. In such cases we rely on the European Commission’s adequacy decision for the EU–US Data Privacy Framework where the provider is certified under it, or on the European Commission’s standard contractual clauses.
+H4|8. Storage and Security
+P|Core data is stored on servers in EU countries, and data in transit is encrypted (HTTPS). The recognition services in section 6 may process photos and voice outside the EU. Access to data is limited to your workshop — the owner and mechanics within their rights — and MECH Orbit administrators when needed for support.
+P|Data is kept for as long as the account exists. If a mechanic works for a service station through CRMmech, the station deactivates their account, and the job history for the vehicles stays with the station. After an account is deleted, its data is deleted or anonymised, except records we must keep by law — for example, payment and accounting documents, which Estonian law requires us to keep for 7 years.
+H4|9. Deleting Your Account
 P|A workshop that signed up in the app itself can delete its account in the app: Profile → Delete account. This deletes the workshop, vehicles, estimates and the CRMmech account; they cannot be restored. A service station’s mechanic should contact their station. You can also email us at info@mechorbit.com.
-H4|8. Your Rights
-P|You can find out what data we hold about you, correct it, delete it, get a copy or restrict its processing. Email info@mechorbit.com. If you believe your rights have been violated, you can contact the personal data protection authority in your country.
-H4|9. Minors
+H4|10. Your Rights
+P|Under the GDPR you have the right to access your data, correct it, have it deleted, restrict its processing, receive it in a machine-readable format (portability) and object to processing based on legitimate interests. Email info@mechorbit.com — we will reply within one month.
+P|You can also lodge a complaint with the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon, www.aki.ee) or with the data protection authority of the EU country where you live or work. If you are outside the EU, contact the personal data protection authority in your country.
+H4|11. Minors
 P|mech.vin is a work tool and is not intended for people under 18. We do not knowingly collect their data.
-H4|10. Cookies and Browser Storage
-P|The mech.vin website does not use advertising cookies. The web version of the app keeps your sign-in and settings in your browser’s storage.
-H4|11. Changes to This Policy
+H4|12. Cookies and Browser Storage
+P|The mech.vin website does not use advertising cookies. It does not load fonts, analytics or other scripts from third-party services. The web version of the app keeps your sign-in and settings in your browser’s storage.
+H4|13. Changes to This Policy
 P|We may update this Policy. The date of the last update is shown at the top of the page. We will tell you about significant changes in the app or by email.
-H4|12. Contact
-P|MECH Orbit (MECHORBIT OÜ) · Email: info@mechorbit.com · Phone: +380 (68) 550 42 02
+H4|14. Contact
+P|MECHORBIT OÜ · registry code 17451190 · Tuukri tn 19-202, 10120 Tallinn, Estonia · Email: info@mechorbit.com · Phone: +380 (68) 550 42 02

@@ -19,7 +19,7 @@ PATH = {l: '/' if l == 'uk' else f'/{l}/' for l in LANGS}
 PLAY = 'https://play.google.com/store/apps/details?id=com.expansecode.mechvin'
 MO_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'es': 'es'}
 BV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en'}
-PRIV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en'}
+PRIV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'de': 'de'}
 # Реквізити компанії (Impressum) — одна сторінка /impressum, німецькою та англійською
 IMPRINT = {'uk': 'Реквізити', 'ru': 'Реквизиты', 'en': 'Legal notice', 'pl': 'Nota prawna', 'de': 'Impressum', 'cs': 'Právní informace', 'fr': 'Mentions légales', 'es': 'Aviso legal'}
 SHOTS = ['crop-agree', 'crop-client', 'crop-estimate', 'crop-intake', 'crop-money', 'crop-point', 'crop-profit', 'crop-salary',
@@ -193,9 +193,8 @@ def build(l):
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/manrope-{'cyrillic' if l in ('uk', 'ru') else 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/manrope.css">
 <script type="application/ld+json">{ld}</script>
 {style}
 </head>'''

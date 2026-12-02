@@ -9,7 +9,7 @@ URL = 'http://localhost:4320/'
 WS = {'uk': 'Майстерня Олега', 'ru': 'Мастерская Олега', 'en': "Oleg's Garage", 'pl': 'Warsztat Olega',
       'de': 'Olegs Werkstatt', 'cs': 'Olegova dílna', 'fr': "Atelier d'Oleg", 'es': 'Taller de Oleg'}[LANG]
 # ціна колодок для клієнта й закупка — у валюті мови демо (₴, Kč, zł, €)
-PADS = {'uk': ('1650', '1200'), 'ru': ('1650', '1200'), 'cs': ('1650', '1200'), 'pl': ('180', '130')}.get(LANG, ('48', '35'))
+PADS = {'uk': ('1650', '1200'), 'ru': ('1650', '1200'), 'cs': ('1240', '900'), 'pl': ('215', '155')}.get(LANG, ('50', '36'))   # як запчастини в демо: ₴ × 0,75 / 0,13 / 0,03
 TMP = f'/tmp/rec-{LANG}'; OUT = '/home/claude/video/work'
 shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP); os.makedirs(OUT, exist_ok=True)
 
