@@ -8,6 +8,7 @@ from strings_b import S as SB
 S = {**SA, **SB}
 from strings_price import P as PRICE, tiers as TIERS
 from strings_install import I as INST
+from consent import CSS as CC_CSS, banner as cc_banner, link as cc_link, script as cc_script
 from urllib.parse import quote
 import qrcode, qrcode.image.svg
 PHOTO_ALT = {'uk': 'Приймання авто: фото зроблено, номер розпізнається — можна вже диктувати', 'ru': 'Приёмка авто: фото сделано, номер распознаётся — можно уже диктовать', 'en': 'Car check-in: photo taken, plate being recognised — you can start dictating', 'pl': 'Przyjęcie auta: zdjęcie zrobione, tablica jest rozpoznawana — można już dyktować', 'de': 'Fahrzeugannahme: Foto gemacht, Kennzeichen wird erkannt — Sie können schon diktieren', 'cs': 'Příjem auta: fotka pořízena, SPZ se rozpoznává — už můžete diktovat', 'fr': 'Réception du véhicule : photo prise, plaque en cours de lecture — vous pouvez déjà dicter', 'es': 'Recepción del coche: foto hecha, reconociendo la matrícula — ya puedes dictar'}
@@ -109,6 +110,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
   .how3 .slice{max-width:360px;margin-left:auto;margin-right:auto}
 }
 </style>''')
+style = style.replace('</style>', CC_CSS + '</style>')
 sprite = BASE[BASE.index('<svg width="0" height="0"'):BASE.index('</svg>', BASE.rindex('</symbol>')) + 6]
 
 def esc(s): return H.escape(s, quote=True)
@@ -317,10 +319,11 @@ def build(l):
       <div><h4>{T['foot_eco']}</h4><a href="{MO}">{T['foot_mo']}</a><a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{mo}/academy">{T['foot_acad']}</a></div>
       <div><h4>{T['foot_contacts']}</h4><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
     </div>
-    <p class="low">© 2026 MECHORBIT OÜ · <a href="/impressum">{IMPRINT[l]}</a> · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{mo}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{mo}/public-offer" target="_blank" rel="noopener">{T['offer']}</a></p>
+    <p class="low">© 2026 MECHORBIT OÜ · <a href="/impressum">{IMPRINT[l]}</a> · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{mo}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{mo}/public-offer" target="_blank" rel="noopener">{T['offer']}</a> · {cc_link(l)}</p>
   </div>
 </footer>
 
+{cc_banner(l, PRIV)}
 <div class="lb" hidden role="dialog" aria-modal="true" aria-label="{esc(T['lb_aria'])}"><img alt=""><button aria-label="{esc(T['close'])}">×</button></div>
 <script>
 (() => {{
@@ -356,7 +359,7 @@ def build(l):
   const spy = () => {{ const y = scrollY + innerHeight * 0.3; let cur = ''; secs.forEach((x) => {{ if (x.offsetTop <= y) cur = x.id; }}); mark(cur); }};
   addEventListener('scroll', spy, {{ passive: true }}); spy();
 }})();
-</script>
+</script>{cc_script()}
 </body>
 </html>
 '''

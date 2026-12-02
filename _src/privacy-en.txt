@@ -31,6 +31,7 @@ LI|Your login and password for a supplier’s website, if you connect the suppli
 H5|1.7 Support requests and technical data
 LI|The text of your request, its type and attached photos;
 LI|IP address, device type, OS and app version, date and time of actions, feature usage data.
+LI|Your device’s advertising ID (Android Advertising ID) and in-app events — install, sign-up, car added, payment — only if you allowed “Analytics and ads” (section 12).
 H5|1.8 Shared knowledge base
 LI|When a mechanic taps “Confirmed” or “Not confirmed” in “Known issues”, we store that decision together with the vehicle’s make, model and year;
 LI|A closed repair becomes a case from practice: the complaint, fault codes, what was found and what was done. Phone numbers, emails, the plate and the VIN are removed from the text automatically; the mechanic removes customers’ names themselves;
@@ -51,10 +52,12 @@ LI|To calculate the workshop’s profit and mechanics’ pay;
 LI|To show parts prices and availability from your suppliers;
 LI|To answer support requests, fix bugs and improve the app.
 LI|To let mechanics see other workshops’ experience: which faults were confirmed on the same vehicles;
-P|We do not sell your data or use it for third-party advertising.
+LI|To understand which ads bring new users and to improve the app — only with your consent (section 12).
+P|We do not sell your data. Customer details, number plates, photos and voice notes are never shared with advertising services.
 H4|4. Legal Basis for Processing
 LI|Performance of a contract (Art. 6(1)(b) GDPR) — your account, the workshop, vehicles, estimates, bookings, the team and pay calculation;
 LI|Legitimate interests (Art. 6(1)(f) GDPR) — security, support, finding bugs, improving the app and the anonymised shared knowledge base;
+LI|Consent (Art. 6(1)(a) GDPR) — analytics and ad measurement in the app and cookies on the website (section 12); you can withdraw consent at any time;
 LI|Legal obligation (Art. 6(1)(c) GDPR) — payment and accounting records;
 LI|The data of the workshop’s customers is processed on the workshop’s instructions (Art. 28 GDPR); the workshop is responsible for having a legal basis for it.
 H4|5. What the Workshop’s Customer Sees
@@ -64,12 +67,15 @@ LI|Hosting: Hetzner Online GmbH (Germany) — the servers where the app’s data
 LI|Google (Google Play) and Apple (App Store) — when you install the app or pay for a subscription in it; RevenueCat, Inc. (USA) — to know whether a store subscription is paid;
 LI|Stripe (Stripe Payments Europe, Ltd., Ireland) — payments in the web version of the app;
 LI|Vercel Inc. (USA) — the web version of the app at app.mech.vin, the estimate page for the customer, payments and the shared knowledge base;
+LI|Google Ireland Ltd (Google Analytics for Firebase, Google Ads) — anonymised usage statistics; with your consent, also the advertising ID and install, sign-up and payment events to measure ads;
+LI|Meta Platforms Ireland Ltd (Meta App Events, Meta Pixel) — only with your consent: install, sign-up and payment events in the app, website visits and clicks on the Google Play button;
+LI|Microsoft Ireland Operations Ltd (Microsoft Clarity) — on the website only and only with your consent: how visitors scroll and click on the page (input fields are masked);
 LI|Artificial intelligence services (including OpenAI) — vehicle photos to recognise the plate and vehicle details, and voice notes for transcription. We send only what is needed for recognition;
 LI|Parts suppliers you have connected with your own login — to get prices and availability;
 LI|Public authorities — only upon a lawful request.
 P|Messengers you use to send the link to a customer (Viber, Telegram, WhatsApp, etc.) operate under their own terms.
 H4|7. Transfers Outside the EU
-P|Some providers are located outside the EU, for example OpenAI, GitHub, Vercel and RevenueCat in the USA. In such cases we rely on the European Commission’s adequacy decision for the EU–US Data Privacy Framework where the provider is certified under it, or on the European Commission’s standard contractual clauses.
+P|Some providers are located outside the EU, for example OpenAI, GitHub, Vercel, RevenueCat, Google, Meta and Microsoft in the USA. In such cases we rely on the European Commission’s adequacy decision for the EU–US Data Privacy Framework where the provider is certified under it, or on the European Commission’s standard contractual clauses.
 H4|8. Storage and Security
 P|Core data is stored on servers in EU countries, and data in transit is encrypted (HTTPS). The recognition services in section 6 may process photos and voice outside the EU. Access to data is limited to your workshop — the owner and mechanics within their rights — and MECH Orbit administrators when needed for support.
 P|Data is kept for as long as the account exists. If a mechanic works for a service station through CRMmech, the station deactivates their account, and the job history for the vehicles stays with the station. After an account is deleted, its data is deleted or anonymised, except records we must keep by law — for example, payment and accounting documents, which Estonian law requires us to keep for 7 years.
@@ -81,7 +87,9 @@ P|You can also lodge a complaint with the Estonian Data Protection Inspectorate 
 H4|11. Minors
 P|mech.vin is a work tool and is not intended for people under 18. We do not knowingly collect their data.
 H4|12. Cookies and Browser Storage
-P|The mech.vin website does not use advertising cookies. It does not load fonts, analytics or other scripts from third-party services. The web version of the app keeps your sign-in and settings in your browser’s storage.
+P|The mech.vin website. Without your consent the website loads no third-party scripts and sets no analytics or advertising cookies. If you click “Allow” in the cookie notice, the website loads Google Analytics 4 (cookie _ga, up to 2 years), Meta Pixel (_fbp, up to 3 months) and Microsoft Clarity (_clck and _clsk, up to 1 year). You can change your choice at any time via the “Cookie settings” link at the bottom of the page; if you decline, these cookies are deleted.
+P|The mech.vin Android app. On first launch the app asks for your consent to “Analytics and ads”. Without consent, Google Analytics receives only anonymised signals without identifiers (Google consent mode) and Meta receives nothing. With consent, the app shares your device’s advertising ID and install, sign-up, car-added and payment events with Google and Meta. You can change your choice in Profile → “Analytics and ads”.
+P|The web version of the app keeps your login and settings in your browser’s storage.
 H4|13. Changes to This Policy
 P|We may update this Policy. The date of the last update is shown at the top of the page. We will tell you about significant changes in the app or by email.
 H4|14. Contact

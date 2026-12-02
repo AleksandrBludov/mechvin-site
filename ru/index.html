@@ -377,6 +377,15 @@ html[lang="de"] h1 .u{white-space:nowrap}
   .feat .phone,.how3 .phone{margin-left:auto;margin-right:auto}
   .how3 .slice{max-width:360px;margin-left:auto;margin-right:auto}
 }
+
+/* згода на cookie */
+.cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;max-width:560px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -24px rgb(0 0 0/.45);padding:18px 18px 16px;display:grid;gap:12px}
+.cc[hidden]{display:none}
+.cc p{font-size:15px;line-height:1.45;font-weight:600}
+.cc p a{color:var(--mut)}
+.cc .row{gap:10px}
+.cc .btn{flex:1 1 0;min-height:48px}
+@media(max-width:600px){.cc{left:10px;right:10px;bottom:10px;padding:16px}}
 </style>
 </head>
 <body>
@@ -513,10 +522,11 @@ html[lang="de"] h1 .u{white-space:nowrap}
       <div><h4>ЭКОСИСТЕМА</h4><a href="https://mechorbit.com/ru">MECH Orbit — программа для СТО</a><a href="https://app.crmmech.com">CRMmech</a><a href="https://book.vin/ru">Bookvin</a><a href="https://mechorbit.com/ru/academy">Академия</a></div>
       <div><h4>КОНТАКТЫ</h4><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
     </div>
-    <p class="low">© 2026 MECHORBIT OÜ · <a href="/impressum">Реквизиты</a> · <a href="/ru/privacy-policy">Политика конфиденциальности</a> · <a href="https://mechorbit.com/ru/terms-of-use" target="_blank" rel="noopener">Условия использования</a> · <a href="https://mechorbit.com/ru/public-offer" target="_blank" rel="noopener">Публичная оферта</a></p>
+    <p class="low">© 2026 MECHORBIT OÜ · <a href="/impressum">Реквизиты</a> · <a href="/ru/privacy-policy">Политика конфиденциальности</a> · <a href="https://mechorbit.com/ru/terms-of-use" target="_blank" rel="noopener">Условия использования</a> · <a href="https://mechorbit.com/ru/public-offer" target="_blank" rel="noopener">Публичная оферта</a> · <a href="#" data-cc-open>Настройки cookie</a></p>
   </div>
 </footer>
 
+<div class="cc" hidden role="dialog" aria-live="polite" aria-label="Настройки cookie"><p>Мы используем cookie Google Analytics, Meta и Microsoft Clarity, чтобы видеть, откуда приходят посетители и какая реклама работает. Без вашего согласия они не загружаются. <a href="/ru/privacy-policy">Политика конфиденциальности</a></p><div class="row"><button type="button" class="btn dk" data-cc="no">Отклонить</button><button type="button" class="btn" data-cc="yes">Разрешить</button></div></div>
 <div class="lb" hidden role="dialog" aria-modal="true" aria-label="Снимок из приложения"><img alt=""><button aria-label="Закрыть">×</button></div>
 <script>
 (() => {
@@ -551,6 +561,55 @@ html[lang="de"] h1 .u{white-space:nowrap}
   const secs = [...document.querySelectorAll('main section[id]')].filter((x) => links.some((a) => a.getAttribute('href') === '#' + x.id));
   const spy = () => { const y = scrollY + innerHeight * 0.3; let cur = ''; secs.forEach((x) => { if (x.offsetTop <= y) cur = x.id; }); mark(cur); };
   addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script>
+<script>
+(() => {
+  const K = 'mv-consent', ID = {"ga": "G-T1T4PP03KZ", "px": "29315465891449860", "cl": "zmwgbv8e8l"};
+  const box = document.querySelector('.cc');
+  if (!box) return;
+  const get = () => { try { return localStorage.getItem(K); } catch (e) { return null; } };
+  const put = (v) => { try { localStorage.setItem(K, v); } catch (e) {} };
+  const add = (src) => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); };
+  let on = false;
+  const load = () => {
+    if (on) return; on = true;
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+    gtag('js', new Date()); gtag('config', ID.ga);
+    add('https://www.googletagmanager.com/gtag/js?id=' + ID.ga);
+    if (ID.px) {
+      const f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+      if (!window._fbq) window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+      add('https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', ID.px); fbq('track', 'PageView');
+    }
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    add('https://www.clarity.ms/tag/' + ID.cl);
+    clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
+  };
+  // Відкликали згоду — прибираємо cookie сервісів і перезавантажуємо сторінку без них
+  const wipe = () => document.cookie.split(';').map((c) => c.split('=')[0].trim())
+    .filter((n) => /^(_ga|_gid|_gcl|_fbp|_fbc|_clck|_clsk|CLID|MUID)/.test(n))
+    .forEach((n) => ['', location.hostname, '.' + location.hostname].forEach((d) => { document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); }));
+  const show = (v) => { box.hidden = !v; if (v) box.querySelector('[data-cc=yes]').focus(); };
+  const pick = (yes) => {
+    const was = get(); put(yes ? 'granted' : 'denied'); show(false);
+    if (yes) load(); else if (was === 'granted') { wipe(); location.reload(); }
+  };
+  box.querySelector('[data-cc=yes]').addEventListener('click', () => pick(true));
+  box.querySelector('[data-cc=no]').addEventListener('click', () => pick(false));
+  document.querySelectorAll('[data-cc-open]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(true); }));
+  const c = get();
+  if (c === 'granted') load(); else if (!c) box.hidden = false;
+  // Кнопки «Завантажити в Google Play» — подія для GA4 і Meta (лише після згоди)
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-cta]');
+    if (!a || !on) return;
+    const place = a.dataset.cta;
+    if (window.gtag) gtag('event', 'play_click', { place });
+    if (window.fbq) fbq('trackCustom', 'PlayClick', { place });
+  });
 })();
 </script>
 </body>
