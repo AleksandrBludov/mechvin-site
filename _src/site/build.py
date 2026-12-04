@@ -86,7 +86,8 @@ html[lang="de"] h1 .u{white-space:nowrap}
 }
 @media(max-width:350px){.secnav a,.secnav.fit a{letter-spacing:.02em;font-size:11.5px;padding:0 4px}}   /* найвужчі телефони: усі вкладки в один рядок */
 /* ціни */
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px;align-items:stretch}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px;align-items:stretch}
+@media(max-width:1100px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
 .tier h3{font-size:20px;font-weight:800}
 .tier .pr{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
@@ -157,7 +158,8 @@ def build(l):
       {"@type": "MobileApplication", "@id": "https://mech.vin/#app", "name": "mech.vin", "alternateName": "MechVin", "url": url,
        "description": T['ld_desc'], "operatingSystem": "Android", "applicationCategory": "BusinessApplication", "applicationSubCategory": T['ld_sub'],
        "offers": [{"@type": "Offer", "name": TIERS(l)[0]['name'], "price": "0", "priceCurrency": "EUR", "url": url + "#price"},
-                  {"@type": "Offer", "name": TIERS(l)[1]['name'], "price": "15", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "15", "priceCurrency": "EUR", "unitCode": "MON"}}],
+                  {"@type": "Offer", "name": next(x for x in TIERS(l) if x.get('free'))['name'], "price": "0", "priceCurrency": "EUR", "url": url + "#price"},
+                  {"@type": "Offer", "name": next(x for x in TIERS(l) if x.get('pro'))['name'], "price": "15", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "15", "priceCurrency": "EUR", "unitCode": "MON"}}],
        "installUrl": PLAY, "downloadUrl": PLAY, "sameAs": [PLAY], "inLanguage": [S[x]['html_lang'] for x in LANGS], "featureList": T['ld_feat'],
        "screenshot": [f'https://mech.vin/{imgdir.replace("../", "")}{n}.jpg' for n in ('phone-point', 'phone-sched', 'phone-prices')],
        "publisher": {"@id": "https://mechorbit.com/#organization"},
