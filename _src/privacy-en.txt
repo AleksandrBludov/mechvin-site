@@ -1,5 +1,5 @@
 H1|mech.vin Privacy Policy
-P|Last updated: 1 December 2026.
+P|Last updated: 5 December 2026.
 P|mech.vin is a mobile app for auto mechanics and part of the MECH Orbit system. It is used in two ways: by a mechanic of a service station that works in CRMmech (the station adds the mechanic, who then sees their cars and earnings), or by a workshop that signs up in the app by email — a self-employed mechanic, or an owner with mechanics.
 P|This Policy explains what data we collect, why, who we share it with and how to delete it. The app is developed and operated by MECH Orbit (MECHORBIT OÜ, Estonia).
 P|Controller: MECHORBIT OÜ, registry code 17451190, Tuukri tn 19-202, 10120 Tallinn, Estonia, info@mechorbit.com. For the data of a workshop’s customers that the workshop enters in the app (section 1.4), the workshop is the controller; we process that data on its behalf and on its instructions.
@@ -31,6 +31,15 @@ LI|Your login and password for a supplier’s website, if you connect the suppli
 H5|1.7 Support requests and technical data
 LI|The text of your request, its type and attached photos;
 LI|IP address, device type, OS and app version, date and time of actions, feature usage data.
+H5|1.8 Shared knowledge base
+LI|When a mechanic taps “Confirmed” or “Not confirmed” in “Known issues”, we store that decision together with the vehicle’s make, model and year;
+LI|A closed repair becomes a case from practice: the complaint, fault codes, what was found and what was done. Phone numbers, emails, the plate and the VIN are removed from the text automatically; the mechanic removes customers’ names themselves;
+LI|The workshop and the vehicle are stored only as anonymised keys — without the workshop name, plate or VIN. At first only your workshop sees the case; other workshops see it without your workshop’s name once 60 days have passed and the same issue has been confirmed by three different workshops;
+LI|You can view and delete your cases in the app: Profile → My cases.
+H5|1.9 Payments
+LI|In-app subscriptions are paid through Google Play or the App Store. The store processes your card details; through RevenueCat we receive only the plan, term, store and payment status;
+LI|In the web version of the app (app.mech.vin) payments go through Stripe: Stripe processes your card details, and we receive the payment status and amount;
+LI|If you bought “Pro + CRM”, we switch on the plan in your CRMmech account until the same date as in the store.
 H4|2. Camera and Microphone
 LI|The camera turns on only when you take a photo;
 LI|The microphone turns on only while you record a voice note;
@@ -41,28 +50,31 @@ LI|So the customer can see and approve the estimate;
 LI|To calculate the workshop’s profit and mechanics’ pay;
 LI|To show parts prices and availability from your suppliers;
 LI|To answer support requests, fix bugs and improve the app.
+LI|To let mechanics see other workshops’ experience: which faults were confirmed on the same vehicles;
 P|We do not sell your data or use it for third-party advertising.
 H4|4. Legal Basis for Processing
 LI|Performance of a contract (Art. 6(1)(b) GDPR) — your account, the workshop, vehicles, estimates, bookings, the team and pay calculation;
-LI|Legitimate interests (Art. 6(1)(f) GDPR) — security, support, finding bugs and improving the app;
+LI|Legitimate interests (Art. 6(1)(f) GDPR) — security, support, finding bugs, improving the app and the anonymised shared knowledge base;
 LI|Legal obligation (Art. 6(1)(c) GDPR) — payment and accounting records;
 LI|The data of the workshop’s customers is processed on the workshop’s instructions (Art. 28 GDPR); the workshop is responsible for having a legal basis for it.
 H4|5. What the Workshop’s Customer Sees
-P|When you send an estimate, the customer gets a link to a page on app.book.vin. There they see the workshop name, the vehicle and plate, the estimate items with prices, defect photos and the mechanic’s note — and approve the items they choose. The customer does not see the purchase price. The approval is saved with the date and time. You send the link to the customer yourself, by messenger or SMS.
+P|When you send an estimate, the customer gets a short link to a page on app.mech.vin/o/…. There they see the workshop name, the vehicle and plate, the estimate items with prices, defect photos and the mechanic’s note — and approve the items they choose. The customer does not see the purchase price. The approval is saved with the date and time. You send the link to the customer yourself, by messenger or SMS.
 H4|6. Who We Share Data With
 LI|Hosting: Hetzner Online GmbH (Germany) — the servers where the app’s data is stored. The mech.vin website is hosted on GitHub Pages (GitHub, Inc., USA), which processes visitors’ IP addresses to deliver the pages;
-LI|Google (Google Play) — when you install the app or pay for a subscription in it;
+LI|Google (Google Play) and Apple (App Store) — when you install the app or pay for a subscription in it; RevenueCat, Inc. (USA) — to know whether a store subscription is paid;
+LI|Stripe (Stripe Payments Europe, Ltd., Ireland) — payments in the web version of the app;
+LI|Vercel Inc. (USA) — the web version of the app at app.mech.vin, the estimate page for the customer, payments and the shared knowledge base;
 LI|Artificial intelligence services (including OpenAI) — vehicle photos to recognise the plate and vehicle details, and voice notes for transcription. We send only what is needed for recognition;
 LI|Parts suppliers you have connected with your own login — to get prices and availability;
 LI|Public authorities — only upon a lawful request.
 P|Messengers you use to send the link to a customer (Viber, Telegram, WhatsApp, etc.) operate under their own terms.
 H4|7. Transfers Outside the EU
-P|Some providers are located outside the EU, for example OpenAI and GitHub in the USA. In such cases we rely on the European Commission’s adequacy decision for the EU–US Data Privacy Framework where the provider is certified under it, or on the European Commission’s standard contractual clauses.
+P|Some providers are located outside the EU, for example OpenAI, GitHub, Vercel and RevenueCat in the USA. In such cases we rely on the European Commission’s adequacy decision for the EU–US Data Privacy Framework where the provider is certified under it, or on the European Commission’s standard contractual clauses.
 H4|8. Storage and Security
 P|Core data is stored on servers in EU countries, and data in transit is encrypted (HTTPS). The recognition services in section 6 may process photos and voice outside the EU. Access to data is limited to your workshop — the owner and mechanics within their rights — and MECH Orbit administrators when needed for support.
 P|Data is kept for as long as the account exists. If a mechanic works for a service station through CRMmech, the station deactivates their account, and the job history for the vehicles stays with the station. After an account is deleted, its data is deleted or anonymised, except records we must keep by law — for example, payment and accounting documents, which Estonian law requires us to keep for 7 years.
 H4|9. Deleting Your Account
-P|A workshop that signed up in the app itself can delete its account in the app: Profile → Delete account. This deletes the workshop, vehicles, estimates and the CRMmech account; they cannot be restored. A service station’s mechanic should contact their station. You can also email us at info@mechorbit.com.
+P|A workshop that signed up in the app itself can delete its account in the app: Profile → Delete account. This deletes the workshop, vehicles, estimates and the CRMmech account; they cannot be restored. A service station’s mechanic should contact their station. You can also email us at info@mechorbit.com. Cases from practice stay in the knowledge base after the account is deleted, without the workshop name or customer data; if you do not want that, delete them beforehand in “My cases” or email us.
 H4|10. Your Rights
 P|Under the GDPR you have the right to access your data, correct it, have it deleted, restrict its processing, receive it in a machine-readable format (portability) and object to processing based on legitimate interests. Email info@mechorbit.com — we will reply within one month.
 P|You can also lodge a complaint with the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon, www.aki.ee) or with the data protection authority of the EU country where you live or work. If you are outside the EU, contact the personal data protection authority in your country.
