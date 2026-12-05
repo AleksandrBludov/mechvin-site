@@ -98,7 +98,8 @@ html[lang="de"] h1 .u{white-space:nowrap}
 .tier li .ic{width:18px;height:18px;flex:none;margin-top:1px;color:#15803D}
 .tier.pro{background:#141414;color:#fff;border-color:#141414;box-shadow:0 30px 60px -34px rgb(0 0 0/.55)}
 .tier.pro .pr small,.tier.pro .seats{color:#C9C4BB}
-.tier .alt{margin:-4px 0 0;font-size:15px;font-weight:700;color:#C9C4BB}
+.tier .alt{margin:-4px 0 0;font-size:15px;font-weight:700;color:var(--mut)}
+.tier.pro .alt{color:#C9C4BB}
 .tier .promo{align-self:flex-start;margin:8px 0 2px;padding:4px 10px;border-radius:8px;background:#FFD21F;color:#141414;font-size:14px;font-weight:800}
 .tier.pro li .ic{color:var(--y)}
 .tiers-foot{margin-top:22px;align-items:center}
@@ -159,7 +160,8 @@ def build(l):
        "description": T['ld_desc'], "operatingSystem": "Android", "applicationCategory": "BusinessApplication", "applicationSubCategory": T['ld_sub'],
        "offers": [{"@type": "Offer", "name": TIERS(l)[0]['name'], "price": "0", "priceCurrency": "EUR", "url": url + "#price"},
                   {"@type": "Offer", "name": next(x for x in TIERS(l) if x.get('free'))['name'], "price": "0", "priceCurrency": "EUR", "url": url + "#price"},
-                  {"@type": "Offer", "name": next(x for x in TIERS(l) if x.get('pro'))['name'], "price": "15", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "15", "priceCurrency": "EUR", "unitCode": "MON"}}],
+                  {"@type": "Offer", "name": next(x for x in TIERS(l) if x.get('pro'))['name'], "price": "17.99", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "17.99", "priceCurrency": "EUR", "unitCode": "MON"}},
+                  {"@type": "Offer", "name": "Pro + CRM", "price": "51.99", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "51.99", "priceCurrency": "EUR", "unitCode": "MON"}}],
        "installUrl": PLAY, "downloadUrl": PLAY, "sameAs": [PLAY], "inLanguage": [S[x]['html_lang'] for x in LANGS], "featureList": T['ld_feat'],
        "screenshot": [f'https://mech.vin/{imgdir.replace("../", "")}{n}.jpg' for n in ('phone-point', 'phone-sched', 'phone-prices')],
        "publisher": {"@id": "https://mechorbit.com/#organization"},
