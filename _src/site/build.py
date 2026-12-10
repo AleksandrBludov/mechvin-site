@@ -161,7 +161,7 @@ def build(l):
       {"@type": "MobileApplication", "@id": "https://mech.vin/#app", "name": "mech.vin", "alternateName": "MechVin", "url": url,
        "description": T['ld_desc'], "operatingSystem": "Android", "applicationCategory": "BusinessApplication", "applicationSubCategory": T['ld_sub'],
        "offers": [{"@type": "Offer", "name": TIERS(l)[0]['name'], "price": "0", "priceCurrency": "EUR", "url": url + "#price"},
-                  {"@type": "Offer", "name": next(x for x in TIERS(l) if x.get('free'))['name'], "price": "0", "priceCurrency": "EUR", "url": url + "#price"},
+                  {"@type": "Offer", "name": next(x for x in TIERS(l) if x.get('start'))['name'], "price": "9.99", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.99", "priceCurrency": "EUR", "unitCode": "MON"}},
                   {"@type": "Offer", "name": next(x for x in TIERS(l) if x.get('pro'))['name'], "price": "17.99", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "17.99", "priceCurrency": "EUR", "unitCode": "MON"}},
                   {"@type": "Offer", "name": "Pro + CRM", "price": "51.99", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "51.99", "priceCurrency": "EUR", "unitCode": "MON"}}],
        "installUrl": PLAY, "downloadUrl": PLAY, "sameAs": [PLAY], "inLanguage": [S[x]['html_lang'] for x in LANGS], "featureList": T['ld_feat'],
