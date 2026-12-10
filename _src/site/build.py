@@ -18,6 +18,8 @@ BASE = open('' + os.path.join(os.path.dirname(__file__), 'base.html') + '', enco
 LANGS = ['uk', 'ru', 'en', 'pl', 'de', 'cs', 'fr', 'es']
 PATH = {l: '/' if l == 'uk' else f'/{l}/' for l in LANGS}
 PLAY = 'https://play.google.com/store/apps/details?id=com.expansecode.mechvin'
+# Кнопки ведуть у вебзастосунок, доки нова версія (v2) не вийде в Google Play: там поки v1 від 30.06 (10.12.2026)
+APP = 'https://app.mech.vin/'
 MO_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'es': 'es'}
 BV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en'}
 PRIV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'de': 'de'}
@@ -135,8 +137,8 @@ def build(l):
     url = 'https://mech.vin' + PATH[l]
     IN = INST[l]
     def play(place):
-        ref = quote(f'utm_source=mech.vin&utm_medium=site&utm_campaign={l}&utm_content={place}', safe='')
-        return f'{PLAY}&hl={T["html_lang"]}&referrer={ref}'
+        # ?start=signup — одразу реєстрація, ?lang — мова цієї сторінки (застосунок, PR #11 у mechvin-web-v2)
+        return f'{APP}?start=signup&lang={l}&utm_source=mech.vin&utm_medium=site&utm_campaign={l}&utm_content={place}'
     cta = lambda cls='btn', place='cta', text=None: f'<a class="{cls}" href="{play(place)}" target="_blank" rel="noopener" data-cta="{place}">{text or T["cta"]} {ARR}</a>'
     fill = lambda s: s.replace('{MO}', MO).replace('{CRM}', CRM).replace('{BV}', BV).replace('{PLAY}', play('faq'))
 
@@ -253,7 +255,7 @@ def build(l):
           <a class="ghost" href="#why">{T['ghost']}</a>
         </div>
         <p class="small">{T['small']}</p>
-        <div class="qr"><img src="{root}img/qr-{l}.svg" alt="QR: mech.vin — Google Play" width="96" height="96"><span>{IN['qr']}</span></div>
+        <div class="qr"><img src="{root}img/qr-{l}.svg" alt="QR: app.mech.vin" width="96" height="96"><span>{IN['qr']}</span></div>
       </div>
       <div class="stage">
         <div class="photo"><img src="{root}img/brake.jpg" alt="{esc(T['alt_brake'])}" width="1200" height="701"></div>
@@ -346,7 +348,7 @@ def build(l):
     else if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? dv.play().catch(() => {{}}) : dv.pause())).observe(dv);
   }}
   // iPhone / iPad: Google Play не підходить — показуємо, як дізнатися про версію для iPhone
-  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('.ios-note')?.removeAttribute('hidden');
+  // На iPhone кнопка теж веде у вебзастосунок app.mech.vin, тож підказку «версії для iPhone немає» не показуємо
   // поточний розділ підсвічується в меню й у рядку розділів
   const links = [...document.querySelectorAll('.menu a, .secnav a')], bar = document.querySelector('.secnav');
   const mark = (id) => links.forEach((a) => {{

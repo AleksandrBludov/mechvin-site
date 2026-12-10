@@ -1,6 +1,6 @@
 # mech.vin
 
-> mech.vin — мобільний додаток для СТО й автомеханіка (Android, Google Play) від MECH Orbit. Для власника СТО й механіка — зокрема механіка, який працює на себе з помічником: прийом авто по фото, огляд фото й голосом, кошторис з власного прайсу з посиланням для погодження клієнтом, запис по постах, прибуток з кожного авто й зарплата помічника.
+> mech.vin — мобільний додаток для СТО й автомеханіка (у браузері — app.mech.vin; Android — Google Play) від MECH Orbit. Для власника СТО й механіка — зокрема механіка, який працює на себе з помічником: прийом авто по фото, огляд фото й голосом, кошторис з власного прайсу з посиланням для погодження клієнтом, запис по постах, прибуток з кожного авто й зарплата помічника.
 
 Розробник: MECH Orbit (MECHORBIT OÜ). Контакт: info@mechorbit.com. Мова сайту — українська; застосунок перекладено українською, російською, англійською, польською, німецькою, чеською, французькою й іспанською.
 
@@ -38,6 +38,7 @@
 ## Посилання
 
 - [mech.vin — головна](https://mech.vin/)
+- [mech.vin у браузері](https://app.mech.vin/)
 - [mech.vin у Google Play](https://play.google.com/store/apps/details?id=com.expansecode.mechvin)
 - [Політика конфіденційності](https://mech.vin/ua/privacy-policy)
 
@@ -50,4 +51,4 @@
 
 ## In English
 
-mech.vin is a mobile app for auto mechanics (Android, Google Play) by MECH Orbit, a management platform for independent car repair shops. Pricing (Google Play, VAT included): the first month is free with everything, suppliers included; after that it stays free for an owner without mechanics, up to 30 cars a month. Workshop Pro €17.99/month or €35.99 for 3 months (unlimited cars, voice inspection and estimates, owner + 2 mechanics, about +€8–9 per extra mechanic); Pro + CRM €51.99/month adds CRMmech — suppliers, reports and stock. It covers vehicle intake by photo with plate recognition, inspection with photos and voice notes, estimates from the shop's own price list sent to the customer as an approval link, bookings by service bay, profit per car and helper's pay.
+mech.vin is a mobile app for auto mechanics (in the browser at app.mech.vin; Android on Google Play) by MECH Orbit, a management platform for independent car repair shops. Pricing (Google Play, VAT included): the first month is free with everything, suppliers included; after that it stays free for an owner without mechanics, up to 30 cars a month. Workshop Pro €17.99/month or €35.99 for 3 months (unlimited cars, voice inspection and estimates, owner + 2 mechanics, about +€8–9 per extra mechanic); Pro + CRM €51.99/month adds CRMmech — suppliers, reports and stock. It covers vehicle intake by photo with plate recognition, inspection with photos and voice notes, estimates from the shop's own price list sent to the customer as an approval link, bookings by service bay, profit per car and helper's pay.
