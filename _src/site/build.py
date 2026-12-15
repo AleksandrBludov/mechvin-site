@@ -200,9 +200,9 @@ def build(l):
 <meta name="twitter:title" content="{esc(T['og_title'])}">
 <meta name="twitter:description" content="{esc(T['desc'])}">
 <meta name="twitter:image" content="{og}">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/manrope-{'cyrillic' if l in ('uk', 'ru') else 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/manrope.css">
 <script type="application/ld+json">{ld}</script>
