@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>mech.vin</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), l = q.get('lang') || 'uk';
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var gp = "https://play.google.com/store/apps/details?id=vin.mech.app" + '&referrer=' + encodeURIComponent('utm_source=mech.vin&utm_medium=qr&utm_campaign=' + l);
+  var web = "https://app.mech.vin/" + '?start=signup&lang=' + encodeURIComponent(l) + '&utm_source=mech.vin&utm_medium=qr&utm_campaign=' + encodeURIComponent(l);
+  location.replace(ios ? "https://apps.apple.com/app/id6847009207" : /Android/i.test(ua) ? gp : web);
+})();
+</script>
+<style>body{font:600 17px/1.5 system-ui,sans-serif;margin:0;padding:48px 24px;text-align:center;background:#F2F1EC;color:#141414}a{color:inherit;display:block;margin:12px 0}</style>
+</head>
+<body>
+<p><a href="https://play.google.com/store/apps/details?id=vin.mech.app&amp;referrer=utm_source%3Dmech.vin%26utm_medium%3Dqr">Google Play</a><a href="https://apps.apple.com/app/id6847009207">App Store</a><a href="https://app.mech.vin/">app.mech.vin</a></p>
+</body>
+</html>
