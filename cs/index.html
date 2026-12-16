@@ -353,25 +353,6 @@ html[lang="de"] h1 .u{white-space:nowrap}
   .secnav a.on{opacity:1;box-shadow:inset 0 -3px var(--y)}
 }
 @media(max-width:350px){.secnav a,.secnav.fit a{letter-spacing:.02em;font-size:11.5px;padding:0 4px}}   /* найвужчі телефони: усі вкладки в один рядок */
-/* ціни */
-.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px;align-items:stretch}
-@media(max-width:1100px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
-.tier h3{font-size:20px;font-weight:800}
-.tier .pr{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.tier .pr small{font-size:17px;font-weight:700;letter-spacing:0;color:var(--mut)}
-.tier .seats{font-size:14px;font-weight:600;color:var(--mut);margin-top:auto;padding-top:6px}
-.tier ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
-.tier li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;line-height:1.35}
-.tier li .ic{width:18px;height:18px;flex:none;margin-top:1px;color:#15803D}
-.tier.pro{background:#141414;color:#fff;border-color:#141414;box-shadow:0 30px 60px -34px rgb(0 0 0/.55)}
-.tier.pro .pr small,.tier.pro .seats{color:#C9C4BB}
-.tier .alt{margin:-4px 0 0;font-size:15px;font-weight:700;color:var(--mut)}
-.tier.pro .alt{color:#C9C4BB}
-.tier .promo{align-self:flex-start;margin:8px 0 2px;padding:4px 10px;border-radius:8px;background:#FFD21F;color:#141414;font-size:14px;font-weight:800}
-.tier.pro li .ic{color:var(--y)}
-.tiers-foot{margin-top:22px;align-items:center}
-@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr);max-width:460px}}
 .st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
@@ -391,6 +372,8 @@ html[lang="de"] h1 .u{white-space:nowrap}
 .cc .btn{flex:1 1 0;min-height:48px}
 @media(max-width:600px){.cc{left:10px;right:10px;bottom:10px;padding:16px}}
 </style>
+<link rel="stylesheet" href="/pricing.css?v=db9af6ec1b">
+<script defer src="/pricing.js?v=0b37e6668b"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -469,16 +452,57 @@ html[lang="de"] h1 .u{white-space:nowrap}
     </div>
   </section>
 
-  <section class="sec" id="price" aria-labelledby="h-price" style="padding-top:0">
+  <section class="sec" id="price" aria-labelledby="h-price" data-calculator="{&quot;labels&quot;:{&quot;teamOne&quot;:&quot;Majitel a {n} mechanik&quot;,&quot;teamFew&quot;:&quot;Majitel a {n} mechanici&quot;,&quot;teamMany&quot;:&quot;Majitel a {n} mechanika&quot;,&quot;teamOther&quot;:&quot;Majitel a {n} mechaniků&quot;,&quot;compare&quot;:&quot;Porovnat tarify&quot;,&quot;collapse&quot;:&quot;Skrýt porovnání&quot;,&quot;included&quot;:&quot;Majitel a nejvýše 2 mechanici&quot;,&quot;perDay&quot;:&quot;{price} denně za mechanika&quot;,&quot;total&quot;:&quot;Za celý tým&quot;,&quot;quarter&quot;:&quot;3 měsíce&quot;,&quot;monthlyOnly&quot;:&quot;Pouze měsíční platba&quot;,&quot;soloOnly&quot;:&quot;Pouze pro majitele&quot;},&quot;month&quot;:&quot;měs.&quot;,&quot;decimal&quot;:&quot;,&quot;,&quot;included&quot;:2,&quot;pro&quot;:[1799,3599],&quot;crm&quot;:[5199,13799],&quot;extra&quot;:[[800,900],[1700,1800]],&quot;ios&quot;:{&quot;5&quot;:3999,&quot;6&quot;:4999}}">
     <div class="wrap">
-      <div class="sec-h"><span class="lbl">Ceny</span><h2 id="h-price">Kolik to <span class="u">stojí.</span></h2><p class="tt">První měsíc je vše zdarma, včetně dodavatelů. Pak Start za €9,99 měsíčně pro majitele bez mechaniků, nebo Pro, když máte tým.</p></div>
-      <div class="tiers">
-        <div class="tier"><h3>První měsíc</h3><p class="pr">€0</p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Vše z Pro + CRM</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Prohlídka a rozpočet hlasem</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Vaši dodavatelé: ceny, sklady, dostupnost</span></li></ul><p class="seats">Pak Start, Pro nebo Pro + CRM</p></div>
-        <div class="tier"><h3>Start</h3><p class="pr">€9,99<small> / měs.</small></p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Majitel bez mechaniků</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Až 30 aut měsíčně</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Rozpočet a odkaz pro klienta</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Objednávky, klienti a peníze</span></li></ul><p class="seats">Po prvním měsíci</p></div>
-        <div class="tier pro"><h3>Servis Pro</h3><p class="pr">€17,99<small> / měs.</small></p><p class="alt">nebo €35,99 za 3 měsíce</p><p class="promo">od €12 měsíčně při platbě za 3 měsíce</p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Majitel a 2 mechanici</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Auta bez limitu</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Prohlídka a rozpočet hlasem</span></li><li><svg class="ic"><use href="#okc"/></svg><span>VIN a nájezd z fotky</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Historie auta a připomínky zákazníkům</span></li></ul><p class="seats">Každý další mechanik +⁠€8⁠–⁠9 / měs. nebo +⁠€17⁠–⁠18 za 3 měs.</p></div>
-        <div class="tier"><h3>Pro + CRM</h3><p class="pr">€51,99<small> / měs.</small></p><p class="alt">nebo €137,99 za 3 měsíce</p><p class="promo">od €46 měsíčně při platbě za 3 měsíce</p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Vše z Pro</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Vaši dodavatelé: ceny, sklady, dostupnost</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Reporty, sklad, mzdy všech zaměstnanců</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Plná verze na počítači</span></li></ul><p class="seats">Každý další mechanik +⁠€8⁠–⁠9 / měs. nebo +⁠€17⁠–⁠18 za 3 měs.</p></div>
+      <div class="price-heading">
+        <h2 id="h-price">První měsíc <span>zdarma</span></h2>
+        <p>Vyzkoušejte všechny funkce Pro + CRM.<span> Pak si vyberte tarif.</span></p>
+        <img loading="lazy" decoding="async" src="/img/pricing-lift.webp" width="520" height="265" alt="">
       </div>
-      <div class="row tiers-foot"><a class="btn" href="https://app.mech.vin/?start=signup&lang=cs&utm_source=mech.vin&utm_medium=site&utm_campaign=cs&utm_content=price" target="_blank" rel="noopener" data-cta="price">Začít zdarma <svg class="ic"><use href="#arr"/></svg></a><span class="small">Bez platby po prvním měsíci všechna data zůstávají, nová auta jen s tarifem. Ceny Google Play s DPH; obchod je může ukázat ve vaší měně.</span></div>
+      <div class="price-controls" hidden>
+        <div class="crew">
+          <label for="mechanics">Mechanici v týmu</label>
+          <div class="price-step">
+            <button type="button" data-delta="-1" aria-label="Odebrat mechanika">−</button>
+            <input id="mechanics" type="number" min="0" step="1" max="99" inputmode="numeric" value="2" aria-describedby="crew-hint">
+            <button type="button" data-delta="1" aria-label="Přidat mechanika">+</button>
+          </div>
+          <span id="crew-hint">Bez majitele</span>
+        </div>
+        <div class="price-period" role="group" aria-label="Fakturační období">
+          <button type="button" data-term="1" aria-pressed="true">Měsíc</button>
+          <button type="button" data-term="3" aria-pressed="false">3 měsíce</button>
+        </div>
+      </div>
+      <div class="price-cards" id="price-cards">
+      <article class="plan start" data-plan="start" aria-labelledby="tier-start">
+        <h3 id="tier-start">Start</h3>
+        <p class="plan-price"><strong>€9,99</strong> <span>/ měs.</span></p>
+        <p class="plan-sub">Pouze pro majitele</p>
+        <p class="plan-fallback">Pouze měsíční platba</p>
+        <ul><li><svg class="ic"><use href="#okc"/></svg><span>Až 30 aut měsíčně</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Objednávání zákazníků</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Rozpočty a schvalování</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Příjmy a výdaje</span></li></ul>
+        <a class="btn plan-link" href="https://app.mech.vin/?start=signup&lang=cs&utm_source=mech.vin&utm_medium=site&utm_campaign=cs&utm_content=price" target="_blank" rel="noopener" data-cta="price">Pracuji sám <svg class="ic"><use href="#arr"/></svg></a>
+      </article>
+      <article class="plan pro" data-plan="pro" aria-labelledby="tier-pro">
+        <h3 id="tier-pro">Servis Pro<svg class="plan-tool" aria-hidden="true" viewBox="0 0 24 24"><use href="#logo"/></svg></h3>
+        <p class="plan-price"><strong>€17,99</strong> <span>/ měs.</span></p>
+        <p class="plan-sub">Za celý tým</p>
+        <p class="plan-fallback">nebo €35,99 za 3 měsíce · Každý další mechanik +⁠€8⁠–⁠9 / měs. nebo +⁠€17⁠–⁠18 za 3 měs.</p><p class="other-store" hidden><span>App Store USA · čeká na schválení</span> <b></b></p>
+        <ul><li class="team-size"><svg class="ic"><use href="#okc"/></svg><span>Majitel a 2 mechanici</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Auta bez limitu</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Prohlídka a rozpočet hlasem</span></li><li><svg class="ic"><use href="#okc"/></svg><span>VIN a nájezd z fotky</span></li><li class="mobile-approval"><svg class="ic"><use href="#okc"/></svg><span>Schválení opravy</span></li></ul>
+        <a class="btn plan-link" href="https://app.mech.vin/?start=signup&lang=cs&utm_source=mech.vin&utm_medium=site&utm_campaign=cs&utm_content=price" target="_blank" rel="noopener" data-cta="price">Začít zdarma <svg class="ic"><use href="#arr"/></svg></a>
+      </article>
+      <article class="plan procrm" data-plan="crm" aria-labelledby="tier-crm">
+        <h3 id="tier-crm">Pro + CRM</h3>
+        <p class="plan-price"><strong>€51,99</strong> <span>/ měs.</span></p>
+        <p class="plan-sub">Pro servisy s přijímacím technikem</p>
+        <p class="plan-fallback">nebo €137,99 za 3 měsíce · Každý další mechanik +⁠€8⁠–⁠9 / měs. nebo +⁠€17⁠–⁠18 za 3 měs.</p>
+        <ul><li><svg class="ic"><use href="#okc"/></svg><span>Vše z Pro</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Ceny dodavatelů</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Sklad a mzdy</span></li><li><svg class="ic"><use href="#okc"/></svg><span>CRM na počítači</span></li></ul>
+        <a class="btn plan-link" href="https://app.mech.vin/?start=signup&lang=cs&utm_source=mech.vin&utm_medium=site&utm_campaign=cs&utm_content=price" target="_blank" rel="noopener" data-cta="price">Začít zdarma <svg class="ic"><use href="#arr"/></svg></a>
+      </article>
+      </div>
+      <p class="price-note small"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.25"/></svg><span>Odhad podle cen Google Play včetně DPH. Přesnou částku uvidíte před platbou.</span></p>
+      <button class="price-compare" type="button" aria-controls="price-cards" aria-expanded="false" hidden>Porovnat tarify</button>
+      <span class="price-sr" role="status" aria-atomic="true"></span>
     </div>
   </section>
 
