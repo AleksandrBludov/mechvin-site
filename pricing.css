@@ -32,6 +32,9 @@
 .price-period { border-radius: 99px; font-weight: 800; }
 #price .price-period button { padding: 0 22px; min-width: 114px; min-height: 44px; border-radius: inherit; }
 #price .price-period button[aria-pressed=true] { background: var(--ink); color: white; box-shadow: 0 0 0 1px var(--ink); }
+#seat-fee { margin: 12px 0 0; color: var(--mut); font-weight: 600; font-size: 15px; line-height: 1.4; }
+#price .price-cards { margin-top: 16px; }
+@media(max-width:820px) { #seat-fee { margin-top: 10px; font-size: 13px; } }
 .price-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 28px; }
 .plan {
   background: #fff; border: 1px solid var(--line); border-radius: 22px;

@@ -2,6 +2,8 @@
 
 LABELS = {
     'uk': dict(
+        extraFee='До Pro та Pro + CRM входять два механіки. За кожного наступного +{fee} на місяць.',
+        extraQuarter='До Pro та Pro + CRM входять два механіки. За кожного наступного +{fee} за 3 місяці.',
         included='Власник і до 2 механіків',
         title='Перший місяць', accent='безкоштовно',
         lead='Усі функції Pro + CRM включено. Потім оберіть тариф.',
@@ -21,6 +23,8 @@ LABELS = {
         total='За всю команду',
     ),
     'ru': dict(
+        extraFee='В Pro и Pro + CRM включены 2 механика. За каждого следующего +{fee} в месяц.',
+        extraQuarter='В Pro и Pro + CRM включены 2 механика. За каждого следующего +{fee} за 3 месяца.',
         included='Владелец и до 2 механиков',
         title='Первый месяц', accent='бесплатно',
         lead='Все функции Pro + CRM включены. Затем выберите тариф.',
@@ -40,6 +44,8 @@ LABELS = {
         total='За всю команду',
     ),
     'en': dict(
+        extraFee='Pro and Pro + CRM include two mechanics. Each additional mechanic costs {fee} per month.',
+        extraQuarter='Pro and Pro + CRM include two mechanics. Each additional mechanic costs {fee} per 3 months.',
         included='Owner and up to 2 mechanics',
         title='First month', accent='free',
         lead='Try every Pro + CRM feature. Then choose a plan.',
@@ -59,6 +65,8 @@ LABELS = {
         total='For the whole team',
     ),
     'pl': dict(
+        extraFee='Pro i Pro + CRM obejmują dwóch mechaników. Każdy kolejny kosztuje {fee} miesięcznie.',
+        extraQuarter='Pro i Pro + CRM obejmują dwóch mechaników. Każdy kolejny kosztuje {fee} za 3 miesiące.',
         included='Właściciel i do 2 mechaników',
         title='Pierwszy miesiąc', accent='gratis',
         lead='Wypróbuj wszystkie funkcje Pro + CRM. Potem wybierz plan.',
@@ -78,6 +86,8 @@ LABELS = {
         total='Za cały zespół',
     ),
     'de': dict(
+        extraFee='Pro und Pro + CRM enthalten zwei Mechaniker. Jeder weitere kostet {fee} pro Monat.',
+        extraQuarter='Pro und Pro + CRM enthalten zwei Mechaniker. Jeder weitere kostet {fee} für 3 Monate.',
         included='Inhaber und bis zu 2 Mechaniker',
         title='Erster Monat', accent='kostenlos',
         lead='Testen Sie alle Funktionen von Pro + CRM. Wählen Sie danach Ihren Tarif.',
@@ -97,6 +107,8 @@ LABELS = {
         total='Für das ganze Team',
     ),
     'cs': dict(
+        extraFee='Pro a Pro + CRM zahrnují dva mechaniky. Každý další stojí {fee} měsíčně.',
+        extraQuarter='Pro a Pro + CRM zahrnují dva mechaniky. Každý další stojí {fee} za 3 měsíce.',
         included='Majitel a nejvýše 2 mechanici',
         title='První měsíc', accent='zdarma',
         lead='Vyzkoušejte všechny funkce Pro + CRM. Pak si vyberte tarif.',
@@ -116,6 +128,8 @@ LABELS = {
         total='Za celý tým',
     ),
     'fr': dict(
+        extraFee='Pro et Pro + CRM incluent deux mécaniciens. Chaque mécanicien supplémentaire coûte {fee} par mois.',
+        extraQuarter='Pro et Pro + CRM incluent deux mécaniciens. Chaque mécanicien supplémentaire coûte {fee} pour 3 mois.',
         included='Propriétaire et jusqu’à 2 mécaniciens',
         title='Premier mois', accent='offert',
         lead='Essayez toutes les fonctions de Pro + CRM. Choisissez ensuite votre formule.',
@@ -135,6 +149,8 @@ LABELS = {
         total='Pour toute l’équipe',
     ),
     'es': dict(
+        extraFee='Pro y Pro + CRM incluyen dos mecánicos. Cada mecánico adicional cuesta {fee} al mes.',
+        extraQuarter='Pro y Pro + CRM incluyen dos mecánicos. Cada mecánico adicional cuesta {fee} por 3 meses.',
         included='Propietario y hasta 2 mecánicos',
         title='Primer mes', accent='gratis',
         lead='Prueba todas las funciones de Pro + CRM. Luego elige tu plan.',

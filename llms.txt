@@ -24,7 +24,7 @@
 - Старт — €9,99 на місяць для власника без механіків, до 30 авто на місяць. Включає запис, клієнтів, кошториси, погодження ремонту й облік грошей.
 - Майстерня Pro — €17,99 на місяць або €35,99 за 3 місяці. Кількість авто необмежена. Є огляд і кошторис голосом, VIN і пробіг із фото, історія авто та нагадування клієнтам.
 - Pro + CRM — €51,99 на місяць або €137,99 за 3 місяці. Крім функцій Pro, включає CRMmech на комп’ютері, ціни й наявність у постачальників, звіти, склад і зарплати.
-- Обидва тарифи Pro включають власника й до двох механіків. За кожного наступного механіка додається €8–9 на місяць або €17–18 за 3 місяці. Для трьох і більше механіків калькулятор показує орієнтовний діапазон.
+- Обидва тарифи Pro включають власника й до двох механіків. За кожного механіка понад два доплата становить €8 на місяць. За умови оплати за 3 місяці орієнтовна доплата становить €17–18 за кожного додаткового механіка за весь період.
 - Ціни в євро наведено для Google Play з ПДВ. В Україні оплата в гривнях за курсом НБУ. Остаточну суму показує магазин перед оплатою.
 
 ## Мовні версії сайту
@@ -62,4 +62,4 @@ mech.vin is a mobile app for independent mechanics and repair shops by MECH Orbi
 - Start costs €9.99 per month for an owner working alone, up to 30 cars per month. It includes bookings, customers, estimates, repair approvals and income and expense tracking.
 - Workshop Pro costs €17.99 per month or €35.99 for 3 months. It includes unlimited vehicles, voice inspections and estimates, VIN and mileage from photos, service history and customer reminders.
 - Pro + CRM costs €51.99 per month or €137.99 for 3 months. It adds desktop CRMmech, supplier prices and availability, reports, inventory and payroll.
-- Both Pro plans cover the owner and up to two mechanics. Each additional mechanic adds €8–9 per month or €17–18 per 3 months. For three or more mechanics, the calculator shows an estimated range. The store displays the exact total before payment.
+- Both Pro plans cover the owner and up to two mechanics. Each additional mechanic costs €8 per month. For a 3-month subscription, the estimated surcharge is €17–18 per additional mechanic for the full period. The store displays the exact total before payment.

@@ -23,6 +23,8 @@
   function render() {
     const term = months === 1 ? 0 : 1;
     const extra = Math.max(0, size - cfg.included);
+    find('#seat-fee span:first-child').hidden = term === 1;
+    find('#seat-fee span:last-child').hidden = term === 0;
     const team = size < cfg.included ? t.included :
       (teamForms[plural.select(size)] || t.teamOther).replace('{n}', size);
     const unit = '/ ' + (term ? t.quarter : cfg.month);
@@ -44,7 +46,7 @@
       const price = range(totals);
       card.querySelector('.plan-price strong').textContent = price;
       card.querySelector('.plan-price span').textContent = unit;
-      card.classList.toggle('is-range', extra > 0);
+      card.classList.toggle('is-range', totals[0] !== totals[1]);
       card.classList.toggle('is-large', price.length > 13);
       if (key === 'pro') {
         // Equivalent daily price assumes a 30-day month and the actual headcount.

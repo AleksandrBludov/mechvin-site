@@ -5,7 +5,7 @@ import json
 
 from pricing_labels import LABELS
 from strings_price import (INCLUDED, PRO, PRO_Q, PROCRM, PROCRM_Q, SEAT,
-                           SEAT_Q, DOT, P, tiers)
+                           SEAT_Q, DOT, P, tiers, eur)
 
 
 def cents(value):
@@ -31,7 +31,7 @@ def render_prices(lang, cta, icon):
         labels={k: t[k] for k in dynamic}, month=pro['per'],
         decimal='.' if lang in DOT else ',', included=INCLUDED,
         pro=[cents(PRO), cents(PRO_Q)], crm=[cents(PROCRM), cents(PROCRM_Q)],
-        extra=[seat_range(SEAT), seat_range(SEAT_Q)], ios=US_PRO_REVIEW,
+        extra=[[cents(SEAT)] * 2, seat_range(SEAT_Q)], ios=US_PRO_REVIEW,
     )
     data = escape(json.dumps(config, ensure_ascii=False, separators=(',', ':')))
     lead, _, next_step = t['lead'].partition('. ')
@@ -80,7 +80,7 @@ def render_prices(lang, cta, icon):
           <label for="mechanics">{t['count']}</label>
           <div class="price-step">
             <button type="button" data-delta="-1" aria-label="{t['less']}">−</button>
-            <input id="mechanics" type="number" min="0" step="1" max="99" inputmode="numeric" value="{INCLUDED}" aria-describedby="crew-hint">
+            <input id="mechanics" type="number" min="0" step="1" max="99" inputmode="numeric" value="{INCLUDED}" aria-describedby="crew-hint seat-fee">
             <button type="button" data-delta="1" aria-label="{t['more']}">+</button>
           </div>
           <span id="crew-hint">{t['hint']}</span>
@@ -90,6 +90,7 @@ def render_prices(lang, cta, icon):
           <button type="button" data-term="3" aria-pressed="false">{t['quarter']}</button>
         </div>
       </div>
+      <p id="seat-fee"><span>{t['extraFee'].format(fee=eur(lang, SEAT))}</span><span hidden>{t['extraQuarter'].format(fee=eur(lang, SEAT_Q))}</span></p>
       <div class="price-cards" id="price-cards">
 {plan('start', start, t['soloOnly'], t['solo'])}
 {plan('pro', pro, t['total'], P[lang]['cta'])}
