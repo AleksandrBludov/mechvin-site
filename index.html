@@ -353,25 +353,6 @@ html[lang="de"] h1 .u{white-space:nowrap}
   .secnav a.on{opacity:1;box-shadow:inset 0 -3px var(--y)}
 }
 @media(max-width:350px){.secnav a,.secnav.fit a{letter-spacing:.02em;font-size:11.5px;padding:0 4px}}   /* найвужчі телефони: усі вкладки в один рядок */
-/* ціни */
-.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px;align-items:stretch}
-@media(max-width:1100px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
-.tier h3{font-size:20px;font-weight:800}
-.tier .pr{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.tier .pr small{font-size:17px;font-weight:700;letter-spacing:0;color:var(--mut)}
-.tier .seats{font-size:14px;font-weight:600;color:var(--mut);margin-top:auto;padding-top:6px}
-.tier ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
-.tier li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;line-height:1.35}
-.tier li .ic{width:18px;height:18px;flex:none;margin-top:1px;color:#15803D}
-.tier.pro{background:#141414;color:#fff;border-color:#141414;box-shadow:0 30px 60px -34px rgb(0 0 0/.55)}
-.tier.pro .pr small,.tier.pro .seats{color:#C9C4BB}
-.tier .alt{margin:-4px 0 0;font-size:15px;font-weight:700;color:var(--mut)}
-.tier.pro .alt{color:#C9C4BB}
-.tier .promo{align-self:flex-start;margin:8px 0 2px;padding:4px 10px;border-radius:8px;background:#FFD21F;color:#141414;font-size:14px;font-weight:800}
-.tier.pro li .ic{color:var(--y)}
-.tiers-foot{margin-top:22px;align-items:center}
-@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr);max-width:460px}}
 .st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
@@ -391,6 +372,8 @@ html[lang="de"] h1 .u{white-space:nowrap}
 .cc .btn{flex:1 1 0;min-height:48px}
 @media(max-width:600px){.cc{left:10px;right:10px;bottom:10px;padding:16px}}
 </style>
+<link rel="stylesheet" href="/pricing.css?v=db9af6ec1b">
+<script defer src="/pricing.js?v=0b37e6668b"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -469,16 +452,57 @@ html[lang="de"] h1 .u{white-space:nowrap}
     </div>
   </section>
 
-  <section class="sec" id="price" aria-labelledby="h-price" style="padding-top:0">
+  <section class="sec" id="price" aria-labelledby="h-price" data-calculator="{&quot;labels&quot;:{&quot;teamOne&quot;:&quot;Власник і {n} механік&quot;,&quot;teamFew&quot;:&quot;Власник і {n} механіки&quot;,&quot;teamMany&quot;:&quot;Власник і {n} механіків&quot;,&quot;teamOther&quot;:&quot;Власник і {n} механіка&quot;,&quot;compare&quot;:&quot;Порівняти тарифи&quot;,&quot;collapse&quot;:&quot;Сховати порівняння&quot;,&quot;included&quot;:&quot;Власник і до 2 механіків&quot;,&quot;perDay&quot;:&quot;{price} на день за механіка&quot;,&quot;total&quot;:&quot;За всю команду&quot;,&quot;quarter&quot;:&quot;3 місяці&quot;,&quot;monthlyOnly&quot;:&quot;Лише щомісячна оплата&quot;,&quot;soloOnly&quot;:&quot;Тільки для власника&quot;},&quot;month&quot;:&quot;міс&quot;,&quot;decimal&quot;:&quot;,&quot;,&quot;included&quot;:2,&quot;pro&quot;:[1799,3599],&quot;crm&quot;:[5199,13799],&quot;extra&quot;:[[800,900],[1700,1800]],&quot;ios&quot;:{&quot;5&quot;:3999,&quot;6&quot;:4999}}">
     <div class="wrap">
-      <div class="sec-h"><span class="lbl">Ціни</span><h2 id="h-price">Скільки <span class="u">коштує.</span></h2><p class="tt">Перший місяць — усе безкоштовно, включно з постачальниками. Далі — Старт за €9,99 на місяць для власника без механіків або Pro, коли є команда.</p></div>
-      <div class="tiers">
-        <div class="tier"><h3>Перший місяць</h3><p class="pr">€0</p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Усе, що в Pro + CRM</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Огляд і кошторис голосом</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Ваші постачальники: ціни, склади, наявність</span></li></ul><p class="seats">Далі — Старт, Pro або Pro + CRM</p></div>
-        <div class="tier"><h3>Старт</h3><p class="pr">€9,99<small> / міс</small></p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Власник без механіків</span></li><li><svg class="ic"><use href="#okc"/></svg><span>До 30 авто на місяць</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Кошторис і посилання клієнту</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Запис, клієнти й гроші</span></li></ul><p class="seats">Після першого місяця</p></div>
-        <div class="tier pro"><h3>Майстерня Pro</h3><p class="pr">€17,99<small> / міс</small></p><p class="alt">або €35,99 за 3 місяці</p><p class="promo">від €12 на місяць при оплаті за 3 місяці</p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Власник і 2 механіки</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Авто без ліміту</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Огляд і кошторис голосом</span></li><li><svg class="ic"><use href="#okc"/></svg><span>VIN і пробіг з фото</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Історія авто й нагадування клієнтам</span></li></ul><p class="seats">Кожен наступний механік +⁠€8⁠–⁠9 / міс або +⁠€17⁠–⁠18 за 3 міс</p></div>
-        <div class="tier"><h3>Pro + CRM</h3><p class="pr">€51,99<small> / міс</small></p><p class="alt">або €137,99 за 3 місяці</p><p class="promo">від €46 на місяць при оплаті за 3 місяці</p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Усе, що в Pro</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Ваші постачальники: ціни, склади, наявність</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Звіти, склад, зарплата всього персоналу</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Повна версія на компʼютері</span></li></ul><p class="seats">Кожен наступний механік +⁠€8⁠–⁠9 / міс або +⁠€17⁠–⁠18 за 3 міс</p></div>
+      <div class="price-heading">
+        <h2 id="h-price">Перший місяць <span>безкоштовно</span></h2>
+        <p>Усі функції Pro + CRM включено.<span> Потім оберіть тариф.</span></p>
+        <img loading="lazy" decoding="async" src="/img/pricing-lift.webp" width="520" height="265" alt="">
       </div>
-      <div class="row tiers-foot"><a class="btn" href="https://app.mech.vin/?start=signup&lang=uk&utm_source=mech.vin&utm_medium=site&utm_campaign=uk&utm_content=price" target="_blank" rel="noopener" data-cta="price">Почати безкоштовно <svg class="ic"><use href="#arr"/></svg></a><span class="small">Без оплати після першого місяця всі дані лишаються, а нові авто — з тарифом. Ціни Google Play, з ПДВ. В Україні — оплата в гривні за курсом НБУ.</span></div>
+      <div class="price-controls" hidden>
+        <div class="crew">
+          <label for="mechanics">Механіків у команді</label>
+          <div class="price-step">
+            <button type="button" data-delta="-1" aria-label="Прибрати механіка">−</button>
+            <input id="mechanics" type="number" min="0" step="1" max="99" inputmode="numeric" value="2" aria-describedby="crew-hint">
+            <button type="button" data-delta="1" aria-label="Додати механіка">+</button>
+          </div>
+          <span id="crew-hint">Без власника</span>
+        </div>
+        <div class="price-period" role="group" aria-label="Період оплати">
+          <button type="button" data-term="1" aria-pressed="true">Місяць</button>
+          <button type="button" data-term="3" aria-pressed="false">3 місяці</button>
+        </div>
+      </div>
+      <div class="price-cards" id="price-cards">
+      <article class="plan start" data-plan="start" aria-labelledby="tier-start">
+        <h3 id="tier-start">Старт</h3>
+        <p class="plan-price"><strong>€9,99</strong> <span>/ міс</span></p>
+        <p class="plan-sub">Тільки для власника</p>
+        <p class="plan-fallback">Лише щомісячна оплата</p>
+        <ul><li><svg class="ic"><use href="#okc"/></svg><span>До 30 авто на місяць</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Запис клієнтів</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Кошториси й погодження</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Облік грошей</span></li></ul>
+        <a class="btn plan-link" href="https://app.mech.vin/?start=signup&lang=uk&utm_source=mech.vin&utm_medium=site&utm_campaign=uk&utm_content=price" target="_blank" rel="noopener" data-cta="price">Працюю сам <svg class="ic"><use href="#arr"/></svg></a>
+      </article>
+      <article class="plan pro" data-plan="pro" aria-labelledby="tier-pro">
+        <h3 id="tier-pro">Майстерня Pro<svg class="plan-tool" aria-hidden="true" viewBox="0 0 24 24"><use href="#logo"/></svg></h3>
+        <p class="plan-price"><strong>€17,99</strong> <span>/ міс</span></p>
+        <p class="plan-sub">За всю команду</p>
+        <p class="plan-fallback">або €35,99 за 3 місяці · Кожен наступний механік +⁠€8⁠–⁠9 / міс або +⁠€17⁠–⁠18 за 3 міс</p><p class="other-store" hidden><span>App Store США · на розгляді</span> <b></b></p>
+        <ul><li class="team-size"><svg class="ic"><use href="#okc"/></svg><span>Власник і 2 механіки</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Авто без ліміту</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Огляд і кошторис голосом</span></li><li><svg class="ic"><use href="#okc"/></svg><span>VIN і пробіг з фото</span></li><li class="mobile-approval"><svg class="ic"><use href="#okc"/></svg><span>Погодження ремонту</span></li></ul>
+        <a class="btn plan-link" href="https://app.mech.vin/?start=signup&lang=uk&utm_source=mech.vin&utm_medium=site&utm_campaign=uk&utm_content=price" target="_blank" rel="noopener" data-cta="price">Почати безкоштовно <svg class="ic"><use href="#arr"/></svg></a>
+      </article>
+      <article class="plan procrm" data-plan="crm" aria-labelledby="tier-crm">
+        <h3 id="tier-crm">Pro + CRM</h3>
+        <p class="plan-price"><strong>€51,99</strong> <span>/ міс</span></p>
+        <p class="plan-sub">Для СТО з приймальником</p>
+        <p class="plan-fallback">або €137,99 за 3 місяці · Кожен наступний механік +⁠€8⁠–⁠9 / міс або +⁠€17⁠–⁠18 за 3 міс</p>
+        <ul><li><svg class="ic"><use href="#okc"/></svg><span>Усе, що в Pro</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Ціни постачальників</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Склад і зарплати</span></li><li><svg class="ic"><use href="#okc"/></svg><span>CRM на комп’ютері</span></li></ul>
+        <a class="btn plan-link" href="https://app.mech.vin/?start=signup&lang=uk&utm_source=mech.vin&utm_medium=site&utm_campaign=uk&utm_content=price" target="_blank" rel="noopener" data-cta="price">Почати безкоштовно <svg class="ic"><use href="#arr"/></svg></a>
+      </article>
+      </div>
+      <p class="price-note small"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.25"/></svg><span>Розрахунок за цінами Google Play з ПДВ. Точну суму побачите перед оплатою.</span></p>
+      <button class="price-compare" type="button" aria-controls="price-cards" aria-expanded="false" hidden>Порівняти тарифи</button>
+      <span class="price-sr" role="status" aria-atomic="true"></span>
     </div>
   </section>
 

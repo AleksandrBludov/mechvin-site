@@ -2,18 +2,26 @@
 import json, re, os, html as H, shutil
 from PIL import Image
 import sys
+from pathlib import Path
+from hashlib import sha256
 sys.path.insert(0, os.path.dirname(__file__))
 from strings_a import S as SA
 from strings_b import S as SB
 S = {**SA, **SB}
 from strings_price import P as PRICE, tiers as TIERS
 from strings_install import I as INST
+from pricing import render_prices
 from consent import CSS as CC_CSS, banner as cc_banner, link as cc_link, script as cc_script
 from urllib.parse import quote
 import qrcode, qrcode.image.svg
 PHOTO_ALT = {'uk': 'Приймання авто: фото зроблено, номер розпізнається — можна вже диктувати', 'ru': 'Приёмка авто: фото сделано, номер распознаётся — можно уже диктовать', 'en': 'Car check-in: photo taken, plate being recognised — you can start dictating', 'pl': 'Przyjęcie auta: zdjęcie zrobione, tablica jest rozpoznawana — można już dyktować', 'de': 'Fahrzeugannahme: Foto gemacht, Kennzeichen wird erkannt — Sie können schon diktieren', 'cs': 'Příjem auta: fotka pořízena, SPZ se rozpoznává — už můžete diktovat', 'fr': 'Réception du véhicule : photo prise, plaque en cours de lecture — vous pouvez déjà dicter', 'es': 'Recepción del coche: foto hecha, reconociendo la matrícula — ya puedes dictar'}
 
-SITE = '/home/claude/mechvin-site'
+SITE = str(Path(__file__).resolve().parents[2])
+
+def asset(file):
+    version = sha256((Path(SITE) / file).read_bytes()).hexdigest()[:10]
+    return f'/{file}?v={version}'
+
 BASE = open('' + os.path.join(os.path.dirname(__file__), 'base.html') + '', encoding='utf-8').read()   # поточна сторінка: стилі й іконки
 LANGS = ['uk', 'ru', 'en', 'pl', 'de', 'cs', 'fr', 'es']
 PATH = {l: '/' if l == 'uk' else f'/{l}/' for l in LANGS}
@@ -87,25 +95,6 @@ html[lang="de"] h1 .u{white-space:nowrap}
   .secnav a.on{opacity:1;box-shadow:inset 0 -3px var(--y)}
 }
 @media(max-width:350px){.secnav a,.secnav.fit a{letter-spacing:.02em;font-size:11.5px;padding:0 4px}}   /* найвужчі телефони: усі вкладки в один рядок */
-/* ціни */
-.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px;align-items:stretch}
-@media(max-width:1100px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
-.tier h3{font-size:20px;font-weight:800}
-.tier .pr{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.tier .pr small{font-size:17px;font-weight:700;letter-spacing:0;color:var(--mut)}
-.tier .seats{font-size:14px;font-weight:600;color:var(--mut);margin-top:auto;padding-top:6px}
-.tier ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
-.tier li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;line-height:1.35}
-.tier li .ic{width:18px;height:18px;flex:none;margin-top:1px;color:#15803D}
-.tier.pro{background:#141414;color:#fff;border-color:#141414;box-shadow:0 30px 60px -34px rgb(0 0 0/.55)}
-.tier.pro .pr small,.tier.pro .seats{color:#C9C4BB}
-.tier .alt{margin:-4px 0 0;font-size:15px;font-weight:700;color:var(--mut)}
-.tier.pro .alt{color:#C9C4BB}
-.tier .promo{align-self:flex-start;margin:8px 0 2px;padding:4px 10px;border-radius:8px;background:#FFD21F;color:#141414;font-size:14px;font-weight:800}
-.tier.pro li .ic{color:var(--y)}
-.tiers-foot{margin-top:22px;align-items:center}
-@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr);max-width:460px}}
 .st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
@@ -207,6 +196,8 @@ def build(l):
 <link rel="stylesheet" href="/fonts/manrope.css">
 <script type="application/ld+json">{ld}</script>
 {style}
+<link rel="stylesheet" href="{asset('pricing.css')}">
+<script defer src="{asset('pricing.js')}"></script>
 </head>'''
 
     langmenu = ''.join(f'<a href="{root}{"" if x == "uk" else x + "/"}" hreflang="{S[x]["html_lang"]}" lang="{S[x]["html_lang"]}"{" aria-current=\"page\"" if x == l else ""}>{S[x]["name"]}<small>{S[x]["code"]}</small></a>' for x in LANGS)
@@ -225,8 +216,6 @@ def build(l):
     faq = '\n'.join(f'          <details name="faq"{" open" if k == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for k, (q, a) in enumerate(faq_items))
     foot_langs = ''.join(f'<a href="{root}{"" if x == "uk" else x + "/"}" hreflang="{S[x]["html_lang"]}" lang="{S[x]["html_lang"]}"{" aria-current=\"page\"" if x == l else ""}>{S[x]["name"]}</a>' for x in LANGS)
     mo = MO_LOC.get(l, 'en')
-    tiers_html = '\n'.join(f'''        <div class="tier{' pro' if x.get('pro') else ''}"><h3>{x['name']}</h3><p class="pr">{x['price']}{f'<small> / {x["per"]}</small>' if x['per'] else ''}</p>{f'<p class="alt">{x["alt"]}</p><p class="promo">{x["promo"]}</p>' if x.get('promo') else ''}<ul>{''.join(f'<li>{ic("okc")}<span>{t}</span></li>' for t in x['ticks'])}</ul>{f'<p class="seats">{x["seats"]}</p>' if x['seats'] else ''}</div>''' for x in TIERS(l))
-
     body = f'''
 <body>
 {sprite}
@@ -278,15 +267,7 @@ def build(l):
     </div>
   </section>
 
-  <section class="sec" id="price" aria-labelledby="h-price" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-h"><span class="lbl">{PR['lbl']}</span><h2 id="h-price">{PR['h2a']} <span class="u">{PR['h2u']}</span></h2><p class="tt">{PR['lead']}</p></div>
-      <div class="tiers">
-{tiers_html}
-      </div>
-      <div class="row tiers-foot">{cta(place='price', text=PR['cta'])}<span class="small">{PR['note']}</span></div>
-    </div>
-  </section>
+{render_prices(l, cta, ic)}
 
   <section class="sec" id="start" aria-labelledby="h-s" style="padding-top:0">
     <div class="wrap">

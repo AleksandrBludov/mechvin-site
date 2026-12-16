@@ -353,25 +353,6 @@ html[lang="de"] h1 .u{white-space:nowrap}
   .secnav a.on{opacity:1;box-shadow:inset 0 -3px var(--y)}
 }
 @media(max-width:350px){.secnav a,.secnav.fit a{letter-spacing:.02em;font-size:11.5px;padding:0 4px}}   /* найвужчі телефони: усі вкладки в один рядок */
-/* ціни */
-.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px;align-items:stretch}
-@media(max-width:1100px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
-.tier h3{font-size:20px;font-weight:800}
-.tier .pr{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
-.tier .pr small{font-size:17px;font-weight:700;letter-spacing:0;color:var(--mut)}
-.tier .seats{font-size:14px;font-weight:600;color:var(--mut);margin-top:auto;padding-top:6px}
-.tier ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
-.tier li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;line-height:1.35}
-.tier li .ic{width:18px;height:18px;flex:none;margin-top:1px;color:#15803D}
-.tier.pro{background:#141414;color:#fff;border-color:#141414;box-shadow:0 30px 60px -34px rgb(0 0 0/.55)}
-.tier.pro .pr small,.tier.pro .seats{color:#C9C4BB}
-.tier .alt{margin:-4px 0 0;font-size:15px;font-weight:700;color:var(--mut)}
-.tier.pro .alt{color:#C9C4BB}
-.tier .promo{align-self:flex-start;margin:8px 0 2px;padding:4px 10px;border-radius:8px;background:#FFD21F;color:#141414;font-size:14px;font-weight:800}
-.tier.pro li .ic{color:var(--y)}
-.tiers-foot{margin-top:22px;align-items:center}
-@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr);max-width:460px}}
 .st.noshot{grid-template-columns:44px minmax(0,1fr)}
 /* телефон і планшет: знімки екранів — по центру */
 @media(max-width:960px){
@@ -391,6 +372,8 @@ html[lang="de"] h1 .u{white-space:nowrap}
 .cc .btn{flex:1 1 0;min-height:48px}
 @media(max-width:600px){.cc{left:10px;right:10px;bottom:10px;padding:16px}}
 </style>
+<link rel="stylesheet" href="/pricing.css?v=db9af6ec1b">
+<script defer src="/pricing.js?v=0b37e6668b"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -469,16 +452,57 @@ html[lang="de"] h1 .u{white-space:nowrap}
     </div>
   </section>
 
-  <section class="sec" id="price" aria-labelledby="h-price" style="padding-top:0">
+  <section class="sec" id="price" aria-labelledby="h-price" data-calculator="{&quot;labels&quot;:{&quot;teamOne&quot;:&quot;Owner and {n} mechanic&quot;,&quot;teamFew&quot;:&quot;Owner and {n} mechanics&quot;,&quot;teamMany&quot;:&quot;Owner and {n} mechanics&quot;,&quot;teamOther&quot;:&quot;Owner and {n} mechanics&quot;,&quot;compare&quot;:&quot;Compare plans&quot;,&quot;collapse&quot;:&quot;Hide comparison&quot;,&quot;included&quot;:&quot;Owner and up to 2 mechanics&quot;,&quot;perDay&quot;:&quot;{price} per mechanic per day&quot;,&quot;total&quot;:&quot;For the whole team&quot;,&quot;quarter&quot;:&quot;3 months&quot;,&quot;monthlyOnly&quot;:&quot;Monthly billing only&quot;,&quot;soloOnly&quot;:&quot;Owner only&quot;},&quot;month&quot;:&quot;mo&quot;,&quot;decimal&quot;:&quot;.&quot;,&quot;included&quot;:2,&quot;pro&quot;:[1799,3599],&quot;crm&quot;:[5199,13799],&quot;extra&quot;:[[800,900],[1700,1800]],&quot;ios&quot;:{&quot;5&quot;:3999,&quot;6&quot;:4999}}">
     <div class="wrap">
-      <div class="sec-h"><span class="lbl">Pricing</span><h2 id="h-price">What it <span class="u">costs.</span></h2><p class="tt">The first month is free with everything, suppliers included. Then Start at €9.99 a month for an owner without mechanics, or Pro once you have a team.</p></div>
-      <div class="tiers">
-        <div class="tier"><h3>First month</h3><p class="pr">€0</p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Everything in Pro + CRM</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Inspection and estimate by voice</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Your suppliers: prices, warehouses, stock</span></li></ul><p class="seats">Then Start, Pro or Pro + CRM</p></div>
-        <div class="tier"><h3>Start</h3><p class="pr">€9.99<small> / mo</small></p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Owner without mechanics</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Up to 30 cars a month</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Estimate and link for the client</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Bookings, clients and money</span></li></ul><p class="seats">After the first month</p></div>
-        <div class="tier pro"><h3>Workshop Pro</h3><p class="pr">€17.99<small> / mo</small></p><p class="alt">or €35.99 for 3 months</p><p class="promo">from €12 a month when paying for 3 months</p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Owner and 2 mechanics</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Unlimited cars</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Inspection and estimate by voice</span></li><li><svg class="ic"><use href="#okc"/></svg><span>VIN and mileage from a photo</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Vehicle history and customer reminders</span></li></ul><p class="seats">Each extra mechanic +⁠€8⁠–⁠9 / mo or +⁠€17⁠–⁠18 per 3 mo</p></div>
-        <div class="tier"><h3>Pro + CRM</h3><p class="pr">€51.99<small> / mo</small></p><p class="alt">or €137.99 for 3 months</p><p class="promo">from €46 a month when paying for 3 months</p><ul><li><svg class="ic"><use href="#okc"/></svg><span>Everything in Pro</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Your suppliers: prices, warehouses, stock</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Reports, stock, payroll for all staff</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Full version on the computer</span></li></ul><p class="seats">Each extra mechanic +⁠€8⁠–⁠9 / mo or +⁠€17⁠–⁠18 per 3 mo</p></div>
+      <div class="price-heading">
+        <h2 id="h-price">First month <span>free</span></h2>
+        <p>Try every Pro + CRM feature.<span> Then choose a plan.</span></p>
+        <img loading="lazy" decoding="async" src="/img/pricing-lift.webp" width="520" height="265" alt="">
       </div>
-      <div class="row tiers-foot"><a class="btn" href="https://app.mech.vin/?start=signup&lang=en&utm_source=mech.vin&utm_medium=site&utm_campaign=en&utm_content=price" target="_blank" rel="noopener" data-cta="price">Start for free <svg class="ic"><use href="#arr"/></svg></a><span class="small">If you don’t pay after the first month, all your data stays; new cars need a plan. Google Play prices, VAT included; the store may show them in your currency.</span></div>
+      <div class="price-controls" hidden>
+        <div class="crew">
+          <label for="mechanics">Mechanics on your team</label>
+          <div class="price-step">
+            <button type="button" data-delta="-1" aria-label="Remove a mechanic">−</button>
+            <input id="mechanics" type="number" min="0" step="1" max="99" inputmode="numeric" value="2" aria-describedby="crew-hint">
+            <button type="button" data-delta="1" aria-label="Add a mechanic">+</button>
+          </div>
+          <span id="crew-hint">Excluding the owner</span>
+        </div>
+        <div class="price-period" role="group" aria-label="Billing period">
+          <button type="button" data-term="1" aria-pressed="true">1 month</button>
+          <button type="button" data-term="3" aria-pressed="false">3 months</button>
+        </div>
+      </div>
+      <div class="price-cards" id="price-cards">
+      <article class="plan start" data-plan="start" aria-labelledby="tier-start">
+        <h3 id="tier-start">Start</h3>
+        <p class="plan-price"><strong>€9.99</strong> <span>/ mo</span></p>
+        <p class="plan-sub">Owner only</p>
+        <p class="plan-fallback">Monthly billing only</p>
+        <ul><li><svg class="ic"><use href="#okc"/></svg><span>Up to 30 cars a month</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Customer bookings</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Estimates and approvals</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Income and expenses</span></li></ul>
+        <a class="btn plan-link" href="https://app.mech.vin/?start=signup&lang=en&utm_source=mech.vin&utm_medium=site&utm_campaign=en&utm_content=price" target="_blank" rel="noopener" data-cta="price">I work alone <svg class="ic"><use href="#arr"/></svg></a>
+      </article>
+      <article class="plan pro" data-plan="pro" aria-labelledby="tier-pro">
+        <h3 id="tier-pro">Workshop Pro<svg class="plan-tool" aria-hidden="true" viewBox="0 0 24 24"><use href="#logo"/></svg></h3>
+        <p class="plan-price"><strong>€17.99</strong> <span>/ mo</span></p>
+        <p class="plan-sub">For the whole team</p>
+        <p class="plan-fallback">or €35.99 for 3 months · Each extra mechanic +⁠€8⁠–⁠9 / mo or +⁠€17⁠–⁠18 per 3 mo</p><p class="other-store" hidden><span>US App Store · pending approval</span> <b></b></p>
+        <ul><li class="team-size"><svg class="ic"><use href="#okc"/></svg><span>Owner and 2 mechanics</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Unlimited cars</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Inspection and estimate by voice</span></li><li><svg class="ic"><use href="#okc"/></svg><span>VIN and mileage from a photo</span></li><li class="mobile-approval"><svg class="ic"><use href="#okc"/></svg><span>Repair approvals</span></li></ul>
+        <a class="btn plan-link" href="https://app.mech.vin/?start=signup&lang=en&utm_source=mech.vin&utm_medium=site&utm_campaign=en&utm_content=price" target="_blank" rel="noopener" data-cta="price">Start for free <svg class="ic"><use href="#arr"/></svg></a>
+      </article>
+      <article class="plan procrm" data-plan="crm" aria-labelledby="tier-crm">
+        <h3 id="tier-crm">Pro + CRM</h3>
+        <p class="plan-price"><strong>€51.99</strong> <span>/ mo</span></p>
+        <p class="plan-sub">For shops with a service advisor</p>
+        <p class="plan-fallback">or €137.99 for 3 months · Each extra mechanic +⁠€8⁠–⁠9 / mo or +⁠€17⁠–⁠18 per 3 mo</p>
+        <ul><li><svg class="ic"><use href="#okc"/></svg><span>Everything in Pro</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Supplier prices</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Inventory and payroll</span></li><li><svg class="ic"><use href="#okc"/></svg><span>Desktop CRM</span></li></ul>
+        <a class="btn plan-link" href="https://app.mech.vin/?start=signup&lang=en&utm_source=mech.vin&utm_medium=site&utm_campaign=en&utm_content=price" target="_blank" rel="noopener" data-cta="price">Start for free <svg class="ic"><use href="#arr"/></svg></a>
+      </article>
+      </div>
+      <p class="price-note small"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.25"/></svg><span>Estimate based on Google Play prices including VAT. You’ll see the exact total before you pay.</span></p>
+      <button class="price-compare" type="button" aria-controls="price-cards" aria-expanded="false" hidden>Compare plans</button>
+      <span class="price-sr" role="status" aria-atomic="true"></span>
     </div>
   </section>
 
