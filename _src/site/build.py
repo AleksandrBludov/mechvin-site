@@ -128,6 +128,9 @@ def build(l):
     def play(place):
         # ?start=signup — одразу реєстрація, ?lang — мова цієї сторінки (застосунок, PR #11 у mechvin-web-v2)
         return f'{APP}?start=signup&lang={l}&utm_source=mech.vin&utm_medium=site&utm_campaign={l}&utm_content={place}'
+    def signin(place):
+        # Без start=signup застосунок відкриває «Вхід»: той самий акаунт, що в CRMmech (пошта й пароль)
+        return f'{APP}?lang={l}&utm_source=mech.vin&utm_medium=site&utm_campaign={l}&utm_content={place}'
     cta = lambda cls='btn', place='cta', text=None: f'<a class="{cls}" href="{play(place)}" target="_blank" rel="noopener" data-cta="{place}">{text or T["cta"]} {ARR}</a>'
     fill = lambda s: s.replace('{MO}', MO).replace('{CRM}', CRM).replace('{BV}', BV).replace('{PLAY}', play('faq'))
 
@@ -226,6 +229,7 @@ def build(l):
       {nav}
     </nav>
     <details class="langs"><summary aria-label="{esc(T['lang_aria'])}">{T['code']}</summary><div class="lm">{langmenu}</div></details>
+    <a class="signin" href="{signin('header-login')}" target="_blank" rel="noopener" data-cta="header-login">{IN['login']}</a>
     <a class="btn dk sm" href="{play('header')}" target="_blank" rel="noopener" data-cta="header">{T['download']} {ARR}</a>
   </div>
   <nav class="secnav" aria-label="{esc(T['nav_aria'])}">{nav}</nav>
@@ -244,6 +248,7 @@ def build(l):
           <a class="ghost" href="#why">{T['ghost']}</a>
         </div>
         <p class="small">{T['small']}</p>
+        <p class="signin-row">{IN['login_q']} <a href="{signin('hero-login')}" target="_blank" rel="noopener" data-cta="hero-login">{IN['login_a']}</a></p>
         <div class="qr"><img src="{root}img/qr-{l}.svg" alt="QR: app.mech.vin" width="96" height="96"><span>{IN['qr']}</span></div>
       </div>
       <div class="stage">
