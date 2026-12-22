@@ -1,6 +1,6 @@
 # mech.vin
 
-> mech.vin — мобільний додаток для СТО й автомеханіка (у браузері — app.mech.vin; Android — Google Play) від MECH Orbit. Для власника СТО й механіка — зокрема механіка, який працює на себе з помічником: прийом авто по фото, огляд фото й голосом, кошторис з власного прайсу з посиланням для погодження клієнтом, запис по постах, прибуток з кожного авто й зарплата помічника.
+> mech.vin — мобільний додаток для СТО й автомеханіка (Android — Google Play; iPhone і компʼютер — у браузері, app.mech.vin) від MECH Orbit. Для власника СТО й механіка — зокрема механіка, який працює на себе з помічником: прийом авто по фото, огляд фото й голосом, кошторис з власного прайсу з посиланням для погодження клієнтом, запис по постах, прибуток з кожного авто й зарплата помічника.
 
 Розробник: MECH Orbit (MECHORBIT OÜ). Контакт: info@mechorbit.com. Мова сайту — українська; застосунок перекладено українською, російською, англійською, польською, німецькою, чеською, французькою й іспанською.
 
@@ -42,7 +42,7 @@
 
 - [mech.vin — головна](https://mech.vin/)
 - [mech.vin у браузері](https://app.mech.vin/)
-- [mech.vin у Google Play](https://play.google.com/store/apps/details?id=com.expansecode.mechvin)
+- [mech.vin у Google Play](https://play.google.com/store/apps/details?id=vin.mech.app)
 - [Політика конфіденційності](https://mech.vin/ua/privacy-policy)
 
 ## Платформа MECH Orbit
@@ -54,7 +54,7 @@
 
 ## In English
 
-mech.vin is a mobile app for independent mechanics and repair shops by MECH Orbit. It works in a [web browser](https://app.mech.vin/) and on [Android](https://play.google.com/store/apps/details?id=com.expansecode.mechvin). It covers vehicle check-in by photo, inspections with voice notes, estimates, customer approvals, service history, bookings, profit per vehicle and payroll.
+mech.vin is a mobile app for independent mechanics and repair shops by MECH Orbit. On Android it is available on [Google Play](https://play.google.com/store/apps/details?id=vin.mech.app); on iPhone and computer it works in the [web browser](https://app.mech.vin/). It covers vehicle check-in by photo, inspections with voice notes, estimates, customer approvals, service history, bookings, profit per vehicle and payroll.
 
 [Calculate the price for your workshop](https://mech.vin/en/#price) by entering the number of mechanics excluding the owner and choosing the billing period. Euro prices are for Google Play and include VAT.
 

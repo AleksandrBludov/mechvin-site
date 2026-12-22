@@ -25,8 +25,12 @@ def asset(file):
 BASE = open('' + os.path.join(os.path.dirname(__file__), 'base.html') + '', encoding='utf-8').read()   # поточна сторінка: стилі й іконки
 LANGS = ['uk', 'ru', 'en', 'pl', 'de', 'cs', 'fr', 'es']
 PATH = {l: '/' if l == 'uk' else f'/{l}/' for l in LANGS}
-PLAY = 'https://play.google.com/store/apps/details?id=com.expansecode.mechvin'
-# Кнопки ведуть у вебзастосунок, доки нова версія (v2) не вийде в Google Play: там поки v1 від 30.06 (10.12.2026)
+# Новий застосунок mech.vin.app у Google Play (MECHORBIT OÜ, опубліковано 22.12.2026). На старий com.expansecode.mechvin не ведемо
+PLAY = 'https://play.google.com/store/apps/details?id=vin.mech.app'
+# App Store: порожньо, доки Apple не опублікує застосунок (версію 2.0 на 22.12.2026 відхилено). Після публікації:
+# 'https://apps.apple.com/app/id6847009207' — сторінка /app/ і кнопки на iPhone підуть у App Store; тексти «iPhone — у браузері» оновити окремо
+APPSTORE = ''
+# Кнопки: Android — Google Play, iPhone і компʼютер — вебзастосунок
 APP = 'https://app.mech.vin/'
 MO_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'es': 'es'}
 BV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en'}
@@ -56,13 +60,15 @@ html[lang="de"] h1 .u{white-space:nowrap}
 @media(max-width:340px){html[lang="de"] h1 .u{white-space:normal}}
 .own-shot{max-width:440px;margin-left:auto;border-color:#000}
 .clients-shot{max-width:380px;margin:0 auto}
-/* QR на компʼютері, підказка для iPhone */
+/* Google Play і «у браузері» на першому екрані */
+.hero a.btn.gp{background:var(--y);color:#141414}
+.hero a.btn.gp:hover{background:var(--y);filter:brightness(.96)}
+.hero a.btn.web{background:#fff;border:1px solid var(--line)}
+.ios .hero a.btn.gp{display:none}
+.ios .hero a.btn.web{background:var(--y);border-color:var(--y)}
+/* QR на компʼютері */
 .qr{display:none}
 @media(min-width:961px) and (hover:hover){.qr{display:flex;align-items:center;gap:14px;margin-top:4px}.qr img{width:96px;height:96px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}.qr span{font-size:14px;font-weight:600;color:var(--mut);max-width:15em}}
-.ios-note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--y);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
-.ios-note[hidden]{display:none}
-.ios-note p{font-weight:600;font-size:15px}
-.ios-note .row{gap:14px;align-items:center}
 /* «Три кроки»: три телефони однакового розміру на одній лінії */
 .how3>div{display:flex;flex-direction:column}
 .how3>div>span{margin-bottom:18px}
@@ -128,11 +134,14 @@ def build(l):
     def play(place):
         # ?start=signup — одразу реєстрація, ?lang — мова цієї сторінки (застосунок, PR #11 у mechvin-web-v2)
         return f'{APP}?start=signup&lang={l}&utm_source=mech.vin&utm_medium=site&utm_campaign={l}&utm_content={place}'
+    def gp(place):
+        # Мітки кампанії для Google Play — через referrer: їх читає встановлення
+        return PLAY + '&referrer=' + quote(f'utm_source=mech.vin&utm_medium=site&utm_campaign={l}&utm_content={place}', safe='')
     def signin(place):
         # Без start=signup застосунок відкриває «Вхід»: той самий акаунт, що в CRMmech (пошта й пароль)
         return f'{APP}?lang={l}&utm_source=mech.vin&utm_medium=site&utm_campaign={l}&utm_content={place}'
-    cta = lambda cls='btn', place='cta', text=None: f'<a class="{cls}" href="{play(place)}" target="_blank" rel="noopener" data-cta="{place}">{text or T["cta"]} {ARR}</a>'
-    fill = lambda s: s.replace('{MO}', MO).replace('{CRM}', CRM).replace('{BV}', BV).replace('{PLAY}', play('faq'))
+    cta = lambda cls='btn', place='cta', text=None: f'<a class="{cls}" href="{play(place)}" target="_blank" rel="noopener" data-cta="{place}" data-gp="{esc(gp(place))}">{text or T["cta"]} {ARR}</a>'
+    fill = lambda s: s.replace('{MO}', MO).replace('{CRM}', CRM).replace('{BV}', BV).replace('{PLAY}', play('faq')).replace('{GP}', esc(gp('faq')))
 
     alts = '\n'.join(f'<link rel="alternate" hreflang="{S[x]["html_lang"]}" href="https://mech.vin{PATH[x]}">' for x in LANGS)
     alts += '\n<link rel="alternate" hreflang="x-default" href="https://mech.vin/en/">'
@@ -230,7 +239,7 @@ def build(l):
     </nav>
     <details class="langs"><summary aria-label="{esc(T['lang_aria'])}">{T['code']}</summary><div class="lm">{langmenu}</div></details>
     <a class="signin" href="{signin('header-login')}" target="_blank" rel="noopener" data-cta="header-login">{IN['login']}</a>
-    <a class="btn dk sm" href="{play('header')}" target="_blank" rel="noopener" data-cta="header">{T['download']} {ARR}</a>
+    <a class="btn dk sm" href="{play('header')}" target="_blank" rel="noopener" data-cta="header" data-gp="{esc(gp('header'))}">{T['download']} {ARR}</a>
   </div>
   <nav class="secnav" aria-label="{esc(T['nav_aria'])}">{nav}</nav>
 </header>
@@ -242,14 +251,13 @@ def build(l):
         <span class="lbl">{T['eyebrow']}</span>
         <h1 id="h1">{T['h1a']} <span class="u">{T['h1u']}</span></h1>
         <p class="lead">{T['lead']}</p>
-        <div class="ios-note" hidden><p>{IN['ios']}</p><div class="row"><a class="btn dk sm" href="https://t.me/mechorbit" target="_blank" rel="noopener">{IN['tg']}</a><a class="ghost" href="mailto:info@mechorbit.com?subject={quote(IN['subj'])}">{IN['mail']}</a></div></div>
         <div class="row">
-          {cta(place='hero', text=IN['cta'])}
-          <a class="ghost" href="#why">{T['ghost']}</a>
+          <a class="btn gp" href="{esc(gp('hero'))}" target="_blank" rel="noopener" data-cta="hero-play">{IN['play']} {ARR}</a>
+          <a class="btn web" href="{play('hero')}" target="_blank" rel="noopener" data-cta="hero">{IN['web']}</a>
         </div>
         <p class="small">{T['small']}</p>
         <p class="signin-row">{IN['login_q']} <a href="{signin('hero-login')}" target="_blank" rel="noopener" data-cta="hero-login">{IN['login_a']}</a></p>
-        <div class="qr"><img src="{root}img/qr-{l}.svg" alt="QR: app.mech.vin" width="96" height="96"><span>{IN['qr']}</span></div>
+        <div class="qr"><img src="{root}img/qr-{l}.svg" alt="QR: mech.vin/app" width="96" height="96"><span>{IN['qr']}</span></div>
       </div>
       <div class="stage">
         <div class="photo"><img src="{root}img/brake.jpg" alt="{esc(T['alt_brake'])}" width="1200" height="701"></div>
@@ -333,8 +341,10 @@ def build(l):
     if (still) {{ dv.removeAttribute('autoplay'); dv.preload = 'none'; dv.pause(); dv.currentTime = 0; }}
     else if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? dv.play().catch(() => {{}}) : dv.pause())).observe(dv);
   }}
-  // iPhone / iPad: Google Play не підходить — показуємо, як дізнатися про версію для iPhone
-  // На iPhone кнопка теж веде у вебзастосунок app.mech.vin, тож підказку «версії для iPhone немає» не показуємо
+  // Android: усі кнопки «Почати» — у Google Play. iPhone і iPad: Google Play не підходить — лишаємо вебзастосунок
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios && /Android/i.test(navigator.userAgent)) document.querySelectorAll('a[data-gp]').forEach((a) => {{ a.href = a.dataset.gp; }});
+  if (ios) document.documentElement.classList.add('ios');
   // поточний розділ підсвічується в меню й у рядку розділів
   const links = [...document.querySelectorAll('.menu a, .secnav a')], bar = document.querySelector('.secnav');
   const mark = (id) => links.forEach((a) => {{
@@ -358,13 +368,52 @@ def build(l):
 </html>
 '''
     q = qrcode.QRCode(border=1, error_correction=qrcode.constants.ERROR_CORRECT_M, image_factory=qrcode.image.svg.SvgPathImage)
-    q.add_data(play('qr')); q.make(fit=True)
+    q.add_data(f'https://mech.vin/app/?lang={l}'); q.make(fit=True)
     q.make_image().save(f'{SITE}/img/qr-{l}.svg')
     out = f'{SITE}/index.html' if l == 'uk' else f'{SITE}/{l}/index.html'
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(head + body)
     return out
 
+def app_page():
+    # mech.vin/app/ — одна адреса для всіх QR (сайти, CRMmech, лист механіку). Android → Google Play, iPhone → вебверсія
+    # (або App Store, коли задано APPSTORE), компʼютер → вебверсія. ?from= — звідки прийшли, ?lang= — мова
+    page = f'''<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>mech.vin</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script>
+(function () {{
+  var q = new URLSearchParams(location.search), ua = navigator.userAgent;
+  var langs = {json.dumps(LANGS)}, lang = langs.indexOf(q.get('lang')) >= 0 ? q.get('lang') : 'uk';
+  var from = /^[a-z0-9-]{{1,24}}$/.test(q.get('from') || '') ? q.get('from') : 'site';
+  // із CRM, листа й кроку «Відкрийте застосунок» приходять ті, хто вже має акаунт: їм вхід, а не реєстрація
+  var known = ['crm', 'mail', 'start'].indexOf(from) >= 0;
+  var utm = 'utm_source=mech.vin&utm_medium=qr&utm_campaign=' + lang + '&utm_content=' + from;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var play = {json.dumps(PLAY)} + '&referrer=' + encodeURIComponent(utm);
+  var web = {json.dumps(APP)} + '?' + (known ? '' : 'start=signup&') + 'lang=' + lang + '&' + utm;
+  var store = {json.dumps(APPSTORE)};
+  location.replace(ios ? (store || web) : /Android/i.test(ua) ? play : web);
+}})();
+</script>
+<style>body{{font:600 17px/1.5 system-ui,sans-serif;margin:0;padding:48px 24px;text-align:center;background:#F2F1EC;color:#141414}}a{{color:inherit;display:block;margin:12px 0}}</style>
+</head>
+<body>
+<p><a href="{PLAY}">Android · Google Play</a><a href="{APP}">iPhone · app.mech.vin</a></p>
+</body>
+</html>
+'''
+    out = f'{SITE}/app/index.html'
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w', encoding='utf-8').write(page)
+    return out
+
 if __name__ == '__main__':
     for l in LANGS:
         print(build(l))
+    print(app_page())
