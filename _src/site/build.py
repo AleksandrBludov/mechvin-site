@@ -389,7 +389,9 @@ def app_page():
 <script>
 (function () {{
   var q = new URLSearchParams(location.search), ua = navigator.userAgent;
-  var langs = {json.dumps(LANGS)}, lang = langs.indexOf(q.get('lang')) >= 0 ? q.get('lang') : 'uk';
+  var langs = {json.dumps(LANGS)}, known_lang = function (l) {{ return langs.indexOf(l) >= 0; }};
+  // мова: ?lang=, інакше мова телефона, інакше українська
+  var lang = [q.get('lang'), String(navigator.language || '').slice(0, 2).toLowerCase(), 'uk'].filter(known_lang)[0];
   var from = /^[a-z0-9-]{{1,24}}$/.test(q.get('from') || '') ? q.get('from') : 'site';
   // із CRM, листа й кроку «Відкрийте застосунок» приходять ті, хто вже має акаунт: їм вхід, а не реєстрація
   var known = ['crm', 'mail', 'start'].indexOf(from) >= 0;
