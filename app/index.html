@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>mech.vin</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), ua = navigator.userAgent;
+  var langs = ["uk", "ru", "en", "pl", "de", "cs", "fr", "es"], known_lang = function (l) { return langs.indexOf(l) >= 0; };
+  // мова: ?lang=, інакше мова телефона, інакше українська
+  var lang = [q.get('lang'), String(navigator.language || '').slice(0, 2).toLowerCase(), 'uk'].filter(known_lang)[0];
+  var from = /^[a-z0-9-]{1,24}$/.test(q.get('from') || '') ? q.get('from') : 'site';
+  // із CRM, листа й кроку «Відкрийте застосунок» приходять ті, хто вже має акаунт: їм вхід, а не реєстрація
+  var known = ['crm', 'mail', 'start'].indexOf(from) >= 0;
+  var utm = 'utm_source=mech.vin&utm_medium=qr&utm_campaign=' + lang + '&utm_content=' + from;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var play = "https://play.google.com/store/apps/details?id=vin.mech.app" + '&referrer=' + encodeURIComponent(utm);
+  var web = "https://app.mech.vin/" + '?' + (known ? '' : 'start=signup&') + 'lang=' + lang + '&' + utm;
+  var store = "";
+  location.replace(ios ? (store || web) : /Android/i.test(ua) ? play : web);
+})();
+</script>
+<style>body{font:600 17px/1.5 system-ui,sans-serif;margin:0;padding:48px 24px;text-align:center;background:#F2F1EC;color:#141414}a{color:inherit;display:block;margin:12px 0}</style>
+</head>
+<body>
+<p><a href="https://play.google.com/store/apps/details?id=vin.mech.app">Android · Google Play</a><a href="https://app.mech.vin/">iPhone · app.mech.vin</a></p>
+</body>
+</html>
