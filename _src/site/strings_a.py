@@ -51,8 +51,8 @@ S['uk'] = dict(
   pr_cap='Вкладка «Прайс» · демо-дані', pr_alt='Мій прайс: стартові ціни на роботи для легкової — розвал-сходження, заміна оливи, діагностика',
   s_lbl='Як почати', s_h2a='Три кроки — і можна', s_h2u='приймати авто.',
   start=[
-    ('Встановіть mech.vin', 'На Android — з Google Play. На iPhone і компʼютері — у браузері: app.mech.vin. Далі — «Створити». Хочете спершу подивитись — «Подивитись демо».', 'Перший екран mech.vin: вхід, «Створити» акаунт і кнопка «Подивитись демо»'),
-    ('Створіть акаунт', 'Пошта й пароль, далі — ваша СТО з довідника й хто працює: самі чи з механіками.', 'Реєстрація, крок 2: назва СТО, місто, адреса, ім’я, телефон, «Працюю сам» або «Є механіки»'),
+    ('Встановіть mech.vin', 'На Android — з Google Play. На iPhone і компʼютері — у браузері: app.mech.vin. Хочете спершу подивитись — «Подивитись демо».', 'Перший екран mech.vin: «Продовжити з Google», «Пошта й пароль» і «Подивитись демо»'),
+    ('Створіть акаунт', 'Через Google або пошту, далі — ваша СТО з довідника й хто працює: самі чи зі співробітниками.', 'Реєстрація, крок 2: назва СТО, місто, адреса, ім’я, телефон, «Працюю сам» або «Є механіки»'),
     ('Сфотографуйте авто', 'Номер розпізнається, клієнт і знижка підставляються — можна оглядати.', 'Приймання: авто знайдено за номером, запис і клієнт зі знижкою'),
   ],
   small2='Android — Google Play · iPhone і компʼютер — у браузері',
@@ -121,8 +121,8 @@ S['ru'] = dict(
   pr_cap='Вкладка «Прайс» · демо-данные', pr_alt='Мой прайс: стартовые цены на работы для легковой — развал-схождение, замена масла, диагностика',
   s_lbl='Как начать', s_h2a='Три шага — и можно', s_h2u='принимать авто.',
   start=[
-    ('Установите mech.vin', 'На Android — из Google Play. На iPhone и компьютере — в браузере: app.mech.vin. Дальше — «Создать». Хотите сначала посмотреть — «Посмотреть демо».', 'Первый экран mech.vin: вход, «Создать» аккаунт и кнопка «Посмотреть демо»'),
-    ('Создайте аккаунт', 'Почта и пароль, дальше — ваше СТО из справочника и кто работает: сами или с механиками.', 'Регистрация, шаг 2: название СТО, город, адрес, имя, телефон, «Работаю сам» или «Есть механики»'),
+    ('Установите mech.vin', 'На Android — из Google Play. На iPhone и компьютере — в браузере: app.mech.vin. Хотите сначала посмотреть — «Посмотреть демо».', 'Первый экран mech.vin: «Продолжить с Google», «Почта и пароль» и «Посмотреть демо»'),
+    ('Создайте аккаунт', 'Через Google или почту, дальше — ваше СТО из справочника и кто работает: сами или с сотрудниками.', 'Регистрация, шаг 2: название СТО, город, адрес, имя, телефон, «Работаю сам» или «Есть механики»'),
     ('Сфотографируйте авто', 'Номер распознаётся, клиент и скидка подставляются — можно осматривать.', 'Приёмка: авто найдено по номеру, запись и клиент со скидкой'),
   ],
   small2='Android — Google Play · iPhone и компьютер — в браузере',
@@ -191,8 +191,8 @@ S['en'] = dict(
   pr_cap='“Prices” tab · demo data', pr_alt='My prices: starter prices for car jobs — wheel alignment, oil change, diagnostics',
   s_lbl='Get started', s_h2a='Three steps — and you can', s_h2u='check in cars.',
   start=[
-    ('Get mech.vin', 'On Android from Google Play. On iPhone and computer in the browser: app.mech.vin. Then tap “Sign up”. Want to look first — “View demo”.', 'mech.vin start screen: sign in, “Sign up” and the “View demo” button'),
-    ('Create an account', 'Email and password, then your workshop from the directory and who works there: just you or with mechanics.', 'Sign-up, step 2: workshop name, city, address, name, phone, “I work alone” or “I have mechanics”'),
+    ('Get mech.vin', 'On Android from Google Play. On iPhone and computer in the browser: app.mech.vin. Want to look first — “View demo”.', 'mech.vin start screen: “Continue with Google”, “Email and password” and “View demo”'),
+    ('Create an account', 'With Google or email, then your workshop from the directory and who works there: just you or with employees.', 'Sign-up, step 2: workshop name, city, address, name, phone, “I work alone” or “I have mechanics”'),
     ('Snap a car', 'The plate is recognised, the customer and discount fill in — you can start the inspection.', 'Check-in: car found by plate, booking and customer with a discount'),
   ],
   small2='Android — Google Play · iPhone and computer — in the browser',
@@ -261,8 +261,8 @@ S['pl'] = dict(
   pr_cap='Zakładka „Cennik” · dane demo', pr_alt='Mój cennik: ceny startowe usług dla osobowego — zbieżność kół, wymiana oleju, diagnostyka',
   s_lbl='Jak zacząć', s_h2a='Trzy kroki — i możesz', s_h2u='przyjmować auta.',
   start=[
-    ('Zainstaluj mech.vin', 'Na Androidzie — z Google Play. Na iPhonie i komputerze — w przeglądarce: app.mech.vin. Dalej — „Utwórz”. Chcesz najpierw zobaczyć — „Zobacz demo”.', 'Pierwszy ekran mech.vin: logowanie, „Utwórz” konto i przycisk „Zobacz demo”'),
-    ('Utwórz konto', 'E-mail i hasło, potem Twój warsztat z katalogu i kto pracuje: sam czy z mechanikami.', 'Rejestracja, krok 2: nazwa warsztatu, miasto, adres, imię, telefon, „Pracuję sam” lub „Mam mechaników”'),
+    ('Zainstaluj mech.vin', 'Na Androidzie — z Google Play. Na iPhonie i komputerze — w przeglądarce: app.mech.vin. Chcesz najpierw zobaczyć — „Zobacz demo”.', 'Pierwszy ekran mech.vin: „Kontynuuj z Google”, „E-mail i hasło” i „Zobacz demo”'),
+    ('Utwórz konto', 'Przez Google lub e-mail, potem Twój warsztat z katalogu i kto pracuje: sam czy z pracownikami.', 'Rejestracja, krok 2: nazwa warsztatu, miasto, adres, imię, telefon, „Pracuję sam” lub „Mam mechaników”'),
     ('Zrób zdjęcie auta', 'Tablica zostaje rozpoznana, klient i rabat uzupełniają się — można robić przegląd.', 'Przyjęcie: auto znalezione po tablicy, rezerwacja i klient z rabatem'),
   ],
   small2='Android — Google Play · iPhone i komputer — w przeglądarce',

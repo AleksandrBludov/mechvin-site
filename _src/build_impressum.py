@@ -15,7 +15,7 @@ PAGE = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impressum · Legal notice — mech.vin</title>
 <link rel="canonical" href="https://mech.vin/impressum">
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
 <link rel="stylesheet" href="/fonts/manrope.css">
 <style>
 ''' + CSS + '''
@@ -25,7 +25,7 @@ PAGE = '''<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="logo" href="/">MECH<i>VIN</i></a><span><a href="/de/">← Startseite</a><span class="langs"><a href="#en">EN</a></span></span></div>
+<div class="top"><a class="logo" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2.1" y="2.1" width="59.8" height="59.8" rx="15.5" fill="#FFD21F" stroke="#141414" stroke-width="3.4"/><path transform="translate(9.47 11.41) scale(1.7968)" fill="#141414" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>MECH VIN</a><span><a href="/de/">← Startseite</a><span class="langs"><a href="#en">EN</a></span></span></div>
 
 <h1>Impressum</h1>
 <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>

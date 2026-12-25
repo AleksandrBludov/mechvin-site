@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://mech.vin/en/privacy-policy">
 <link rel="alternate" hreflang="de" href="https://mech.vin/de/privacy-policy">
 <link rel="alternate" hreflang="x-default" href="https://mech.vin/ua/privacy-policy">
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
 <link rel="stylesheet" href="/fonts/manrope.css">
 <style>
 :root{color-scheme:light}
@@ -18,7 +18,7 @@ body{margin:0;background:#F2F1EC;color:#141414;font:16px/1.6 Manrope,system-ui,s
 .wrap{max-width:780px;margin:0 auto;padding:28px max(5vw,16px) 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
 .logo{font-weight:800;text-decoration:none;color:#141414;font-size:18px}
-.logo i{font-style:normal;background:#FFD21F;padding:0 5px;border-radius:4px;margin-left:2px}
+.logo{display:flex;align-items:center;gap:7px}.logo svg{width:26px;height:26px}
 .langs a{margin-left:10px}
 a{color:#141414}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px}
@@ -31,16 +31,16 @@ li{margin:4px 0}
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="logo" href="/en/">MECH<i>VIN</i></a><span><a href="/en/">← Home</a><span class="langs"><a href="/ua/privacy-policy">UA</a> <a href="/ru/privacy-policy">RU</a> <a href="/de/privacy-policy">DE</a></span></span></div>
+<div class="top"><a class="logo" href="/en/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2.1" y="2.1" width="59.8" height="59.8" rx="15.5" fill="#FFD21F" stroke="#141414" stroke-width="3.4"/><path transform="translate(9.47 11.41) scale(1.7968)" fill="#141414" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>MECH VIN</a><span><a href="/en/">← Home</a><span class="langs"><a href="/ua/privacy-policy">UA</a> <a href="/ru/privacy-policy">RU</a> <a href="/de/privacy-policy">DE</a></span></span></div>
 <h1>mech.vin Privacy Policy</h1>
-<p>Last updated: 11 December 2026.</p>
+<p>Last updated: 25 December 2026.</p>
 <p>mech.vin is a mobile app for auto mechanics and part of the MECH Orbit system. It is used in two ways: by a mechanic of a service station that works in CRMmech (the station adds the mechanic, who then sees their cars and earnings), or by a workshop that signs up in the app by email — a self-employed mechanic, or an owner with mechanics.</p>
 <p>This Policy explains what data we collect, why, who we share it with and how to delete it. The app is developed and operated by MECH Orbit (MECHORBIT OÜ, Estonia).</p>
 <p>Controller: MECHORBIT OÜ, registry code 17451190, Tuukri tn 19-202, 10120 Tallinn, Estonia, info@mechorbit.com. For the data of a workshop’s customers that the workshop enters in the app (section 1.4), the workshop is the controller; we process that data on its behalf and on its instructions.</p>
 <h2>1. Data We Collect</h2>
 <h3>1.1 Account and workshop</h3>
 <ul>
-<li>Email and password to sign in;</li>
+<li>Email and password to sign in. If you sign in with Google or Apple — the email and name from that account; we never receive its password. Apple may share a hidden address instead of yours;</li>
 <li>Service station name, city and address, owner’s first and last name, phone number;</li>
 <li>Who works there (alone or with mechanics), service bays and opening hours, and a logo if you add one.</li>
 </ul>
@@ -91,7 +91,6 @@ li{margin:4px 0}
 <ul>
 <li>In-app subscriptions are paid through Google Play or the App Store. The store processes your card details; through RevenueCat we receive only the plan, term, store and payment status;</li>
 <li>In the web version of the app (app.mech.vin) payments go through Stripe: Stripe processes your card details, and we receive the payment status and amount;</li>
-<li>If you bought “Pro + CRM”, we switch on the plan in your CRMmech account until the same date as in the store.</li>
 </ul>
 <h2>2. Camera and Microphone</h2>
 <ul>
@@ -123,7 +122,7 @@ li{margin:4px 0}
 <h2>6. Who We Share Data With</h2>
 <ul>
 <li>Hosting: Hetzner Online GmbH (Germany) — the servers where the app’s data is stored. The mech.vin website is hosted on GitHub Pages (GitHub, Inc., USA), which processes visitors’ IP addresses to deliver the pages;</li>
-<li>Google (Google Play) and Apple (App Store) — when you install the app or pay for a subscription in it; RevenueCat, Inc. (USA) — to know whether a store subscription is paid;</li>
+<li>Google (Google Play) and Apple (App Store) — when you install the app, pay for a subscription in it or sign in with a Google or Apple account; RevenueCat, Inc. (USA) — to know whether a store subscription is paid;</li>
 <li>Stripe (Stripe Payments Europe, Ltd., Ireland) — payments in the web version of the app;</li>
 <li>Vercel Inc. (USA) — the web version of the app at app.mech.vin, the estimate page for the customer, payments and the shared knowledge base;</li>
 <li>Google Ireland Ltd (Google Analytics for Firebase, Google Ads) — anonymised usage statistics; with your consent, also the advertising ID and install, sign-up and payment events to measure ads;</li>

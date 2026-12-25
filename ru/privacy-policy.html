@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://mech.vin/en/privacy-policy">
 <link rel="alternate" hreflang="de" href="https://mech.vin/de/privacy-policy">
 <link rel="alternate" hreflang="x-default" href="https://mech.vin/ua/privacy-policy">
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
 <link rel="stylesheet" href="/fonts/manrope.css">
 <style>
 :root{color-scheme:light}
@@ -18,7 +18,7 @@ body{margin:0;background:#F2F1EC;color:#141414;font:16px/1.6 Manrope,system-ui,s
 .wrap{max-width:780px;margin:0 auto;padding:28px max(5vw,16px) 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
 .logo{font-weight:800;text-decoration:none;color:#141414;font-size:18px}
-.logo i{font-style:normal;background:#FFD21F;padding:0 5px;border-radius:4px;margin-left:2px}
+.logo{display:flex;align-items:center;gap:7px}.logo svg{width:26px;height:26px}
 .langs a{margin-left:10px}
 a{color:#141414}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px}
@@ -31,16 +31,16 @@ li{margin:4px 0}
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="logo" href="/ru/">MECH<i>VIN</i></a><span><a href="/ru/">← На главную</a><span class="langs"><a href="/ua/privacy-policy">UA</a> <a href="/en/privacy-policy">EN</a> <a href="/de/privacy-policy">DE</a></span></span></div>
+<div class="top"><a class="logo" href="/ru/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2.1" y="2.1" width="59.8" height="59.8" rx="15.5" fill="#FFD21F" stroke="#141414" stroke-width="3.4"/><path transform="translate(9.47 11.41) scale(1.7968)" fill="#141414" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>MECH VIN</a><span><a href="/ru/">← На главную</a><span class="langs"><a href="/ua/privacy-policy">UA</a> <a href="/en/privacy-policy">EN</a> <a href="/de/privacy-policy">DE</a></span></span></div>
 <h1>Политика конфиденциальности mech.vin</h1>
-<p>Обновлено 11 декабря 2026 года.</p>
+<p>Обновлено 25 декабря 2026 года.</p>
 <p>mech.vin — мобильное приложение автомеханика, часть системы MECH Orbit. Им пользуются двумя способами: механик СТО, которое работает в CRMmech (СТО добавляет механика, и он видит свои авто и заработок), или мастерская, которая регистрируется в приложении сама по почте — механик, работающий на себя, или владелец с механиками.</p>
 <p>Эта Политика объясняет, какие данные мы собираем, зачем, кому их передаём и как их удалить. Приложение развивает и обслуживает MECH Orbit (MECHORBIT OÜ, Эстония).</p>
 <p>Ответственный за обработку данных (контролёр): MECHORBIT OÜ, регистрационный код 17451190, Tuukri tn 19-202, 10120 Tallinn, Эстония, info@mechorbit.com. В отношении данных клиентов мастерской, которые мастерская сама вносит в приложение (раздел 1.4), контролёром является мастерская, а мы обрабатываем эти данные от её имени и по её указаниям.</p>
 <h2>1. Какие данные мы собираем</h2>
 <h3>1.1 Аккаунт и мастерская</h3>
 <ul>
-<li>Почта и пароль для входа;</li>
+<li>Почта и пароль для входа. Если вы входите через Google или Apple — почта и имя из этого аккаунта; пароль от него мы не получаем. Apple может передать скрытую почту вместо вашей;</li>
 <li>Название СТО, город и адрес, имя и фамилия владельца, телефон;</li>
 <li>Кто работает (сам или с механиками), посты и часы работы, логотип, если вы его добавили.</li>
 </ul>
@@ -91,7 +91,6 @@ li{margin:4px 0}
 <ul>
 <li>Подписку в приложении оплачивают через Google Play или App Store. Данные карты обрабатывает магазин; через RevenueCat мы получаем только тариф, срок, магазин и статус оплаты;</li>
 <li>В веб-версии приложения (app.mech.vin) оплата проходит через Stripe: данные карты обрабатывает Stripe, мы получаем статус оплаты и сумму;</li>
-<li>Если вы купили «Pro + CRM», мы включаем тариф в вашем кабинете CRMmech до той же даты, что и в магазине.</li>
 </ul>
 <h2>2. Камера и микрофон</h2>
 <ul>
@@ -123,7 +122,7 @@ li{margin:4px 0}
 <h2>6. Кому мы передаём данные</h2>
 <ul>
 <li>Хостингу: Hetzner Online GmbH (Германия) — серверы, на которых хранятся данные приложения. Сайт mech.vin размещён на GitHub Pages (GitHub, Inc., США) — он обрабатывает IP-адреса посетителей, чтобы показывать страницы;</li>
-<li>Google (Google Play) и Apple (App Store) — когда вы устанавливаете приложение или оплачиваете в нём подписку; RevenueCat, Inc. (США) — чтобы знать, оплачена ли подписка в магазине;</li>
+<li>Google (Google Play) и Apple (App Store) — когда вы устанавливаете приложение, оплачиваете в нём подписку или входите через аккаунт Google или Apple; RevenueCat, Inc. (США) — чтобы знать, оплачена ли подписка в магазине;</li>
 <li>Stripe (Stripe Payments Europe, Ltd., Ирландия) — оплата в веб-версии приложения;</li>
 <li>Vercel Inc. (США) — веб-версия приложения app.mech.vin, страница сметы для клиента, оплата и общая база знаний;</li>
 <li>Google Ireland Ltd (Google Analytics для Firebase, Google Ads) — обезличенная статистика использования; с вашего согласия — также рекламный идентификатор и события установки, регистрации и оплаты, чтобы измерять рекламу;</li>

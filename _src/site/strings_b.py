@@ -51,8 +51,8 @@ S['de'] = dict(
   pr_cap='Tab „Preise“ · Demodaten', pr_alt='Meine Preisliste: Startpreise für Pkw-Arbeiten — Achsvermessung, Ölwechsel, Diagnose',
   s_lbl='Loslegen', s_h2a='Drei Schritte — und Sie können', s_h2u='Autos annehmen.',
   start=[
-    ('mech.vin installieren', 'Auf Android aus Google Play. Auf iPhone und Computer im Browser: app.mech.vin. Dann „Registrieren“. Erst ansehen — „Demo ansehen“.', 'Startbildschirm von mech.vin: Anmeldung, „Registrieren“ und die Schaltfläche „Demo ansehen“'),
-    ('Konto anlegen', 'E-Mail und Passwort, dann Ihre Werkstatt aus dem Verzeichnis und wer arbeitet: allein oder mit Mechanikern.', 'Registrierung, Schritt 2: Name der Werkstatt, Stadt, Adresse, Name, Telefon, „Ich arbeite allein“ oder „Mit Mechanikern“'),
+    ('mech.vin installieren', 'Auf Android aus Google Play. Auf iPhone und Computer im Browser: app.mech.vin. Erst ansehen — „Demo ansehen“.', 'Startbildschirm von mech.vin: „Weiter mit Google“, „E-Mail und Passwort“ und „Demo ansehen“'),
+    ('Konto anlegen', 'Mit Google oder E-Mail, dann Ihre Werkstatt aus dem Verzeichnis und wer arbeitet: allein oder mit Mitarbeitern.', 'Registrierung, Schritt 2: Name der Werkstatt, Stadt, Adresse, Name, Telefon, „Ich arbeite allein“ oder „Mit Mechanikern“'),
     ('Auto fotografieren', 'Das Kennzeichen wird erkannt, Kunde und Rabatt werden eingetragen — die Prüfung kann beginnen.', 'Annahme: Auto über das Kennzeichen gefunden, Termin und Kunde mit Rabatt'),
   ],
   small2='Android — Google Play · iPhone und Computer — im Browser',
@@ -121,8 +121,8 @@ S['cs'] = dict(
   pr_cap='Záložka „Ceník“ · demo data', pr_alt='Můj ceník: startovní ceny prací pro osobní auto — geometrie, výměna oleje, diagnostika',
   s_lbl='Jak začít', s_h2a='Tři kroky — a můžete', s_h2u='přijímat auta.',
   start=[
-    ('Nainstalujte mech.vin', 'Na Androidu z Google Play. Na iPhonu a počítači v prohlížeči: app.mech.vin. Pak „Vytvořit“. Chcete se nejdřív podívat — „Zobrazit demo“.', 'První obrazovka mech.vin: přihlášení, „Vytvořit“ účet a tlačítko „Zobrazit demo“'),
-    ('Vytvořte účet', 'E-mail a heslo, pak váš servis z adresáře a kdo pracuje: sami, nebo s mechaniky.', 'Registrace, krok 2: název servisu, město, adresa, jméno, telefon, „Pracuji sám“ nebo „Mám mechaniky“'),
+    ('Nainstalujte mech.vin', 'Na Androidu z Google Play. Na iPhonu a počítači v prohlížeči: app.mech.vin. Chcete se nejdřív podívat — „Zobrazit demo“.', 'První obrazovka mech.vin: „Pokračovat přes Google“, „E-mail a heslo“ a „Zobrazit demo“'),
+    ('Vytvořte účet', 'Přes Google nebo e-mail, pak váš servis z adresáře a kdo pracuje: sami, nebo se zaměstnanci.', 'Registrace, krok 2: název servisu, město, adresa, jméno, telefon, „Pracuji sám“ nebo „Mám mechaniky“'),
     ('Vyfoťte auto', 'SPZ se rozpozná, zákazník a sleva se doplní — můžete prohlížet.', 'Příjem: auto nalezeno podle SPZ, objednávka a zákazník se slevou'),
   ],
   small2='Android — Google Play · iPhone a počítač — v prohlížeči',
@@ -191,8 +191,8 @@ S['fr'] = dict(
   pr_cap='Onglet « Tarifs » · données démo', pr_alt='Mes tarifs : prix de départ pour les travaux sur voiture — géométrie, vidange, diagnostic',
   s_lbl='Commencer', s_h2a='Trois étapes — et vous pouvez', s_h2u='réceptionner des voitures.',
   start=[
-    ('Installez mech.vin', 'Sur Android depuis Google Play. Sur iPhone et ordinateur dans le navigateur : app.mech.vin. Puis « Créer ». Envie de voir d’abord — « Voir la démo ».', 'Premier écran de mech.vin : connexion, « Créer » un compte et bouton « Voir la démo »'),
-    ('Créez un compte', 'E-mail et mot de passe, puis votre garage dans l’annuaire et qui y travaille : vous seul ou avec des mécaniciens.', 'Inscription, étape 2 : nom de l’atelier, ville, adresse, nom, téléphone, « Je travaille seul » ou « J’ai des mécaniciens »'),
+    ('Installez mech.vin', 'Sur Android depuis Google Play. Sur iPhone et ordinateur dans le navigateur : app.mech.vin. Envie de voir d’abord — « Voir la démo ».', 'Premier écran de mech.vin : « Continuer avec Google », « E-mail et mot de passe » et « Voir la démo »'),
+    ('Créez un compte', 'Avec Google ou par e-mail, puis votre garage dans l’annuaire et qui y travaille : vous seul ou avec des employés.', 'Inscription, étape 2 : nom de l’atelier, ville, adresse, nom, téléphone, « Je travaille seul » ou « J’ai des mécaniciens »'),
     ('Photographiez la voiture', 'La plaque est reconnue, le client et la remise se remplissent — vous pouvez lancer le contrôle.', 'Réception : voiture retrouvée par la plaque, rendez-vous et client avec remise'),
   ],
   small2='Android — Google Play · iPhone et ordinateur — dans le navigateur',
@@ -261,8 +261,8 @@ S['es'] = dict(
   pr_cap='Pestaña «Tarifas» · datos demo', pr_alt='Mis tarifas: precios iniciales de trabajos para turismo — alineación, cambio de aceite, diagnosis',
   s_lbl='Cómo empezar', s_h2a='Tres pasos y ya puedes', s_h2u='recibir coches.',
   start=[
-    ('Instala mech.vin', 'En Android, desde Google Play. En iPhone y ordenador, en el navegador: app.mech.vin. Después, «Crear». Si quieres verla antes, «Ver la demo».', 'Primera pantalla de mech.vin: acceso, «Crear» cuenta y botón «Ver la demo»'),
-    ('Crea una cuenta', 'E-mail y contraseña; después, tu taller del directorio y quién trabaja: tú solo o con mecánicos.', 'Registro, paso 2: nombre del taller, ciudad, dirección, nombre, teléfono, «Trabajo solo» o «Tengo mecánicos»'),
+    ('Instala mech.vin', 'En Android, desde Google Play. En iPhone y ordenador, en el navegador: app.mech.vin. Si quieres verla antes, «Ver la demo».', 'Primera pantalla de mech.vin: «Continuar con Google», «Correo y contraseña» y «Ver la demo»'),
+    ('Crea una cuenta', 'Con Google o e-mail; después, tu taller del directorio y quién trabaja: tú solo o con empleados.', 'Registro, paso 2: nombre del taller, ciudad, dirección, nombre, teléfono, «Trabajo solo» o «Tengo mecánicos»'),
     ('Fotografía el coche', 'La matrícula se reconoce y el cliente y el descuento se rellenan: ya puedes revisar.', 'Recepción: coche encontrado por la matrícula, cita y cliente con descuento'),
   ],
   small2='Android — Google Play · iPhone y ordenador — en el navegador',

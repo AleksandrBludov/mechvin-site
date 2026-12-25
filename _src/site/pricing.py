@@ -1,103 +1,64 @@
-"""Server-render the plan cards. JS only enhances selection and totals."""
-from decimal import Decimal
+"""Блок цін: дві картки й повний список цін є в самій сторінці; скрипт лише рахує суму за обраною кількістю людей."""
 from html import escape
 import json
 
-from pricing_labels import LABELS
-from strings_price import (INCLUDED, PRO, PRO_Q, PROCRM, PROCRM_Q, SEAT,
-                           SEAT_Q, DOT, P, tiers, eur)
-
-
-def cents(value):
-    return int(Decimal(value) * 100)
-
-
-def seat_range(value):
-    return [cents(part) for part in value.replace('\u2060', '').split('–')]
-
-
-# Only the two submitted monthly Workshop Pro products have US prices.
-# They are informational until approval. Never infer other App Store amounts.
-US_PRO_REVIEW = {5: 3999, 6: 4999}
+from pricing_labels import LABELS, people
+from strings_price import DOT, PEOPLE, PRO, SEAT, START, START_CARS, STORE_MAX, eur, pro
 
 
 def render_prices(lang, cta, icon):
     t = LABELS[lang]
-    _, start, pro, crm = tiers(lang)
-    # Include only the strings needed when updating the page in place.
-    dynamic = ['teamOne', 'teamFew', 'teamMany', 'teamOther', 'compare', 'collapse',
-               'included', 'perDay', 'total', 'quarter', 'monthlyOnly', 'soloOnly']
-    config = dict(
-        labels={k: t[k] for k in dynamic}, month=pro['per'],
-        decimal='.' if lang in DOT else ',', included=INCLUDED,
-        pro=[cents(PRO), cents(PRO_Q)], crm=[cents(PROCRM), cents(PROCRM_Q)],
-        extra=[[cents(SEAT)] * 2, seat_range(SEAT_Q)], ios=US_PRO_REVIEW,
-    )
+    config = dict(labels={k: t[k] for k in ('one', 'few', 'many', 'other', 'upTo')}, decimal='.' if lang in DOT else ',',
+                  start=START, pro=PRO, seat=SEAT, people=PEOPLE, max=STORE_MAX)
     data = escape(json.dumps(config, ensure_ascii=False, separators=(',', ':')))
-    lead, _, next_step = t['lead'].partition('. ')
-    first = start['ticks'][1]
-    items = {
-        'start': [first, t['bookings'], t['quotes'], t['money']],
-        'pro': [t['team'], *pro['ticks'][1:4], t['approval']],
-        'crm': [crm['ticks'][0], t['suppliers'], t['stock'], t['desktop']],
+    cards = {
+        'start': ('Старт' if lang in ('uk', 'ru') else 'Start', START, t['soloOnly'], t['solo'],
+                  [people(lang, 1), t['cars'].replace('{n}', str(START_CARS)), t['bookings'], t['quotes'], t['money']]),
+        'pro': ('Pro', PRO, t['crew'], None, [t['upTo'], t['unlimited'], t['voice'], t['vin'], t['history']]),
     }
 
-    def plan(key, entry, subtitle, action):
-        title = entry['name']
-        mark = '<svg class="plan-tool" aria-hidden="true" viewBox="0 0 24 24"><use href="#logo"/></svg>' if key == 'pro' else ''
-        rows = []
-        for i, feature in enumerate(items[key]):
-            klass = ' class="team-size"' if key == 'pro' and i == 0 else ''
-            if key == 'pro' and i == 4:
-                klass = ' class="mobile-approval"'
-            rows.append(f'<li{klass}>{icon("okc")}<span>{escape(feature)}</span></li>')
-        static = ''
-        if entry.get('alt'):
-            static = f'<p class="plan-fallback">{entry["alt"]} · {entry["seats"]}</p>'
-        elif key == 'start':
-            static = f'<p class="plan-fallback">{t["monthlyOnly"]}</p>'
-        app = ''
-        if key == 'pro':
-            app = f'''<p class="other-store" hidden><span>{t['appNote']}</span> <b></b></p>'''
-        return f'''      <article class="plan {key if key != 'crm' else 'procrm'}" data-plan="{key}" aria-labelledby="tier-{key}">
-        <h3 id="tier-{key}">{title}{mark}</h3>
-        <p class="plan-price"><strong>{entry["price"]}</strong> <span>/ {entry["per"]}</span></p>
-        <p class="plan-sub">{subtitle}</p>
-        {static}{app}
-        <ul>{"".join(rows)}</ul>
-        {cta(cls='btn plan-link', place='price', text=action)}
-      </article>'''
+    def plan(key):
+        title, price, subtitle, action, features = cards[key]
+        rows = ''.join(f'<li{" class=\"team-size\"" if i == 0 else ""}>{icon("okc")}<span>{escape(x)}</span></li>' for i, x in enumerate(features))
+        return f'''        <article class="plan {key}" data-plan="{key}" aria-labelledby="tier-{key}">
+          <h3 id="tier-{key}">{title}</h3>
+          <p class="plan-price"><strong>{eur(lang, price)}</strong> <span>/ {t['month']}</span></p>
+          <p class="plan-sub">{subtitle}</p>
+          <ul>{rows}</ul>
+          {cta(cls='btn plan-link', place='price', text=action) if action else cta(cls='btn plan-link', place='price')}
+        </article>'''
 
+    steps = [(1, people(lang, 1), START), (PEOPLE, people(lang, PEOPLE).replace(str(PEOPLE), f'2–{PEOPLE}', 1), PRO)]
+    steps += [(n, people(lang, n), pro(n)) for n in range(PEOPLE + 1, STORE_MAX + 1)]
+    ladder = ''.join(f'<li data-people="{n}"><span>{name}</span><b>{eur(lang, sum_)}</b></li>' for n, name, sum_ in steps)
     return f'''  <section class="sec" id="price" aria-labelledby="h-price" data-calculator="{data}">
     <div class="wrap">
       <div class="price-heading">
         <h2 id="h-price">{t["title"]} <span>{t["accent"]}</span></h2>
-        <p>{lead}.<span> {next_step}</span></p>
+        <p>{t["lead"]}</p>
         <img loading="lazy" decoding="async" src="/img/pricing-lift.webp" width="520" height="265" alt="">
       </div>
       <div class="price-controls" hidden>
         <div class="crew">
-          <label for="mechanics">{t['count']}</label>
+          <label for="people">{t['count']}</label>
           <div class="price-step">
             <button type="button" data-delta="-1" aria-label="{t['less']}">−</button>
-            <input id="mechanics" type="number" min="0" step="1" max="99" inputmode="numeric" value="{INCLUDED}" aria-describedby="crew-hint seat-fee">
+            <input id="people" type="number" min="1" step="1" max="50" inputmode="numeric" value="{PEOPLE}" aria-describedby="crew-hint">
             <button type="button" data-delta="1" aria-label="{t['more']}">+</button>
           </div>
           <span id="crew-hint">{t['hint']}</span>
         </div>
-        <div class="price-period" role="group" aria-label="{t['billing']}">
-          <button type="button" data-term="1" aria-pressed="true">{t['month']}</button>
-          <button type="button" data-term="3" aria-pressed="false">{t['quarter']}</button>
+      </div>
+      <div class="price-cards">
+{plan('start')}
+{plan('pro')}
+        <div class="plan price-all">
+          <h3>{t['all']}</h3>
+          <ol>{ladder}</ol>
+          <p class="price-over" hidden>{t['over']}</p>
         </div>
       </div>
-      <p id="seat-fee"><span>{t['extraFee'].format(fee=eur(lang, SEAT))}</span><span hidden>{t['extraQuarter'].format(fee=eur(lang, SEAT_Q))}</span></p>
-      <div class="price-cards" id="price-cards">
-{plan('start', start, t['soloOnly'], t['solo'])}
-{plan('pro', pro, t['total'], P[lang]['cta'])}
-{plan('crm', crm, t['crm'], P[lang]['cta'])}
-      </div>
-      <p class="price-note small"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.25"/></svg><span>{t['estimates']}</span></p>
-      <button class="price-compare" type="button" aria-controls="price-cards" aria-expanded="false" hidden>{t['compare']}</button>
+      <p class="price-note small"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.25"/></svg><span>{t['note']}</span></p>
       <span class="price-sr" role="status" aria-atomic="true"></span>
     </div>
   </section>'''
