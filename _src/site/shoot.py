@@ -76,9 +76,9 @@ async def main():
         await fresh_demo()
         await crop('crop-team', 'section.now', 'section.now')
         await pg.click('.add-car'); await pg.wait_for_timeout(700)
-        await pg.set_input_files('label.shot input', '/home/claude/repo-v2/src/assets/car-golf.jpg'); await pg.wait_for_timeout(450)
-        await full('phone-photo')   # момент після фото: «Розпізнаємо номер…»
-        await pg.wait_for_timeout(2400)
+        # Приймання авто: фото завжди спереду, з номером у кадрі, не збоку (рішення Олександра 26.12.2026)
+        await pg.set_input_files('label.shot input', '/home/claude/repo-v2/tools/assets/passat.jpg'); await pg.wait_for_selector('.plate-chip'); await pg.wait_for_timeout(900)
+        await full('phone-photo')
         await crop('crop-intake', 'p.car-line', '.client-card')
         await pg.click('header.bar button.icon-btn'); await pg.wait_for_timeout(700)
 
