@@ -1,11 +1,11 @@
 H1|mech.vin Privacy Policy
-P|Last updated: 11 December 2026.
+P|Last updated: 25 December 2026.
 P|mech.vin is a mobile app for auto mechanics and part of the MECH Orbit system. It is used in two ways: by a mechanic of a service station that works in CRMmech (the station adds the mechanic, who then sees their cars and earnings), or by a workshop that signs up in the app by email — a self-employed mechanic, or an owner with mechanics.
 P|This Policy explains what data we collect, why, who we share it with and how to delete it. The app is developed and operated by MECH Orbit (MECHORBIT OÜ, Estonia).
 P|Controller: MECHORBIT OÜ, registry code 17451190, Tuukri tn 19-202, 10120 Tallinn, Estonia, info@mechorbit.com. For the data of a workshop’s customers that the workshop enters in the app (section 1.4), the workshop is the controller; we process that data on its behalf and on its instructions.
 H4|1. Data We Collect
 H5|1.1 Account and workshop
-LI|Email and password to sign in;
+LI|Email and password to sign in. If you sign in with Google or Apple — the email and name from that account; we never receive its password. Apple may share a hidden address instead of yours;
 LI|Service station name, city and address, owner’s first and last name, phone number;
 LI|Who works there (alone or with mechanics), service bays and opening hours, and a logo if you add one.
 P|At sign-up, a CRMmech account with the same email and password is created for the workshop — the workshop’s data is stored there.
@@ -40,7 +40,6 @@ LI|You can view and delete your cases in the app: Profile → My cases.
 H5|1.9 Payments
 LI|In-app subscriptions are paid through Google Play or the App Store. The store processes your card details; through RevenueCat we receive only the plan, term, store and payment status;
 LI|In the web version of the app (app.mech.vin) payments go through Stripe: Stripe processes your card details, and we receive the payment status and amount;
-LI|If you bought “Pro + CRM”, we switch on the plan in your CRMmech account until the same date as in the store.
 H4|2. Camera and Microphone
 LI|The camera turns on only when you take a photo;
 LI|The microphone turns on only while you record a voice note;
@@ -64,7 +63,7 @@ H4|5. What the Workshop’s Customer Sees
 P|When you send an estimate, the customer gets a short link to a page on app.mech.vin/o/…. There they see the workshop name, the vehicle and plate, the estimate items with prices, defect photos and the mechanic’s note — and approve the items they choose. The customer does not see the purchase price. The approval is saved with the date and time. You send the link to the customer yourself, by messenger or SMS.
 H4|6. Who We Share Data With
 LI|Hosting: Hetzner Online GmbH (Germany) — the servers where the app’s data is stored. The mech.vin website is hosted on GitHub Pages (GitHub, Inc., USA), which processes visitors’ IP addresses to deliver the pages;
-LI|Google (Google Play) and Apple (App Store) — when you install the app or pay for a subscription in it; RevenueCat, Inc. (USA) — to know whether a store subscription is paid;
+LI|Google (Google Play) and Apple (App Store) — when you install the app, pay for a subscription in it or sign in with a Google or Apple account; RevenueCat, Inc. (USA) — to know whether a store subscription is paid;
 LI|Stripe (Stripe Payments Europe, Ltd., Ireland) — payments in the web version of the app;
 LI|Vercel Inc. (USA) — the web version of the app at app.mech.vin, the estimate page for the customer, payments and the shared knowledge base;
 LI|Google Ireland Ltd (Google Analytics for Firebase, Google Ads) — anonymised usage statistics; with your consent, also the advertising ID and install, sign-up and payment events to measure ads;

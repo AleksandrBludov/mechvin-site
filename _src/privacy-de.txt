@@ -1,11 +1,11 @@
 H1|Datenschutzerklärung von mech.vin
-P|Stand: 11. Dezember 2026.
+P|Stand: 25. Dezember 2026.
 P|mech.vin ist eine mobile App für Kfz-Mechaniker und Teil des Systems MECH Orbit. Sie wird auf zwei Arten genutzt: von Mechanikern einer Werkstatt, die mit CRMmech arbeitet (die Werkstatt legt den Mechaniker an, danach sieht er seine Fahrzeuge und seinen Verdienst), oder von einer Werkstatt, die sich in der App per E-Mail registriert — ein selbstständiger Mechaniker oder ein Inhaber mit Mechanikern.
 P|Diese Erklärung beschreibt, welche Daten wir erheben, wofür, an wen wir sie weitergeben und wie Sie sie löschen. Die App wird von MECH Orbit (MECHORBIT OÜ, Estland) entwickelt und betrieben.
 P|Verantwortlicher: MECHORBIT OÜ, Registernummer 17451190, Tuukri tn 19-202, 10120 Tallinn, Estland, info@mechorbit.com. Für die Daten der Kunden einer Werkstatt, die die Werkstatt selbst in die App einträgt (Abschnitt 1.4), ist die Werkstatt verantwortlich; wir verarbeiten diese Daten in ihrem Auftrag und nach ihren Weisungen.
 H4|1. Welche Daten wir erheben
 H5|1.1 Konto und Werkstatt
-LI|E-Mail und Passwort für die Anmeldung;
+LI|E-Mail und Passwort für die Anmeldung. Bei Anmeldung über Google oder Apple — E-Mail und Name aus diesem Konto; das Passwort dazu erhalten wir nicht. Apple kann statt Ihrer Adresse eine verborgene übermitteln;
 LI|Name, Stadt und Adresse der Werkstatt, Vor- und Nachname des Inhabers, Telefonnummer;
 LI|Wer dort arbeitet (allein oder mit Mechanikern), Arbeitsplätze und Öffnungszeiten sowie ein Logo, wenn Sie eines hinzufügen.
 P|Bei der Registrierung wird für die Werkstatt ein CRMmech-Konto mit derselben E-Mail und demselben Passwort angelegt — dort werden die Daten der Werkstatt gespeichert.
@@ -40,7 +40,6 @@ LI|Ihre Fälle können Sie in der App ansehen und löschen: Profil → Meine Fä
 H5|1.9 Zahlungen
 LI|Abonnements in der App werden über Google Play oder den App Store bezahlt. Ihre Kartendaten verarbeitet der Store; über RevenueCat erhalten wir nur Tarif, Laufzeit, Store und Zahlungsstatus;
 LI|In der Web-Version der App (app.mech.vin) laufen Zahlungen über Stripe: Stripe verarbeitet Ihre Kartendaten, wir erhalten Zahlungsstatus und Betrag;
-LI|Wenn Sie „Pro + CRM“ gekauft haben, schalten wir den Tarif in Ihrem CRMmech-Konto bis zum selben Datum frei wie im Store.
 H4|2. Kamera und Mikrofon
 LI|Die Kamera schaltet sich nur ein, wenn Sie ein Foto aufnehmen;
 LI|Das Mikrofon schaltet sich nur ein, während Sie eine Sprachnotiz aufnehmen;
@@ -64,7 +63,7 @@ H4|5. Was der Kunde der Werkstatt sieht
 P|Wenn Sie einen Kostenvoranschlag senden, erhält der Kunde einen kurzen Link zu einer Seite auf app.mech.vin/o/…. Dort sieht er den Namen der Werkstatt, das Fahrzeug und das Kennzeichen, die Positionen mit Preisen, Mängelfotos und die Notiz des Mechanikers — und gibt die gewünschten Positionen frei. Den Einkaufspreis sieht der Kunde nicht. Die Freigabe wird mit Datum und Uhrzeit gespeichert. Den Link senden Sie dem Kunden selbst, per Messenger oder SMS.
 H4|6. An wen wir Daten weitergeben
 LI|Hosting: Hetzner Online GmbH (Deutschland) — die Server, auf denen die Daten der App gespeichert werden. Die Website mech.vin wird bei GitHub Pages (GitHub, Inc., USA) gehostet, das die IP-Adressen der Besucher verarbeitet, um die Seiten auszuliefern;
-LI|Google (Google Play) und Apple (App Store) — wenn Sie die App installieren oder darin ein Abonnement bezahlen; RevenueCat, Inc. (USA) — um zu wissen, ob ein Store-Abonnement bezahlt ist;
+LI|Google (Google Play) und Apple (App Store) — wenn Sie die App installieren, darin ein Abonnement bezahlen oder sich über ein Google- oder Apple-Konto anmelden; RevenueCat, Inc. (USA) — um zu wissen, ob ein Store-Abonnement bezahlt ist;
 LI|Stripe (Stripe Payments Europe, Ltd., Irland) — Zahlungen in der Web-Version der App;
 LI|Vercel Inc. (USA) — die Web-Version der App unter app.mech.vin, die Seite mit dem Kostenvoranschlag für den Kunden, Zahlungen und die gemeinsame Wissensdatenbank;
 LI|Google Ireland Ltd (Google Analytics für Firebase, Google Ads) — anonymisierte Nutzungsstatistik; mit Ihrer Einwilligung außerdem die Werbe-ID sowie Installations-, Registrierungs- und Zahlungsereignisse zur Werbemessung;

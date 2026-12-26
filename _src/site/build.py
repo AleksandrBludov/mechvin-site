@@ -8,13 +8,14 @@ sys.path.insert(0, os.path.dirname(__file__))
 from strings_a import S as SA
 from strings_b import S as SB
 S = {**SA, **SB}
-from strings_price import P as PRICE, tiers as TIERS
+from strings_price import P as PRICE, PRO, START
+from pricing_labels import LABELS as PLAN
 from strings_install import I as INST
 from pricing import render_prices
 from consent import CSS as CC_CSS, banner as cc_banner, link as cc_link, script as cc_script
 from urllib.parse import quote
 import qrcode, qrcode.image.svg
-PHOTO_ALT = {'uk': 'Приймання авто: фото зроблено, номер розпізнається — можна вже диктувати', 'ru': 'Приёмка авто: фото сделано, номер распознаётся — можно уже диктовать', 'en': 'Car check-in: photo taken, plate being recognised — you can start dictating', 'pl': 'Przyjęcie auta: zdjęcie zrobione, tablica jest rozpoznawana — można już dyktować', 'de': 'Fahrzeugannahme: Foto gemacht, Kennzeichen wird erkannt — Sie können schon diktieren', 'cs': 'Příjem auta: fotka pořízena, SPZ se rozpoznává — už můžete diktovat', 'fr': 'Réception du véhicule : photo prise, plaque en cours de lecture — vous pouvez déjà dicter', 'es': 'Recepción del coche: foto hecha, reconociendo la matrícula — ya puedes dictar'}
+PHOTO_ALT = {'uk': 'Приймання авто: на фото спереду видно номер AX 7781 KB, марку, запис і клієнта знайдено за номером', 'ru': 'Приёмка авто: на фото спереди виден номер AX 7781 KB, марка, запись и клиент найдены по номеру', 'en': 'Car check-in: front photo with plate AX 7781 KB; make, booking and customer found by the plate', 'pl': 'Przyjęcie auta: na zdjęciu z przodu widać tablicę AX 7781 KB; marka, rezerwacja i klient znalezieni po numerze', 'de': 'Fahrzeugannahme: Foto von vorn mit Kennzeichen AX 7781 KB; Marke, Termin und Kunde per Kennzeichen gefunden', 'cs': 'Příjem auta: na fotce zepředu je SPZ AX 7781 KB; značka, objednávka i zákazník nalezeni podle SPZ', 'fr': 'Réception du véhicule : photo de face avec la plaque AX 7781 KB ; marque, réservation et client trouvés par la plaque', 'es': 'Recepción del coche: foto frontal con la matrícula AX 7781 KB; marca, reserva y cliente encontrados por la matrícula'}
 
 SITE = str(Path(__file__).resolve().parents[2])
 
@@ -25,7 +26,7 @@ def asset(file):
 BASE = open('' + os.path.join(os.path.dirname(__file__), 'base.html') + '', encoding='utf-8').read()   # поточна сторінка: стилі й іконки
 LANGS = ['uk', 'ru', 'en', 'pl', 'de', 'cs', 'fr', 'es']
 PATH = {l: '/' if l == 'uk' else f'/{l}/' for l in LANGS}
-# Новий застосунок mech.vin.app у Google Play (MECHORBIT OÜ, опубліковано 22.12.2026). На старий com.expansecode.mechvin не ведемо
+# Новий застосунок mech.vin (vin.mech.app) у Google Play (MECHORBIT OÜ, опубліковано 22.12.2026). На старий com.expansecode.mechvin не ведемо
 PLAY = 'https://play.google.com/store/apps/details?id=vin.mech.app'
 # App Store: порожньо, доки Apple не опублікує застосунок (версію 2.0 на 22.12.2026 відхилено). Після публікації:
 # 'https://apps.apple.com/app/id6847009207' — сторінка /app/ і кнопки на iPhone підуть у App Store; тексти «iPhone — у браузері» оновити окремо
@@ -73,13 +74,11 @@ html[lang="de"] h1 .u{white-space:nowrap}
 .how3>div{display:flex;flex-direction:column}
 .how3>div>span{margin-bottom:18px}
 .how3 .phone{margin-top:auto;width:min(100%,250px);align-self:center}
-/* MECH і VIN — одним словом: між ними лише 2px */
-.logo .wm{display:inline-flex;align-items:center;flex:none}.logo .wm i{margin-left:2px}
-/* логотип ніколи не стискається (інакше «VIN» вилазить за жовту плашку) — на вузьких телефонах місце віддає кнопка */
-.logo,.logo svg,.logo i{flex:none}
+/* логотип ніколи не стискається й не переноситься — на вузьких телефонах місце віддає кнопка */
+.logo,.logo svg{flex:none}
 @media(max-width:400px){
   .top .wrap{gap:8px}
-  .logo{font-size:18px;gap:6px}.logo svg{width:24px;height:24px}.logo i{padding:1px 5px 0}
+  .logo{font-size:18px;gap:6px}.logo svg{width:24px;height:24px}.logo svg.wm{width:auto;height:13.7px}
   .top .btn.sm{padding:0 10px;font-size:14px;gap:6px}
   .top .btn.sm svg{display:none}
   .langs summary{padding:8px 2px}
@@ -161,10 +160,10 @@ def build(l):
       {"@type": "WebSite", "@id": "https://mech.vin/#website", "url": "https://mech.vin/", "name": "mech.vin", "inLanguage": [S[x]['html_lang'] for x in LANGS], "publisher": {"@id": "https://mechorbit.com/#organization"}},
       {"@type": "MobileApplication", "@id": "https://mech.vin/#app", "name": "mech.vin", "alternateName": "MechVin", "url": url,
        "description": T['ld_desc'], "operatingSystem": "Android", "applicationCategory": "BusinessApplication", "applicationSubCategory": T['ld_sub'],
-       "offers": [{"@type": "Offer", "name": TIERS(l)[0]['name'], "price": "0", "priceCurrency": "EUR", "url": url + "#price"},
-                  {"@type": "Offer", "name": next(x for x in TIERS(l) if x.get('start'))['name'], "price": "9.99", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.99", "priceCurrency": "EUR", "unitCode": "MON"}},
-                  {"@type": "Offer", "name": next(x for x in TIERS(l) if x.get('pro'))['name'], "price": "17.99", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "17.99", "priceCurrency": "EUR", "unitCode": "MON"}},
-                  {"@type": "Offer", "name": "Pro + CRM", "price": "51.99", "priceCurrency": "EUR", "url": url + "#price", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "51.99", "priceCurrency": "EUR", "unitCode": "MON"}}],
+       "offers": [{"@type": "Offer", "name": f"{PLAN[l]['title']} {PLAN[l]['accent']}", "price": "0", "priceCurrency": "EUR", "url": url + "#price"}] + [
+                  {"@type": "Offer", "name": name, "description": about, "price": f"{sum_ / 100:.2f}", "priceCurrency": "EUR", "url": url + "#price",
+                   "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{sum_ / 100:.2f}", "priceCurrency": "EUR", "unitCode": "MON"}}
+                  for name, about, sum_ in (('Старт' if l in ('uk', 'ru') else 'Start', PLAN[l]['soloOnly'], START), ('Pro', f"{PLAN[l]['crew']}, {PLAN[l]['upTo'][0].lower() + PLAN[l]['upTo'][1:]}", PRO))],
        "installUrl": PLAY, "downloadUrl": PLAY, "sameAs": [PLAY], "inLanguage": [S[x]['html_lang'] for x in LANGS], "featureList": T['ld_feat'],
        "screenshot": [f'https://mech.vin/{imgdir.replace("../", "")}{n}.jpg' for n in ('phone-point', 'phone-sched', 'phone-prices')],
        "publisher": {"@id": "https://mechorbit.com/#organization"},
@@ -201,9 +200,10 @@ def build(l):
 <meta name="twitter:title" content="{esc(T['og_title'])}">
 <meta name="twitter:description" content="{esc(T['desc'])}">
 <meta name="twitter:image" content="{og}">
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="preload" href="/fonts/manrope-{'cyrillic' if l in ('uk', 'ru') else 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/manrope.css">
 <script type="application/ld+json">{ld}</script>
@@ -233,7 +233,7 @@ def build(l):
 {sprite}
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="{esc(T['home_aria'])}"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">MECH<i>VIN</i></span></a>
+    <a class="logo" href="#top" aria-label="{esc(T['home_aria'])}"><svg aria-hidden="true"><use href="#logo"/></svg><svg class="wm" viewBox="0 0 9136 1520" aria-hidden="true"><use href="#word"/></svg></a>
     <nav class="menu" aria-label="{esc(T['nav_aria'])}">
       {nav}
     </nav>
@@ -307,7 +307,7 @@ def build(l):
   </section>
 
   <section class="final" aria-labelledby="h-final">
-    <svg class="bg" viewBox="0 0 24 24" aria-hidden="true"><use href="#logo"/></svg>
+    <svg class="bg" viewBox="0 0 24 24" aria-hidden="true"><use href="#wr"/></svg>
     <div class="wrap">
       <div><h2 id="h-final">{T['fin_h2']}</h2><p>{T['fin_p']}</p></div>
       {cta('btn dk', place='final')}
@@ -317,7 +317,7 @@ def build(l):
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#top" style="color:#fff;padding:0"><svg aria-hidden="true"><use href="#logo"/></svg>MECH <i style="color:#141414">VIN</i></a><p style="color:#A9A49B;margin-top:8px">{T['foot_tag']}</p><nav class="foot-langs" aria-label="{esc(T['lang_aria'])}">{foot_langs}</nav></div>
+      <div><a class="logo" href="#top" style="color:#fff;padding:0"><svg aria-hidden="true"><use href="#logo"/></svg><svg class="wm" viewBox="0 0 9136 1520" aria-hidden="true"><use href="#word-dark"/></svg></a><p style="color:#A9A49B;margin-top:8px">{T['foot_tag']}</p><nav class="foot-langs" aria-label="{esc(T['lang_aria'])}">{foot_langs}</nav></div>
       <div><h4>{T['foot_eco']}</h4><a href="{MO}">{T['foot_mo']}</a><a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{mo}/academy">{T['foot_acad']}</a></div>
       <div><h4>{T['foot_contacts']}</h4><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
     </div>

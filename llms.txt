@@ -13,19 +13,17 @@
 - Запис по постах, клієнти зі знижками, історія авто.
 - Гроші: прибуток з кожного авто й за місяць (роботи + націнка на запчастини − зарплата − інші витрати).
 - Помічник: окремий вхід за поштою, ставка + відсоток від робіт і націнки, аванси й виплати.
-- Постачальники: ціни й наявність запчастин у підключених постачальників — прямо в кошторисі (з тарифом CRMmech).
-- Реєстрація поштою; розширені звіти, облік і друк документів — у CRMmech з тим самим входом.
+- Постачальники: ціни й наявність запчастин у підключених постачальників — прямо в кошторисі, якщо СТО працює в CRMmech.
+- Вхід і реєстрація через Google або поштою; розширені звіти, облік і друк документів — у CRMmech з тим самим входом.
 
 ## Ціни
 
-[Калькулятор тарифів](https://mech.vin/#price) показує вартість для всієї майстерні. Укажіть кількість механіків без власника та період оплати.
+Два тарифи, оплата щомісяця. Ціна залежить лише від кількості людей, які працюють у застосунку, разом із власником: [усі ціни](https://mech.vin/#price).
 
-- Перший місяць безкоштовний. Доступні всі функції Pro + CRM, включно з постачальниками. Після цього без оплати дані зберігаються, а для приймання нових авто потрібна підписка.
-- Старт — €9,99 на місяць для власника без механіків, до 30 авто на місяць. Включає запис, клієнтів, кошториси, погодження ремонту й облік грошей.
-- Майстерня Pro — €17,99 на місяць або €35,99 за 3 місяці. Кількість авто необмежена. Є огляд і кошторис голосом, VIN і пробіг із фото, історія авто та нагадування клієнтам.
-- Pro + CRM — €51,99 на місяць або €137,99 за 3 місяці. Крім функцій Pro, включає CRMmech на комп’ютері, ціни й наявність у постачальників, звіти, склад і зарплати.
-- Обидва тарифи Pro включають власника й до двох механіків. За кожного механіка понад два доплата становить €8 на місяць. За умови оплати за 3 місяці орієнтовна доплата становить €17–18 за кожного додаткового механіка за весь період.
-- Ціни в євро наведено для Google Play з ПДВ. В Україні оплата в гривнях за курсом НБУ. Остаточну суму показує магазин перед оплатою.
+- Перший місяць безкоштовний, з усім, що є в Pro. Після цього без оплати дані зберігаються, а для приймання нових авто потрібна підписка.
+- Старт — €9,99 на місяць для власника, який працює сам: до 30 авто на місяць, запис, клієнти, кошториси, погодження ремонту й облік грошей.
+- Pro — для власника і співробітників. До 3 людей — €17,99 на місяць, кожна наступна людина +€8: 4 — €25,99, 5 — €33,99, 6 — €41,99, 7 — €49,99, 8 — €57,99, 9 — €65,99, 10 — €73,99, 11 — €81,99. Кількість авто необмежена, є огляд і кошторис голосом, VIN і пробіг із фото, історія авто та нагадування клієнтам.
+- Ціни в євро наведено для Google Play з ПДВ. В Україні оплата в гривнях за курсом НБУ. Остаточну суму видно до оплати.
 
 ## Мовні версії сайту
 
@@ -56,10 +54,4 @@
 
 mech.vin is a mobile app for independent mechanics and repair shops by MECH Orbit. On Android it is available on [Google Play](https://play.google.com/store/apps/details?id=vin.mech.app); on iPhone and computer it works in the [web browser](https://app.mech.vin/). It covers vehicle check-in by photo, inspections with voice notes, estimates, customer approvals, service history, bookings, profit per vehicle and payroll.
 
-[Calculate the price for your workshop](https://mech.vin/en/#price) by entering the number of mechanics excluding the owner and choosing the billing period. Euro prices are for Google Play and include VAT.
-
-- The first month includes all Pro + CRM features free of charge. After that, existing data is retained and a paid subscription is required to check in new cars.
-- Start costs €9.99 per month for an owner working alone, up to 30 cars per month. It includes bookings, customers, estimates, repair approvals and income and expense tracking.
-- Workshop Pro costs €17.99 per month or €35.99 for 3 months. It includes unlimited vehicles, voice inspections and estimates, VIN and mileage from photos, service history and customer reminders.
-- Pro + CRM costs €51.99 per month or €137.99 for 3 months. It adds desktop CRMmech, supplier prices and availability, reports, inventory and payroll.
-- Both Pro plans cover the owner and up to two mechanics. Each additional mechanic costs €8 per month. For a 3-month subscription, the estimated surcharge is €17–18 per additional mechanic for the full period. The store displays the exact total before payment.
+There are two plans, billed monthly: Start for the owner alone (€9.99) and Pro for the owner and employees (€17.99 for up to 3 people including the owner, +€8 for each next person). [All prices](https://mech.vin/en/#price). Euro prices are for Google Play and include VAT.
