@@ -75,12 +75,10 @@ html[lang="de"] h1 .u{white-space:nowrap}
 .how3>div>span{margin-bottom:18px}
 .how3 .phone{margin-top:auto;width:min(100%,250px);align-self:center}
 /* логотип ніколи не стискається й не переноситься — на вузьких телефонах місце віддає кнопка */
-/* MECH і VIN — одним словом, VIN на жовтій плашці (рішення 26.12.2026) */
-.logo .wm{display:inline-flex;align-items:center;flex:none;white-space:nowrap}.logo .wm i{margin-left:2px}
-.logo,.logo svg,.logo i{flex:none}
+.logo,.logo svg{flex:none}
 @media(max-width:400px){
   .top .wrap{gap:8px}
-  .logo{font-size:18px;gap:6px}.logo svg{width:24px;height:24px}.logo i{padding:1px 5px 0}
+  .logo{font-size:18px;gap:6px}.logo svg{width:24px;height:24px}.logo svg.wm{width:auto;height:13.7px}
   .top .btn.sm{padding:0 10px;font-size:14px;gap:6px}
   .top .btn.sm svg{display:none}
   .langs summary{padding:8px 2px}
@@ -234,7 +232,7 @@ def build(l):
 {sprite}
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="{esc(T['home_aria'])}"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">MECH<i>VIN</i></span></a>
+    <a class="logo" href="#top" aria-label="{esc(T['home_aria'])}"><svg aria-hidden="true"><use href="#logo"/></svg><svg class="wm" viewBox="0 0 9152 1520" aria-hidden="true"><use href="#word"/></svg></a>
     <nav class="menu" aria-label="{esc(T['nav_aria'])}">
       {nav}
     </nav>
@@ -318,7 +316,7 @@ def build(l):
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#top" style="color:#fff;padding:0"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">MECH<i>VIN</i></span></a><p style="color:#A9A49B;margin-top:8px">{T['foot_tag']}</p><nav class="foot-langs" aria-label="{esc(T['lang_aria'])}">{foot_langs}</nav></div>
+      <div><a class="logo" href="#top" style="color:#fff;padding:0"><svg aria-hidden="true"><use href="#logo"/></svg><svg class="wm" viewBox="0 0 9152 1520" aria-hidden="true"><use href="#word-dark"/></svg></a><p style="color:#A9A49B;margin-top:8px">{T['foot_tag']}</p><nav class="foot-langs" aria-label="{esc(T['lang_aria'])}">{foot_langs}</nav></div>
       <div><h4>{T['foot_eco']}</h4><a href="{MO}">{T['foot_mo']}</a><a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{mo}/academy">{T['foot_acad']}</a></div>
       <div><h4>{T['foot_contacts']}</h4><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
     </div>
