@@ -82,6 +82,7 @@ p{margin:0}
 .top .wrap{display:flex;align-items:center;gap:24px;height:68px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none}
 .logo svg{width:28px;height:28px}
+.logo i{font-style:normal;background:var(--y);color:#141414;padding:1px 6px 0;border-radius:5px}
 .menu{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
 .menu a{text-decoration:none;padding:8px 0}
 .menu a:hover{box-shadow:inset 0 -3px var(--y)}
@@ -331,10 +332,12 @@ html[lang="de"] h1 .u{white-space:nowrap}
 .how3>div>span{margin-bottom:18px}
 .how3 .phone{margin-top:auto;width:min(100%,250px);align-self:center}
 /* логотип ніколи не стискається й не переноситься — на вузьких телефонах місце віддає кнопка */
-.logo,.logo svg{flex:none}.logo .wm{white-space:nowrap}
+/* MECH і VIN — одним словом, VIN на жовтій плашці (рішення 26.12.2026) */
+.logo .wm{display:inline-flex;align-items:center;flex:none;white-space:nowrap}.logo .wm i{margin-left:2px}
+.logo,.logo svg,.logo i{flex:none}
 @media(max-width:400px){
   .top .wrap{gap:8px}
-  .logo{font-size:18px;gap:6px}.logo svg{width:24px;height:24px}
+  .logo{font-size:18px;gap:6px}.logo svg{width:24px;height:24px}.logo i{padding:1px 5px 0}
   .top .btn.sm{padding:0 10px;font-size:14px;gap:6px}
   .top .btn.sm svg{display:none}
   .langs summary{padding:8px 2px}
@@ -404,7 +407,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
 </svg>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="MECH VIN — al inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">MECH VIN</span></a>
+    <a class="logo" href="#top" aria-label="MECH VIN — al inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">MECH<i>VIN</i></span></a>
     <nav class="menu" aria-label="Secciones de la página">
       <a href="#why">Para qué</a><a href="#price">Precios</a><a href="#start">Empezar</a><a href="#faq">Preguntas</a>
     </nav>
@@ -541,7 +544,7 @@ html[lang="de"] h1 .u{white-space:nowrap}
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#top" style="color:#fff;padding:0"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">MECH VIN</span></a><p style="color:#A9A49B;margin-top:8px">App móvil para mecánicos de MECH Orbit</p><nav class="foot-langs" aria-label="Idioma del sitio"><a href="../" hreflang="uk" lang="uk">Українська</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es" aria-current="page">Español</a></nav></div>
+      <div><a class="logo" href="#top" style="color:#fff;padding:0"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm">MECH<i>VIN</i></span></a><p style="color:#A9A49B;margin-top:8px">App móvil para mecánicos de MECH Orbit</p><nav class="foot-langs" aria-label="Idioma del sitio"><a href="../" hreflang="uk" lang="uk">Українська</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es" aria-current="page">Español</a></nav></div>
       <div><h4>ECOSISTEMA</h4><a href="https://mechorbit.com/es">MECH Orbit — software para talleres</a><a href="https://app.crmmech.com">CRMmech</a><a href="https://book.vin/en">Bookvin</a><a href="https://mechorbit.com/es/academy">Academia</a></div>
       <div><h4>CONTACTO</h4><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
     </div>
