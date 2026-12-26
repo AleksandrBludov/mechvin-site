@@ -27,10 +27,11 @@ for l, p in LANGS.items():
     app = next(x for x in ld['@graph'] if x.get('@type') == 'MobileApplication')
     check(app['installUrl'] == GP, f'{p}: schema.org — новий застосунок')
     faq = next(x for x in ld['@graph'] if x.get('@type') == 'FAQPage')
-    check('mech.vin.app' in json.dumps(faq), f'{p}: «На якому телефоні працює?» — про новий застосунок')
+    check(faq['mainEntity'] and re.search(r'<details name="faq">(?:(?!</details>).)*' + re.escape(GP), h, re.S), f'{p}: «На якому телефоні працює?» — посилання на новий застосунок')
+    check('mech.vin.app' not in h, f'{p}: застосунок зветься просто mech.vin (26.12.2026)')
 app = (ROOT / 'app/index.html').read_text(encoding='utf-8')
 check(GP in app and 'app.mech.vin' in app and 'noindex' in app, 'app/: Google Play і вебверсія')
 check('com.expansecode' not in (ROOT / 'llms.txt').read_text(encoding='utf-8'), 'llms.txt: новий застосунок')
 if fails:
     sys.exit(f'{len(fails)} FAIL')
-print('ok: посилання на mech.vin.app')
+print('ok: посилання на застосунок mech.vin')

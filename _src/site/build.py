@@ -26,7 +26,7 @@ def asset(file):
 BASE = open('' + os.path.join(os.path.dirname(__file__), 'base.html') + '', encoding='utf-8').read()   # поточна сторінка: стилі й іконки
 LANGS = ['uk', 'ru', 'en', 'pl', 'de', 'cs', 'fr', 'es']
 PATH = {l: '/' if l == 'uk' else f'/{l}/' for l in LANGS}
-# Новий застосунок mech.vin.app у Google Play (MECHORBIT OÜ, опубліковано 22.12.2026). На старий com.expansecode.mechvin не ведемо
+# Новий застосунок mech.vin (vin.mech.app) у Google Play (MECHORBIT OÜ, опубліковано 22.12.2026). На старий com.expansecode.mechvin не ведемо
 PLAY = 'https://play.google.com/store/apps/details?id=vin.mech.app'
 # App Store: порожньо, доки Apple не опублікує застосунок (версію 2.0 на 22.12.2026 відхилено). Після публікації:
 # 'https://apps.apple.com/app/id6847009207' — сторінка /app/ і кнопки на iPhone підуть у App Store; тексти «iPhone — у браузері» оновити окремо
