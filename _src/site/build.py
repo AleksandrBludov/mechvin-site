@@ -12,6 +12,7 @@ from strings_price import P as PRICE, PRO, START
 from pricing_labels import LABELS as PLAN
 from strings_install import I as INST
 from pricing import render_prices
+from landing_render import home_block, home_footer_links, build_landings, LANDING_CSS
 from consent import CSS as CC_CSS, banner as cc_banner, link as cc_link, script as cc_script
 from urllib.parse import quote
 import qrcode, qrcode.image.svg
@@ -119,6 +120,7 @@ ARR = ic('arr')
 
 def build(l):
     T = S[l]
+    page_style = style + LANDING_CSS if l in ('uk', 'ru') else style
     root = '' if l == 'uk' else '../'
     imgdir = f'{root}img/' if l == 'uk' else f'{root}img/{l}/'
     def img(name, alt, lazy=True):
@@ -207,7 +209,7 @@ def build(l):
 <link rel="preload" href="/fonts/manrope-{'cyrillic' if l in ('uk', 'ru') else 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/manrope.css">
 <script type="application/ld+json">{ld}</script>
-{style}
+{page_style}
 <link rel="stylesheet" href="{asset('pricing.css')}">
 <script defer src="{asset('pricing.js')}"></script>
 </head>'''
@@ -281,7 +283,7 @@ def build(l):
   </section>
 
 {render_prices(l, cta, ic)}
-
+{home_block(l)}
   <section class="sec" id="start" aria-labelledby="h-s" style="padding-top:0">
     <div class="wrap">
       <span class="lbl">{T['s_lbl']}</span>
@@ -318,7 +320,7 @@ def build(l):
   <div class="wrap">
     <div class="cols">
       <div><a class="logo" href="#top" style="color:#fff;padding:0"><svg aria-hidden="true"><use href="#logo"/></svg><svg class="wm" viewBox="0 0 9136 1520" aria-hidden="true"><use href="#word-dark"/></svg></a><p style="color:#A9A49B;margin-top:8px">{T['foot_tag']}</p><nav class="foot-langs" aria-label="{esc(T['lang_aria'])}">{foot_langs}</nav></div>
-      <div><h4>{T['foot_eco']}</h4><a href="{MO}">{T['foot_mo']}</a><a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{mo}/academy">{T['foot_acad']}</a></div>
+      <div><h4>{T['foot_eco']}</h4><a href="{MO}">{T['foot_mo']}</a>{home_footer_links(l)}<a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{mo}/academy">{T['foot_acad']}</a></div>
       <div><h4>{T['foot_contacts']}</h4><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
     </div>
     <p class="low">© 2026 MECHORBIT OÜ · <a href="/impressum">{IMPRINT[l]}</a> · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{mo}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{mo}/public-offer" target="_blank" rel="noopener">{T['offer']}</a> · {cc_link(l)}</p>
@@ -418,4 +420,6 @@ def app_page():
 if __name__ == '__main__':
     for l in LANGS:
         print(build(l))
+    for out in build_landings(sys.modules[__name__]):
+        print(out)
     print(app_page())
