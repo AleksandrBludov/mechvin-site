@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mech.vin/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/"/>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://mech.vin/ru/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/"/>
@@ -124,5 +124,47 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/ua/privacy-policy"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/privacy-policy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mech.vin/en/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/pryiom-avto-po-foto/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/pryiom-avto-po-foto/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/priem-avto-po-foto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/pryiom-avto-po-foto/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/ru/priem-avto-po-foto/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/pryiom-avto-po-foto/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/priem-avto-po-foto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/pryiom-avto-po-foto/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/koshtorys-pohodzhennia/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/koshtorys-pohodzhennia/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/smeta-soglasovanie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/koshtorys-pohodzhennia/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/ru/smeta-soglasovanie/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/koshtorys-pohodzhennia/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/smeta-soglasovanie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/koshtorys-pohodzhennia/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/zarplata-pomichnyka-prybutok/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/zarplata-pomichnyka-prybutok/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/zarplata-pomoshchnika-pribyl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/zarplata-pomichnyka-prybutok/"/>
+  </url>
+  <url>
+    <loc>https://mech.vin/ru/zarplata-pomoshchnika-pribyl/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://mech.vin/zarplata-pomichnyka-prybutok/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://mech.vin/ru/zarplata-pomoshchnika-pribyl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mech.vin/zarplata-pomichnyka-prybutok/"/>
   </url>
 </urlset>
