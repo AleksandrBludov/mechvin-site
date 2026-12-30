@@ -1,6 +1,6 @@
 # mech.vin
 
-> mech.vin — мобільний додаток для СТО й автомеханіка (Android — Google Play; iPhone і компʼютер — у браузері, app.mech.vin) від MECH Orbit. Для власника СТО й механіка — зокрема механіка, який працює на себе з помічником: прийом авто по фото, огляд фото й голосом, кошторис з власного прайсу з посиланням для погодження клієнтом, запис по постах, прибуток з кожного авто й зарплата помічника.
+> mech.vin — мобільний застосунок для СТО (Android — Google Play; iPhone і компʼютер — у браузері, app.mech.vin) від MECH Orbit. Для власника СТО й механіка — зокрема механіка, який працює на себе з помічником: прийом авто по фото, огляд фото й голосом, кошторис з власного прайсу з посиланням для погодження клієнтом, запис по постах, прибуток з кожного авто й зарплата помічника.
 
 Розробник: MECH Orbit (MECHORBIT OÜ). Контакт: info@mechorbit.com. Мова сайту — українська; застосунок перекладено українською, російською, англійською, польською, німецькою, чеською, французькою й іспанською.
 
@@ -61,6 +61,6 @@
 
 ## In English
 
-mech.vin is a mobile app for independent mechanics and repair shops by MECH Orbit. On Android it is available on [Google Play](https://play.google.com/store/apps/details?id=vin.mech.app); on iPhone and computer it works in the [web browser](https://app.mech.vin/). It covers vehicle check-in by photo, inspections with voice notes, estimates, customer approvals, service history, bookings, profit per vehicle and payroll.
+mech.vin is a mobile app for repair shops by MECH Orbit. On Android it is available on [Google Play](https://play.google.com/store/apps/details?id=vin.mech.app); on iPhone and computer it works in the [web browser](https://app.mech.vin/). It covers vehicle check-in by photo, inspections with voice notes, estimates, customer approvals, service history, bookings, profit per vehicle and payroll.
 
 There are two plans, billed monthly: Start for the owner alone (€9.99) and Pro for the owner and employees (€17.99 for up to 3 people including the owner, +€8 for each next person). [All prices](https://mech.vin/en/#price). Euro prices are for Google Play.
