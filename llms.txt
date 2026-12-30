@@ -1,6 +1,6 @@
 # mech.vin
 
-> mech.vin — мобільний додаток для СТО й автомеханіка (Android — Google Play; iPhone і компʼютер — у браузері, app.mech.vin) від MECH Orbit. Для власника СТО й механіка — зокрема механіка, який працює на себе з помічником: прийом авто по фото, огляд фото й голосом, кошторис з власного прайсу з посиланням для погодження клієнтом, запис по постах, прибуток з кожного авто й зарплата помічника.
+> mech.vin — мобільний застосунок для СТО (Android — Google Play; iPhone і компʼютер — у браузері, app.mech.vin) від MECH Orbit. Для власника СТО й механіка — зокрема механіка, який працює на себе з помічником: прийом авто по фото, огляд фото й голосом, кошторис з власного прайсу з посиланням для погодження клієнтом, запис по постах, прибуток з кожного авто й зарплата помічника.
 
 Розробник: MECH Orbit (MECHORBIT OÜ). Контакт: info@mechorbit.com. Мова сайту — українська; застосунок перекладено українською, російською, англійською, польською, німецькою, чеською, французькою й іспанською.
 
@@ -23,7 +23,7 @@
 - Перший місяць безкоштовний, з усім, що є в Pro. Після цього без оплати дані зберігаються, а для приймання нових авто потрібна підписка.
 - Старт — €9,99 на місяць для власника, який працює сам: до 30 авто на місяць, запис, клієнти, кошториси, погодження ремонту й облік грошей.
 - Pro — для власника і співробітників. До 3 людей — €17,99 на місяць, кожна наступна людина +€8: 4 — €25,99, 5 — €33,99, 6 — €41,99, 7 — €49,99, 8 — €57,99, 9 — €65,99, 10 — €73,99, 11 — €81,99. Кількість авто необмежена, є огляд і кошторис голосом, VIN і пробіг із фото, історія авто та нагадування клієнтам.
-- Ціни в євро наведено для Google Play з ПДВ. В Україні оплата в гривнях за курсом НБУ. Остаточну суму видно до оплати.
+- Ціни в євро наведено для Google Play. В Україні оплата в гривнях за курсом НБУ. Остаточну суму видно до оплати.
 
 ## Мовні версії сайту
 
@@ -35,6 +35,15 @@
 - [Čeština](https://mech.vin/cs/)
 - [Français](https://mech.vin/fr/)
 - [Español](https://mech.vin/es/)
+
+## Тематичні сторінки
+
+- [Прийом авто по фото та огляд на СТО](https://mech.vin/pryiom-avto-po-foto/) — приймання авто по фото: номер розпізнається, клієнт і знижка підставляються, запис знаходиться за номером; огляд фото й голосом по вузлах.
+- [Кошторис на ремонт з фото та погодження клієнтом](https://mech.vin/koshtorys-pohodzhennia/) — кошторис з прайсу майстерні, посилання клієнту у Viber, Telegram чи WhatsApp, клієнт відмічає потрібне й погоджує; погодження зберігається з датою й часом.
+- [Зарплата помічника і прибуток з кожного авто](https://mech.vin/zarplata-pomichnyka-prybutok/) — ставка й відсоток помічника, виплати й баланс, прибуток з кожного авто й за місяць.
+- [Приём авто по фото и осмотр на СТО](https://mech.vin/ru/priem-avto-po-foto/) — русская версия страницы о приёмке авто по фото и осмотре.
+- [Смета на ремонт с фото и согласование клиентом](https://mech.vin/ru/smeta-soglasovanie/) — русская версия страницы о смете и согласовании по ссылке.
+- [Зарплата помощника и прибыль с каждого авто](https://mech.vin/ru/zarplata-pomoshchnika-pribyl/) — русская версия страницы о зарплате помощника и прибыли.
 
 ## Посилання
 
@@ -52,6 +61,6 @@
 
 ## In English
 
-mech.vin is a mobile app for independent mechanics and repair shops by MECH Orbit. On Android it is available on [Google Play](https://play.google.com/store/apps/details?id=vin.mech.app); on iPhone and computer it works in the [web browser](https://app.mech.vin/). It covers vehicle check-in by photo, inspections with voice notes, estimates, customer approvals, service history, bookings, profit per vehicle and payroll.
+mech.vin is a mobile app for repair shops by MECH Orbit. On Android it is available on [Google Play](https://play.google.com/store/apps/details?id=vin.mech.app); on iPhone and computer it works in the [web browser](https://app.mech.vin/). It covers vehicle check-in by photo, inspections with voice notes, estimates, customer approvals, service history, bookings, profit per vehicle and payroll.
 
-There are two plans, billed monthly: Start for the owner alone (€9.99) and Pro for the owner and employees (€17.99 for up to 3 people including the owner, +€8 for each next person). [All prices](https://mech.vin/en/#price). Euro prices are for Google Play and include VAT.
+There are two plans, billed monthly: Start for the owner alone (€9.99) and Pro for the owner and employees (€17.99 for up to 3 people including the owner, +€8 for each next person). [All prices](https://mech.vin/en/#price). Euro prices are for Google Play.
