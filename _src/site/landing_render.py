@@ -159,10 +159,10 @@ def render(page, l, B):
 <meta name="twitter:title" content="{esc(P['title'])}">
 <meta name="twitter:description" content="{esc(P['desc'])}">
 <meta name="twitter:image" content="{og}">
-<link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48 64x64">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="icon" href="/favicon.ico?v=5" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
 <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/manrope.css">
 <script type="application/ld+json">{ld}</script>
