@@ -1,5 +1,5 @@
 H1|Datenschutzerklärung von mech.vin
-P|Stand: 25. Dezember 2026.
+P|Stand: 31. Dezember 2026.
 P|mech.vin ist eine mobile App für Kfz-Mechaniker und Teil des Systems MECH Orbit. Sie wird auf zwei Arten genutzt: von Mechanikern einer Werkstatt, die mit CRMmech arbeitet (die Werkstatt legt den Mechaniker an, danach sieht er seine Fahrzeuge und seinen Verdienst), oder von einer Werkstatt, die sich in der App per E-Mail registriert — ein selbstständiger Mechaniker oder ein Inhaber mit Mechanikern.
 P|Diese Erklärung beschreibt, welche Daten wir erheben, wofür, an wen wir sie weitergeben und wie Sie sie löschen. Die App wird von MECH Orbit (MECHORBIT OÜ, Estland) entwickelt und betrieben.
 P|Verantwortlicher: MECHORBIT OÜ, Registernummer 17451190, Tuukri tn 19-202, 10120 Tallinn, Estland, info@mechorbit.com. Für die Daten der Kunden einer Werkstatt, die die Werkstatt selbst in die App einträgt (Abschnitt 1.4), ist die Werkstatt verantwortlich; wir verarbeiten diese Daten in ihrem Auftrag und nach ihren Weisungen.
@@ -40,6 +40,11 @@ LI|Ihre Fälle können Sie in der App ansehen und löschen: Profil → Meine Fä
 H5|1.9 Zahlungen
 LI|Abonnements in der App werden über Google Play oder den App Store bezahlt. Ihre Kartendaten verarbeitet der Store; über RevenueCat erhalten wir nur Tarif, Laufzeit, Store und Zahlungsstatus;
 LI|In der Web-Version der App (app.mech.vin) laufen Zahlungen über Stripe: Stripe verarbeitet Ihre Kartendaten, wir erhalten Zahlungsstatus und Betrag;
+H5|1.10 Chats mit Kunden und dem Team
+LI|Nachrichten, Fotos und Terminkarten, die Sie und der Kunde einander senden, Name und Telefonnummer des Kunden, das betreffende Fahrzeug, die Uhrzeit und die Markierung „gelesen“;
+LI|Nachrichten und Fotos des Teams: zu einem Fahrzeug, allgemein und direkt. Der Kunde sieht sie nicht;
+LI|Welche Mitarbeiter die Chats lesen, entscheidet der Inhaber der Werkstatt. Kundenchats sehen nur diejenigen, denen er sie freigegeben hat;
+LI|Eine Gerätekennung für Benachrichtigungen — nur wenn Sie Benachrichtigungen erlaubt haben. Wenn Sie sich in der App abmelden, löschen wir sie.
 H4|2. Kamera und Mikrofon
 LI|Die Kamera schaltet sich nur ein, wenn Sie ein Foto aufnehmen;
 LI|Das Mikrofon schaltet sich nur ein, während Sie eine Sprachnotiz aufnehmen;
@@ -64,6 +69,8 @@ P|Wenn Sie einen Kostenvoranschlag senden, erhält der Kunde einen kurzen Link z
 H4|6. An wen wir Daten weitergeben
 LI|Hosting: Hetzner Online GmbH (Deutschland) — die Server, auf denen die Daten der App gespeichert werden. Die Website mech.vin wird bei GitHub Pages (GitHub, Inc., USA) gehostet, das die IP-Adressen der Besucher verarbeitet, um die Seiten auszuliefern;
 LI|Google (Google Play) und Apple (App Store) — wenn Sie die App installieren, darin ein Abonnement bezahlen oder sich über ein Google- oder Apple-Konto anmelden; RevenueCat, Inc. (USA) — um zu wissen, ob ein Store-Abonnement bezahlt ist;
+LI|Google (Firebase Cloud Messaging) für Android und Apple (Apple Push Notification service) für das iPhone — um eine Benachrichtigung über eine neue Nachricht anzuzeigen: Gerätekennung, Name des Absenders, Bezeichnung des Fahrzeugs und Anfang der Nachricht;
+LI|TurboSMS (Ukraine) — Telefonnummer des Kunden und Text einer SMS mit dem Link zu Ihrer Antwort, wenn der Kunde nicht aus der App schreibt;
 LI|Stripe (Stripe Payments Europe, Ltd., Irland) — Zahlungen in der Web-Version der App;
 LI|Vercel Inc. (USA) — die Web-Version der App unter app.mech.vin, die Seite mit dem Kostenvoranschlag für den Kunden, Zahlungen und die gemeinsame Wissensdatenbank;
 LI|Google Ireland Ltd (Google Analytics für Firebase, Google Ads) — anonymisierte Nutzungsstatistik; mit Ihrer Einwilligung außerdem die Werbe-ID sowie Installations-, Registrierungs- und Zahlungsereignisse zur Werbemessung;
