@@ -62,11 +62,12 @@ LI|Um den Gewinn der Werkstatt und den Lohn der Mechaniker zu berechnen;
 LI|Um Preise und Verfügbarkeit von Teilen bei Ihren Lieferanten anzuzeigen;
 LI|Um Supportanfragen zu beantworten, Fehler zu finden und die App zu verbessern.
 LI|Damit Mechaniker die Erfahrung anderer Werkstätten sehen: welche Defekte sich bei gleichen Fahrzeugen bestätigt haben;
+LI|Um zu sehen, wie man uns findet: Bei der Registrierung einer Werkstatt speichern wir einmalig, über welche Werbung, Website, Suche oder welchen App-Store Sie gekommen sind (die Kennzeichnungen des Links, auch die von Google Play übergebenen). An Werbedienste geben wir diese Daten nicht weiter;
 LI|Um zu verstehen, welche Werbung neue Nutzer bringt, und die App zu verbessern — nur mit Ihrer Einwilligung (Abschnitt 12).
 P|Wir verkaufen Ihre Daten nicht. Kundendaten, Kennzeichen, Fotos und Sprachnachrichten werden niemals an Werbedienste übermittelt.
 H4|4. Rechtsgrundlagen der Verarbeitung
 LI|Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) — Ihr Konto, die Werkstatt, Fahrzeuge, Kostenvoranschläge, Termine, das Team und die Lohnberechnung;
-LI|Berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO) — Sicherheit, Support, Fehlersuche, Verbesserung der App und die anonymisierte gemeinsame Wissensdatenbank;
+LI|Berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO) — Sicherheit, Support, Fehlersuche, Erfassung, woher Werkstätten kommen, Verbesserung der App und die anonymisierte gemeinsame Wissensdatenbank;
 LI|Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) — Analyse und Werbemessung in der App sowie Cookies auf der Website (Abschnitt 12); die Einwilligung kann jederzeit widerrufen werden;
 LI|Rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c DSGVO) — Zahlungs- und Buchhaltungsunterlagen;
 LI|Die Daten der Kunden der Werkstatt werden nach Weisung der Werkstatt verarbeitet (Art. 28 DSGVO); für die Rechtsgrundlage ist die Werkstatt verantwortlich.

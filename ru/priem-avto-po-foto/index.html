@@ -603,5 +603,46 @@ html[lang="de"] h1 .u{white-space:nowrap}
   });
 })();
 </script>
+<script>
+(() => {
+  const K = 'mv-source', TAGS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'mo_ref', 'mo_land'], CLICKS = ['gclid', 'gbraid', 'wbraid', 'fbclid'];
+  const agreed = () => { try { return localStorage.getItem('mv-consent') === 'granted'; } catch (e) { return false; } };
+  const q = new URLSearchParams(location.search), here = location.hostname.replace(/^www\./, ''), now = {};
+  [...TAGS, ...CLICKS].forEach((k) => { const v = (q.get(k) || '').slice(0, 300); if (v) now[k] = v; });
+  let from = '';
+  try { from = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+  if (!now.utm_source) {
+    if (now.gclid || now.gbraid || now.wbraid) Object.assign(now, { utm_source: 'google', utm_medium: 'cpc' });
+    else if (now.fbclid) Object.assign(now, { utm_source: 'facebook', utm_medium: 'social' });
+    else if (from && from !== here && from !== 'app.mech.vin') Object.assign(now, { utm_source: from, utm_medium: 'referral', mo_ref: 'https://' + from + '/' });
+  }
+  const source = () => {
+    let s = now.utm_source ? { mo_land: here + location.pathname, ...now } : null;
+    if (agreed()) try {
+      if (s) sessionStorage.setItem(K, JSON.stringify(s)); else s = JSON.parse(sessionStorage.getItem(K));
+    } catch (e) {}
+    else if (s) CLICKS.forEach((k) => delete s[k]);
+    return s;
+  };
+  source();
+  const carry = (e) => {
+    const a = e.target.closest && e.target.closest('a[href]'), s = a && source();
+    if (!s) return;
+    try {
+      const to = new URL(a.href);
+      // «кампанія» й «оголошення» нашої кнопки — це мова й місце на сторінці: до чужого джерела їх не домішуємо
+      if (to.hostname === 'app.mech.vin') { TAGS.forEach((k) => to.searchParams.delete(k)); Object.entries(s).forEach(([k, v]) => to.searchParams.set(k, v)); }
+      else if (to.hostname === 'play.google.com') {
+        const tags = new URLSearchParams(to.searchParams.get('referrer') || '');
+        TAGS.forEach((k) => tags.delete(k));
+        Object.entries(s).forEach(([k, v]) => tags.set(k, v));
+        to.searchParams.set('referrer', tags.toString());
+      } else return;
+      a.href = to.href;
+    } catch (err) {}
+  };
+  ['click', 'auxclick', 'contextmenu'].forEach((t) => document.addEventListener(t, carry, true));
+})();
+</script>
 </body>
 </html>

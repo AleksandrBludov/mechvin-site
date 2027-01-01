@@ -398,6 +398,10 @@ def app_page():
   // із CRM, листа й кроку «Відкрийте застосунок» приходять ті, хто вже має акаунт: їм вхід, а не реєстрація
   var known = ['crm', 'mail', 'start'].indexOf(from) >= 0;
   var utm = 'utm_source=mech.vin&utm_medium=qr&utm_campaign=' + lang + '&utm_content=' + from;
+  // посилання на /app/ з реклами чи дописів несе свої мітки — вони важливіші за «QR mech.vin»
+  if (q.get('utm_source')) {{
+    utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter(function (k) {{ return q.get(k); }}).map(function (k) {{ return k + '=' + encodeURIComponent(q.get(k).slice(0, 200)); }}).join('&');
+  }}
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var play = {json.dumps(PLAY)} + '&referrer=' + encodeURIComponent(utm);
   var web = {json.dumps(APP)} + '?' + (known ? '' : 'start=signup&') + 'lang=' + lang + '&' + utm;
