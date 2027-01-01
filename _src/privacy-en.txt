@@ -62,11 +62,12 @@ LI|To calculate the workshop’s profit and mechanics’ pay;
 LI|To show parts prices and availability from your suppliers;
 LI|To answer support requests, fix bugs and improve the app.
 LI|To let mechanics see other workshops’ experience: which faults were confirmed on the same vehicles;
+LI|To see how people find us: when a workshop signs up, we record once which ad, website, search or app store you came from (the tags of the link, including those passed by Google Play). We do not share this with advertising services;
 LI|To understand which ads bring new users and to improve the app — only with your consent (section 12).
 P|We do not sell your data. Customer details, number plates, photos and voice notes are never shared with advertising services.
 H4|4. Legal Basis for Processing
 LI|Performance of a contract (Art. 6(1)(b) GDPR) — your account, the workshop, vehicles, estimates, bookings, the team and pay calculation;
-LI|Legitimate interests (Art. 6(1)(f) GDPR) — security, support, finding bugs, improving the app and the anonymised shared knowledge base;
+LI|Legitimate interests (Art. 6(1)(f) GDPR) — security, support, finding bugs, counting where workshops come from, improving the app and the anonymised shared knowledge base;
 LI|Consent (Art. 6(1)(a) GDPR) — analytics and ad measurement in the app and cookies on the website (section 12); you can withdraw consent at any time;
 LI|Legal obligation (Art. 6(1)(c) GDPR) — payment and accounting records;
 LI|The data of the workshop’s customers is processed on the workshop’s instructions (Art. 28 GDPR); the workshop is responsible for having a legal basis for it.
