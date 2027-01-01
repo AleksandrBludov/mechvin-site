@@ -1,8 +1,8 @@
 H1|mech.vin Privacy Policy
-P|Last updated: 31 December 2026.
+P|Last updated: 1 January 2027.
 P|mech.vin is a mobile app for auto mechanics and part of the MECH Orbit system. It is used in two ways: by a mechanic of a service station that works in CRMmech (the station adds the mechanic, who then sees their cars and earnings), or by a workshop that signs up in the app by email — a self-employed mechanic, or an owner with mechanics.
 P|This Policy explains what data we collect, why, who we share it with and how to delete it. The app is developed and operated by MECH Orbit (MECHORBIT OÜ, Estonia).
-P|Controller: MECHORBIT OÜ, registry code 17451190, Tuukri tn 19-202, 10120 Tallinn, Estonia, info@mechorbit.com. For the data of a workshop’s customers that the workshop enters in the app (section 1.4), the workshop is the controller; we process that data on its behalf and on its instructions.
+P|Controller: MECHORBIT OÜ, registry code 17451190, Tuukri tn 19-202, 10120 Tallinn, Estonia, info@mechorbit.com. For the data of a workshop’s customers that the workshop enters in the app or receives in chats (sections 1.4, 1.10 and 1.11), the workshop is the controller; we process that data on its behalf and on its instructions.
 H4|1. Data We Collect
 H5|1.1 Account and workshop
 LI|Email and password to sign in. If you sign in with Google or Apple — the email and name from that account; we never receive its password. Apple may share a hidden address instead of yours;
@@ -45,6 +45,12 @@ LI|Messages, photos and booking cards that you and the customer send each other,
 LI|Team messages and photos: about a vehicle, general and direct. The customer does not see them;
 LI|The workshop owner decides which employees can read the chats. Customer chats are visible only to those the owner has given access to;
 LI|A phone identifier for notifications — only if you have allowed notifications. When you sign out of the app, we delete it.
+H5|1.11 Messages from Facebook, Instagram, WhatsApp, Telegram and Viber
+LI|When the owner connects the workshop’s messenger, we receive the messages customers send to the workshop there: text, photos, time, the customer’s name or username in that messenger and, in WhatsApp, the phone number as well. For voice messages, videos and files we store only a mark, the caption and the file name;
+LI|Replies the workshop writes in the messenger itself also appear in the conversation;
+LI|We receive only what the owner has connected: a Facebook Page, an Instagram professional account, a WhatsApp Business number, a Viber bot and, in Telegram, the chats the owner has given access to. We do not receive conversations that took place before the connection;
+LI|These messages are needed only so that the workshop can read them and reply. We do not use them for advertising, do not sell them and do not train artificial intelligence on them;
+LI|The key a messenger gives us for the connection is stored encrypted. When the owner disconnects the channel, the key is deleted. Facebook and Instagram share one key: it is deleted once both are disconnected.
 H4|2. Camera and Microphone
 LI|The camera turns on only when you take a photo;
 LI|The microphone turns on only while you record a voice note;
@@ -71,6 +77,7 @@ LI|Hosting: Hetzner Online GmbH (Germany) — the servers where the app’s data
 LI|Google (Google Play) and Apple (App Store) — when you install the app, pay for a subscription in it or sign in with a Google or Apple account; RevenueCat, Inc. (USA) — to know whether a store subscription is paid;
 LI|Google (Firebase Cloud Messaging) for Android and Apple (Apple Push Notification service) for iPhone — to show a notification about a new message: the phone identifier, the sender’s name, the vehicle name and the beginning of the message;
 LI|TurboSMS (Ukraine) — the customer’s phone number and the text of an SMS with a link to your reply, if the customer is not writing from the app;
+LI|Messengers the workshop has connected: Meta Platforms Ireland Ltd (Messenger, Instagram, WhatsApp), Telegram, Viber — the workshop’s reply to the customer, text and photos, sent to the messenger the customer wrote from;
 LI|Stripe (Stripe Payments Europe, Ltd., Ireland) — payments in the web version of the app;
 LI|Vercel Inc. (USA) — the web version of the app at app.mech.vin, the estimate page for the customer, payments and the shared knowledge base;
 LI|Google Ireland Ltd (Google Analytics for Firebase, Google Ads) — anonymised usage statistics; with your consent, also the advertising ID and install, sign-up and payment events to measure ads;
@@ -87,6 +94,10 @@ P|Core data is stored on servers in EU countries, and data in transit is encrypt
 P|Data is kept for as long as the account exists. If a mechanic works for a service station through CRMmech, the station deactivates their account, and the job history for the vehicles stays with the station. After an account is deleted, its data is deleted or anonymised, except records we must keep by law — for example, payment and accounting documents, which Estonian law requires us to keep for 7 years.
 H4|9. Deleting Your Account
 P|A workshop that signed up in the app itself can delete its account in the app: Profile → Delete account. The account is switched off at once, and we automatically receive a request to delete its data. Within 30 days we delete the workshop, vehicles, estimates, customers and the CRMmech account; they cannot be restored. Records we must keep by law (section 8) are kept for the required period. A service station’s mechanic should contact their station. You can also email us at info@mechorbit.com. Cases from practice stay in the knowledge base after the account is deleted, without the workshop name or customer data; if you do not want that, delete them beforehand in “My cases” or email us.
+H5#delete-messages|Data from Facebook, Instagram, WhatsApp, Telegram and Viber
+LI|Workshop owner: to stop us receiving messages, disconnect the channel: “Settings → Customer channels” in CRMmech or “Chats → Where customers write from” in the app. To delete conversations we have already received, email info@mechorbit.com from the address the workshop is registered with;
+LI|Customer who wrote to a workshop: ask the workshop or email info@mechorbit.com. Tell us the workshop’s name, the messenger and your name, username or phone number there;
+LI|We delete the messages, photos and name within 30 days and confirm it by email.
 H4|10. Your Rights
 P|Under the GDPR you have the right to access your data, correct it, have it deleted, restrict its processing, receive it in a machine-readable format (portability) and object to processing based on legitimate interests. Email info@mechorbit.com — we will reply within one month.
 P|You can also lodge a complaint with the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon, www.aki.ee) or with the data protection authority of the EU country where you live or work. If you are outside the EU, contact the personal data protection authority in your country.

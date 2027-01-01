@@ -22,13 +22,14 @@ def build(lang, code, back):
     out, inlist, title = [], False, ''
     for tag, txt in rows:
         t = html.escape(txt)
+        tag, _, anchor = tag.partition('#')         # H5#delete-messages|… — на цей пункт дають посилання
         if tag == 'LI':
             if not inlist: out.append('<ul>'); inlist = True
             out.append(f'<li>{t}</li>'); continue
         if inlist: out.append('</ul>'); inlist = False
         if tag == 'H1': title = txt; out.append(f'<h1>{t}</h1>')
         elif tag == 'H4': out.append(f'<h2>{t}</h2>')
-        elif tag == 'H5': out.append(f'<h3>{t}</h3>')
+        elif tag == 'H5': out.append(f'<h3 id="{anchor}">{t}</h3>' if anchor else f'<h3>{t}</h3>')
         else: out.append(f'<p>{t}</p>')
     if inlist: out.append('</ul>')
     langs = ' '.join(f'<a href="/{l}/privacy-policy">{l.upper()}</a>' for l, _, _ in LANGS if l != lang)
