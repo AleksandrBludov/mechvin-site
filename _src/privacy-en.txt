@@ -97,6 +97,7 @@ P|A workshop that signed up in the app itself can delete its account in the app:
 H5#delete-messages|Data from Facebook, Instagram, WhatsApp, Telegram and Viber
 LI|Workshop owner: to stop us receiving messages, disconnect the channel: “Settings → Customer channels” in CRMmech or “Chats → Where customers write from” in the app. To delete conversations we have already received, email info@mechorbit.com from the address the workshop is registered with;
 LI|Customer who wrote to a workshop: ask the workshop or email info@mechorbit.com. Tell us the workshop’s name, the messenger and your name, username or phone number there;
+LI|A message the customer deletes in Instagram or WhatsApp itself is deleted on our side too: its text and photos are erased automatically;
 LI|We delete the messages, photos and name within 30 days and confirm it by email.
 H4|10. Your Rights
 P|Under the GDPR you have the right to access your data, correct it, have it deleted, restrict its processing, receive it in a machine-readable format (portability) and object to processing based on legitimate interests. Email info@mechorbit.com — we will reply within one month.

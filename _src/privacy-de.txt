@@ -97,6 +97,7 @@ P|Eine Werkstatt, die sich selbst in der App registriert hat, kann ihr Konto in 
 H5#delete-messages|Daten aus Facebook, Instagram, WhatsApp, Telegram und Viber
 LI|Inhaber der Werkstatt: Damit wir keine Nachrichten mehr erhalten, trennen Sie den Kanal: in CRMmech unter „Einstellungen → Kundenkanäle“, in der App unter „Chats → Woher Kunden schreiben“. Um bereits erhaltene Unterhaltungen löschen zu lassen, schreiben Sie an info@mechorbit.com von der E-Mail-Adresse, mit der die Werkstatt registriert ist;
 LI|Kunden, die einer Werkstatt geschrieben haben: Wenden Sie sich an die Werkstatt oder schreiben Sie an info@mechorbit.com. Nennen Sie den Namen der Werkstatt, den Messenger und Ihren Namen, Benutzernamen oder Ihre Telefonnummer dort;
+LI|Löscht der Kunde eine Nachricht direkt in Instagram oder WhatsApp, wird sie auch bei uns gelöscht: Text und Fotos werden automatisch entfernt;
 LI|Wir löschen Nachrichten, Fotos und Namen innerhalb von 30 Tagen und bestätigen das per E-Mail.
 H4|10. Ihre Rechte
 P|Nach der DSGVO haben Sie das Recht auf Auskunft über Ihre Daten, auf Berichtigung, Löschung, Einschränkung der Verarbeitung, auf Erhalt der Daten in einem maschinenlesbaren Format (Datenübertragbarkeit) und auf Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen. Schreiben Sie an info@mechorbit.com — wir antworten innerhalb eines Monats.
