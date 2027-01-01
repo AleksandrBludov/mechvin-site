@@ -48,7 +48,7 @@
 .plan li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.35; font-size: clamp(14px,5.4cqi,17px); font-weight: 600; }
 .plan li .ic { margin-top: .02em; height: 1.25em; width: 1.25em; }
 .pro li .ic { color: var(--y); }
-#price .plan-link { margin-top: auto; background: white; border: 1px solid #96938e; min-height: 52px; padding: 8px; text-align: center; white-space: normal; }
+#price .plan-link { margin-top: auto; background: white; color: var(--ink); border: 1px solid #96938e; min-height: 52px; padding: 8px; text-align: center; white-space: normal; }
 #price .plan-link .ic { transform: rotate(45deg); }
 #price .pro .plan-link { background: var(--y); border-color: var(--y); }
 #price .pro .plan-link:focus-visible { outline-color: white; }
