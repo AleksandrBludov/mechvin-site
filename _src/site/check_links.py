@@ -29,6 +29,10 @@ for l, p in LANGS.items():
     faq = next(x for x in ld['@graph'] if x.get('@type') == 'FAQPage')
     check(faq['mainEntity'] and re.search(r'<details name="faq">(?:(?!</details>).)*' + re.escape(GP), h, re.S), f'{p}: «На якому телефоні працює?» — посилання на новий застосунок')
     check('mech.vin.app' not in h, f'{p}: застосунок зветься просто mech.vin (26.12.2026)')
+# 01.01.2027: на Android посилання «Працюю сам» веде в Google Play, і правило для зелених кнопок робило текст білим на білому
+css = (ROOT / 'pricing.css').read_text(encoding='utf-8')
+rule = re.search(r'#price \.plan-link \{([^}]*)\}', css)
+check(rule and re.search(r'(?<![-\w])color:\s*var\(--ink\)', rule.group(1)), 'pricing.css: кнопки тарифів мають власний темний текст')
 app = (ROOT / 'app/index.html').read_text(encoding='utf-8')
 check(GP in app and 'app.mech.vin' in app and 'noindex' in app, 'app/: Google Play і вебверсія')
 check('com.expansecode' not in (ROOT / 'llms.txt').read_text(encoding='utf-8'), 'llms.txt: новий застосунок')

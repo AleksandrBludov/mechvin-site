@@ -319,9 +319,9 @@ def build(l):
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#top" style="color:#fff;padding:0"><svg aria-hidden="true"><use href="#logo"/></svg><svg class="wm" viewBox="0 0 9136 1520" aria-hidden="true"><use href="#word-dark"/></svg></a><p style="color:#A9A49B;margin-top:8px">{T['foot_tag']}</p><nav class="foot-langs" aria-label="{esc(T['lang_aria'])}">{foot_langs}</nav></div>
-      <div><h4>{T['foot_eco']}</h4><a href="{MO}">{T['foot_mo']}</a>{home_footer_links(l)}<a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{mo}/academy">{T['foot_acad']}</a></div>
-      <div><h4>{T['foot_contacts']}</h4><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
+      <div><a class="logo" href="#top" aria-label="{esc(T['home_aria'])}" style="color:#fff;padding:0"><svg aria-hidden="true"><use href="#logo"/></svg><svg class="wm" viewBox="0 0 9136 1520" aria-hidden="true"><use href="#word-dark"/></svg></a><p style="color:#A9A49B;margin-top:8px">{T['foot_tag']}</p><nav class="foot-langs" aria-label="{esc(T['lang_aria'])}">{foot_langs}</nav></div>
+      <div><h3>{T['foot_eco']}</h3><a href="{MO}">{T['foot_mo']}</a>{home_footer_links(l)}<a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{mo}/academy">{T['foot_acad']}</a></div>
+      <div><h3>{T['foot_contacts']}</h3><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
     </div>
     <p class="low">© 2026 MECHORBIT OÜ · <a href="/impressum">{IMPRINT[l]}</a> · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{mo}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{mo}/public-offer" target="_blank" rel="noopener">{T['offer']}</a> · {cc_link(l)}</p>
   </div>

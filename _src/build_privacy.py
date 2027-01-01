@@ -16,6 +16,12 @@ p,ul{margin:0 0 12px}
 ul{padding-left:22px}
 li{margin:4px 0}"""
 LANGS = [('ua', 'uk', '← На головну'), ('ru', 'ru', '← На главную'), ('en', 'en', '← Home'), ('de', 'de', '← Startseite')]
+DESC = {
+    'ua': 'Які дані збирає застосунок mech.vin, навіщо вони потрібні, кому передаються, скільки зберігаються і як їх видалити.',
+    'ru': 'Какие данные собирает приложение mech.vin, зачем они нужны, кому передаются, сколько хранятся и как их удалить.',
+    'en': 'What data the mech.vin app collects, why it is needed, who receives it, how long it is kept and how to delete it.',
+    'de': 'Welche Daten die App mech.vin erhebt, wozu sie dienen, wer sie erhält, wie lange sie gespeichert und wie sie gelöscht werden.',
+}
 def build(lang, code, back):
     home = '/' if lang == 'ua' else f'/{lang}/'
     rows = [l.split('|', 1) for l in open(f'{HERE}/privacy-{lang}.txt', encoding='utf-8').read().strip().split('\n')]
@@ -38,6 +44,7 @@ def build(lang, code, back):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(DESC[lang])}">
 <link rel="canonical" href="https://mech.vin/{lang}/privacy-policy">
 <link rel="alternate" hreflang="uk" href="https://mech.vin/ua/privacy-policy">
 <link rel="alternate" hreflang="ru" href="https://mech.vin/ru/privacy-policy">
