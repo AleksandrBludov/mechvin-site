@@ -35,7 +35,7 @@ APPSTORE = ''
 # Кнопки: Android — Google Play, iPhone і компʼютер — вебзастосунок
 APP = 'https://app.mech.vin/'
 MO_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'es': 'es'}
-BV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en'}
+BV_LOC = {'uk': 'ua', **{l: l for l in ('ru', 'en', 'pl', 'de', 'cs', 'fr', 'es')}}
 PRIV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'de': 'de'}
 # Реквізити компанії (Impressum) — одна сторінка /impressum, німецькою та англійською
 IMPRINT = {'uk': 'Реквізити', 'ru': 'Реквизиты', 'en': 'Legal notice', 'pl': 'Nota prawna', 'de': 'Impressum', 'cs': 'Právní informace', 'fr': 'Mentions légales', 'es': 'Aviso legal'}
