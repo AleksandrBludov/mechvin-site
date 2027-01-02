@@ -7,7 +7,7 @@ from landings import PAGES, SLUG, path, HOME, UI, C, LINK_TEXT
 RU_ALT = {
     'crop-intake': 'Приёмка: Volkswagen Passat, запись на 13:00 найдена по номеру, клиент со скидкой −10%',
     'crop-point': 'Передние колодки: фото, статус «Нужна замена», голосовое замечание 0:08',
-    'crop-client': 'Страница клиента: смета от мастерской на Volkswagen Golf, фото дефекта, замечание механика, работы с галочками и кнопка «Согласовать выбранное»',
+    'crop-client': 'Страница клиента: смета от мастерской на Volkswagen Passat, работы с галочками, фото дефекта и кнопка «Согласовать выбранное»',
     'crop-profit': 'Volkswagen Golf: будет прибыли — работы + наценка − механику; клиент согласовал смету',
 }
 
@@ -290,7 +290,7 @@ def render(page, l, B):
       <div><h3>{esc(U['foot_pages'])}</h3><a href="{U['home_href']}">{esc(HOME[l]['h2'])}</a>{foot_pages}</div>
       <div><h3>{T['foot_eco']}</h3><a href="{MO}">{T['foot_mo']}</a><a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{"ua" if l == "uk" else "ru"}/academy">{T['foot_acad']}</a></div>
     </div>
-    <p class="low">© 2026 MECHORBIT OÜ · <a href="/impressum">{B.IMPRINT[l]}</a> · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{"ua" if l == "uk" else "ru"}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{"ua" if l == "uk" else "ru"}/public-offer" target="_blank" rel="noopener">{T['offer']}</a> · {cc_link(l)}</p>
+    <p class="low">© 2027 MECHORBIT OÜ · <a href="/impressum">{B.IMPRINT[l]}</a> · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{"ua" if l == "uk" else "ru"}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{"ua" if l == "uk" else "ru"}/public-offer" target="_blank" rel="noopener">{T['offer']}</a> · {cc_link(l)}</p>
   </div>
 </footer>
 

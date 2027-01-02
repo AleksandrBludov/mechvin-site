@@ -1,142 +1,126 @@
-# Знімки застосунку mech.vin для сайту однією мовою: python3 shoot.py <lang> <out_dir>
-# Обрізка — за межами елементів інтерфейсу, тому однаково працює для всіх мов.
-import asyncio, sys, os
-from playwright.async_api import async_playwright
+"""Знімки застосунку mech.vin для сайту, 8 мов. Знімаємо збірку для телефона (така сама йде в Google Play і App Store), дані — демо.
+
+  у mechvin-web-v2: npm run build:native && npx vite preview --outDir dist-native --port 5182 &
+  python3 shoot.py [uk ru …]        → img/ (uk) і img/<мова>/
+
+MECHVIN_REPO — де лежить mechvin-web-v2 (дати демо, назва майстерні й приймання авто — з його tools/store-shots.py, як на картинках магазинів).
+FONT_CSS — файл зі шрифтом Manrope, якщо комп'ютер не дістає fonts.googleapis.com.
+Обрізка — за межами елементів інтерфейсу, тому однаково працює для всіх мов. «Прийняти авто» — завжди машина спереди, з номером.
+Потрібні playwright (chromium), opencv-python, Pillow.
+"""
+import importlib.util, io, os, sys
+from pathlib import Path
 from PIL import Image
+from playwright.sync_api import sync_playwright
 
-LANG, OUT = sys.argv[1], sys.argv[2]
-os.makedirs(OUT, exist_ok=True)
-RAW = f'/tmp/raw-{LANG}'; os.makedirs(RAW, exist_ok=True)
-URL = 'http://localhost:4320/'
-WS = {'uk': 'Майстерня Олега', 'ru': 'Мастерская Олега', 'en': "Oleg's Garage", 'pl': 'Warsztat Olega',
-      'de': 'Olegs Werkstatt', 'cs': 'Olegova dílna', 'fr': "Atelier d'Oleg", 'es': 'Taller de Oleg'}[LANG]
-HIDE = ".demo-bar,.toast,.client-demo{display:none!important}"
-DSF = 3
-PAD = 8
+SITE = Path(__file__).resolve().parents[2]
+REPO = Path(os.environ.get('MECHVIN_REPO', SITE.parent / 'mechvin-web-v2'))
+spec = importlib.util.spec_from_file_location('shots', REPO / 'tools/store-shots.py')
+shots = importlib.util.module_from_spec(spec); spec.loader.exec_module(shots)
+FONT = Path(os.environ['FONT_CSS']).read_text() if os.environ.get('FONT_CSS') else ''
+URL, go = shots.URL, shots.go
+DSF, W, H = 3, 390, 844
+# Ціни запчастин у валюті демо (₴, Kč, zł, €): колодки й диск — клієнту й закупка за штуку
+PARTS = {'uk': ((1650, 1200), (3200, 2500)), 'ru': ((1650, 1200), (3200, 2500)), 'cs': ((1240, 900), (2400, 1875)), 'pl': ((215, 155), (415, 325))}
+EURO = ((50, 36), (96, 75))
+# Застосунок на Android: є вхід через Google
+ANDROID = "window.androidBridge={postMessage(){}};window.Capacitor={PluginHeaders:[{name:'GoogleSignIn',methods:[{name:'signIn',rtype:'promise'}]}]};"
 
-async def main():
-    async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-        ctx = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=DSF)
-        await ctx.add_init_script(f"localStorage.setItem('mechvin-lang','{LANG}')")
-        pg = await ctx.new_page(); errs = []
-        pg.on('pageerror', lambda e: errs.append(str(e)))
 
-        async def hide():
-            await pg.add_style_tag(content=HIDE); await pg.wait_for_timeout(250)
+def save(png, out, name, box=None):
+    im = Image.open(io.BytesIO(png)).convert('RGB')
+    if box: im = im.crop(tuple(round(v * DSF) for v in box))
+    im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS).save(out / f'{name}.jpg', quality=84, optimize=True, progressive=True)
 
-        async def box(sel, nth=0):
-            r = await pg.locator(sel).nth(nth).bounding_box()
-            assert r, f'no element {sel}'
-            r['y'] += await pg.evaluate('scrollY')
-            return r
 
-        async def full(name, h=844):
-            await pg.set_viewport_size({'width': 390, 'height': h}); await hide(); await pg.wait_for_timeout(300)
-            await pg.screenshot(path=f'{RAW}/{name}.png')
-            im = Image.open(f'{RAW}/{name}.png').convert('RGB')
-            im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS).save(f'{OUT}/{name}.jpg', quality=84, optimize=True, progressive=True)
+def shoot(b, lang):
+    out = SITE / 'img' / ('' if lang == 'uk' else lang); out.mkdir(parents=True, exist_ok=True)
+    errs = []
 
-        async def crop(name, top_sel, bottom_sel, top_nth=0, bottom_nth=0, h=None, pad=PAD, pt=None, cta=False):
-            if h: await pg.set_viewport_size({'width': 390, 'height': h})
-            await hide()
-            await pg.evaluate("(CTA) => { const st=document.createElement('style'); st.id='nonav'; st.textContent='nav{display:none!important}'+(CTA?'':'.sticky-cta{display:none!important}')+''; document.head.appendChild(st); }", cta)
-            t = await box(top_sel, top_nth); bt = await box(bottom_sel, bottom_nth)
-            y0 = max(0, t['y'] - (pad if pt is None else pt)); y1 = bt['y'] + bt['height'] + pad
-            await pg.evaluate('scrollTo(0,0)'); await pg.wait_for_timeout(250)
-            await pg.screenshot(path=f'{RAW}/{name}.png', full_page=True)
-            im = Image.open(f'{RAW}/{name}.png').convert('RGB')
-            sy = lambda v: round(v * DSF)
-            c = im.crop((0, sy(y0), im.width, min(im.height, sy(y1))))
-            c.resize((720, round(c.height * 720 / c.width)), Image.LANCZOS).save(f'{OUT}/{name}.jpg', quality=84, optimize=True, progressive=True)
-            await pg.evaluate("document.getElementById('nonav')?.remove()")
-            await pg.set_viewport_size({'width': 390, 'height': 844})
+    def page(init=''):
+        c = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=DSF, locale=shots.LANGS[lang][2], timezone_id='Europe/Kyiv', has_touch=True, is_mobile=True, permissions=['microphone'])
+        if init: c.add_init_script(init)
+        pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.clock.install(time=shots.WHEN)
+        host = URL.split('//')[1]
+        pg.route('**/*', lambda r: r.continue_() if host in r.request.url else r.abort())
+        pg.goto(URL + '/'); pg.wait_for_selector('.demo-link, .demo-btn', timeout=20000)
+        pg.add_style_tag(content=shots.CSS + FONT)
+        if pg.locator('.sheet .btn.o').count(): pg.locator('.sheet .btn.o').first.click()      # згода на статистику
+        pg.wait_for_timeout(600); pg.evaluate('document.fonts.ready')
+        return pg
 
-        async def fresh_demo():
-            await pg.goto(URL); await pg.wait_for_timeout(500)
-            await pg.evaluate(f"localStorage.clear(); localStorage.setItem('mechvin-lang','{LANG}')")
-            await pg.reload(); await pg.wait_for_timeout(800)
-            await pg.click('button.demo-btn'); await pg.wait_for_timeout(1000)
-            name = WS.replace("'", "\\'")
-            await pg.evaluate(f"(() => {{ const k='mechvin-v2-state'; const s=JSON.parse(localStorage.getItem(k)); s.solo.ws.name='{name}'; localStorage.setItem(k, JSON.stringify(s)); }})()")
-            await pg.reload(); await pg.wait_for_timeout(1000)
+    def phone(pg, name):
+        pg.evaluate('scrollTo(0, 0)'); pg.wait_for_timeout(350); save(pg.screenshot(), out, name)
 
-        # 1. Вхід і реєстрація
-        await pg.goto(URL); await pg.wait_for_timeout(900)
-        await full('phone-login')
-        await pg.click('p.signup-link button.link'); await pg.wait_for_timeout(500)
-        await pg.fill('input[type=email]', 'oleg.master@example.com'); await pg.fill('input[type=password]', 'demo-pass-123')
-        await pg.click('main button.btn.y'); await pg.wait_for_timeout(800)
-        await pg.locator('form.login-form input.in').first.focus(); await pg.wait_for_timeout(200)
-        await crop('crop-signup', 'form.login-form .back-link', 'form.login-form button.btn.y')
-        await pg.evaluate("document.activeElement && document.activeElement.blur()"); await pg.wait_for_timeout(200)
-        await full('phone-signup')
+    def crop(pg, name, top, bottom, pad=8, pt=None, h=2400, keep=()):
+        """Від верху top до низу bottom. Вікно високе: усе видно без прокрутки, смуга внизу нічого не закриває."""
+        pg.set_viewport_size({'width': W, 'height': h})
+        hide = [q for q in ('nav.nav', '.sticky-cta') if q not in keep]
+        pg.evaluate("(q) => { const s = document.createElement('style'); s.id = 'hide'; s.textContent = q.map((x) => x + '{display:none!important}').join(''); document.head.append(s); scrollTo(0, 0); }", hide)
+        pg.wait_for_timeout(450)
+        find = lambda q: (q if not isinstance(q, str) else pg.locator(q).first)
+        t, z = find(top).bounding_box(), find(bottom).bounding_box()
+        save(pg.screenshot(), out, name, (0, max(0, t['y'] - (pad if pt is None else pt)), W, min(h, z['y'] + z['height'] + pad)))
+        pg.evaluate("document.getElementById('hide').remove()"); pg.set_viewport_size({'width': W, 'height': H}); pg.wait_for_timeout(200)
 
-        # 2. Демо: головна, приймання авто
-        await fresh_demo()
-        await crop('crop-team', 'section.now', 'section.now')
-        await pg.click('.add-car'); await pg.wait_for_timeout(700)
-        # Приймання авто: фото завжди спереду, з номером у кадрі, не збоку (рішення Олександра 26.12.2026)
-        await pg.set_input_files('label.shot input', '/home/claude/repo-v2/tools/assets/passat.jpg'); await pg.wait_for_selector('.plate-chip'); await pg.wait_for_timeout(900)
-        await full('phone-photo')
-        await crop('crop-intake', 'p.car-line', '.client-card')
-        await pg.click('header.bar button.icon-btn'); await pg.wait_for_timeout(700)
+    # 1. Вхід і реєстрація
+    pg = page(ANDROID)
+    phone(pg, 'phone-login')
+    pg.locator('.mail-btn').click(); pg.wait_for_timeout(400)
+    pg.locator('p.signup-link button.link').click(); pg.wait_for_timeout(400)
+    pg.fill('input[type=email]', 'oleg.master@example.com'); pg.fill('input[type=password]', 'demo-pass-123')
+    pg.locator('main form button[type=submit]').click(); pg.wait_for_timeout(900)
+    pg.evaluate('document.activeElement && document.activeElement.blur()')
+    phone(pg, 'phone-signup'); pg.context.close()
 
-        # 3. Огляд
-        await pg.click('section.now button.btn.y'); await pg.wait_for_timeout(1000)
-        await full('phone-point')
-        await crop('crop-point', 'main .gal', 'main .voice')
+    # 2. Один Passat від фото до прибутку: приймання → огляд фото й голосом → кошторис → сторінка клієнта
+    pg = page()
+    pg.locator('.demo-link, .demo-btn').first.click(); pg.wait_for_selector('nav.nav', timeout=15000)
+    shots.workshop(pg, lang)
+    shots.accept(pg); phone(pg, 'phone-photo')
+    crop(pg, 'crop-intake', 'p.car-line', '.client-card')
+    pg.locator('.pill').nth(1).click(); pg.locator('.sticky-cta button.btn.o').click(); pg.wait_for_timeout(900)
+    pg.locator('.pt-name').first.click(); pg.wait_for_timeout(500)
+    pg.locator('.chip.state').first.click(); pg.wait_for_timeout(300); pg.locator('.opt.a').first.click(); pg.wait_for_timeout(300)
+    pg.locator('.two label.btn.o input').set_input_files(str(REPO / 'src/assets/brake-demo.jpg')); pg.clock.run_for(1500); pg.wait_for_timeout(500)
+    pg.locator('header.bar button.icon-btn').first.click(); pg.wait_for_timeout(500)
+    pg.locator('.warn').nth(1).click(); pg.wait_for_timeout(300)                                       # передні диски — «Рекомендовано»
+    pg.locator('.sticky-cta button.btn.y').first.click(); pg.wait_for_timeout(900)
+    for price, cost in PARTS.get(lang, EURO):
+        pg.locator('.price-btn.need').first.click(); pg.wait_for_timeout(350)
+        f = pg.locator('.sheet input'); f.nth(2).fill(str(price)); f.nth(3).fill(str(cost))
+        pg.locator('.sheet button.btn.y').first.click(); pg.wait_for_timeout(350)
+    crop(pg, 'crop-estimate', 'main h2.h', pg.locator('main .list .est-line').nth(2))
+    pg.locator('.sticky-cta button.btn.y').first.click(); pg.wait_for_timeout(700)
+    crop(pg, 'crop-send', 'main .send-sum', 'main .toggle-row')
+    pg.locator('.sticky-cta button.btn.y').first.click(); pg.wait_for_timeout(700)
+    pg.locator('.sticky-cta button.btn.y').first.click(); pg.wait_for_timeout(900)
+    pg.wait_for_selector('.client main .list')
+    lst, cta = pg.locator('.client main .list').bounding_box(), pg.locator('.client .sticky-cta').bounding_box()
+    tall = round(lst['y'] + lst['height'] + cta['height'] + 46)
+    crop(pg, 'crop-client', '.client header.client-h', '.client .sticky-cta', h=tall, keep=('.sticky-cta',), pad=0)
+    crop(pg, 'crop-agree', '.client main .list', '.client .sticky-cta', h=tall, keep=('.sticky-cta',), pad=0, pt=12)
 
-        # 4. Кошторис
-        await pg.click('.sticky-cta button.btn.y'); await pg.wait_for_timeout(1000)
-        parts = [(1650, 1200), (3200, 2500)]; pi = 0
-        for _ in range(6):
-            need = pg.locator('.price-btn.need')
-            if not await need.count(): break
-            await need.first.click(); await pg.wait_for_timeout(350)
-            ins = pg.locator('.sheet input'); pr, co = parts[min(pi, 1)]; pi += 1
-            await ins.nth(2).fill(str(pr)); await ins.nth(3).fill(str(co))
-            await pg.locator('.sheet button.btn.y').first.click(); await pg.wait_for_timeout(350)
-        await crop('crop-estimate', 'main h2.h', 'main .list .est-line', 0, 2)
+    # 3. Решта екранів демо: наряд із прибутком, огляд із голосом, запис, звіт, зарплата, прайс, чати
+    go(pg, '/job/1042'); crop(pg, 'crop-profit', 'main .car-h', 'main .est-tile', pt=2)
+    go(pg, '/job/1042/point/brakes-front.pads'); phone(pg, 'phone-point')
+    crop(pg, 'crop-point', 'main .gal', 'main .voice')
+    go(pg, '/schedule'); phone(pg, 'phone-sched')
+    crop(pg, 'crop-sched', 'main .sch-day', 'main .sch', pad=4, h=1300)
+    go(pg, '/reports')
+    crop(pg, 'crop-money', 'main .rep-head', pg.locator('main .rep-table.cars .rt-row').nth(3), pad=0, pt=4)
+    go(pg, '/money/salary'); pg.locator('.sal-fold').first.click(); pg.wait_for_timeout(500)
+    crop(pg, 'crop-salary', 'main .sal-h', 'main .sal-card')
+    go(pg, '/prices'); phone(pg, 'phone-prices')
+    for name, path, h in (('crop-chat', '/chats/client/3', 690), ('crop-team-chat', '/chats/team/car/1042', 560)):
+        pg.set_viewport_size({'width': W, 'height': h}); go(pg, path); pg.wait_for_timeout(700); save(pg.screenshot(), out, name)
+    pg.context.close()
+    print(lang, 'ok', errs[:3])
 
-        # 5. Надіслати клієнту
-        await pg.click('.sticky-cta button.btn.y'); await pg.wait_for_timeout(1000)
-        await crop('crop-send', 'main .send-sum', 'main .toggle-row')
-        await pg.click('.sticky-cta button.btn.y'); await pg.wait_for_timeout(1000)
 
-        # 6. Сторінка клієнта
-        await pg.click('.sticky-cta button.btn.y'); await pg.wait_for_timeout(1100)
-        await hide()
-        lst = await box('.client main .list')
-        cta = await box('.client .sticky-cta')
-        vh = round(lst['y'] + lst['height'] + cta['height'] + 14)
-        await pg.set_viewport_size({'width': 390, 'height': vh}); await pg.wait_for_timeout(400)
-        await crop('crop-client', '.client header.client-h', '.client .sticky-cta', h=vh, cta=True)
-        await crop('crop-agree', '.client main .card', '.client .sticky-cta', h=vh, cta=True)
-        await pg.set_viewport_size({'width': 390, 'height': 844})
-
-        # 7. Погодив → наряд з прибутком
-        await pg.click('.client .sticky-cta button.btn.y'); await pg.wait_for_timeout(1300)
-        await crop('crop-profit', 'main .car-h', 'main .est-tile', pt=2)
-
-        # 8. Вкладки: Запис, Гроші, Прайс
-        await fresh_demo()
-        await pg.click('nav a >> nth=1'); await pg.wait_for_timeout(900)
-        await full('phone-sched')
-        await crop('crop-sched', 'main .sch-day', 'main .sch', pad=4)
-        await pg.click('nav a >> nth=2'); await pg.wait_for_timeout(900)
-        await crop('crop-money', 'main h1.t', 'main .car-money', 0, 1)
-        await crop('crop-salary', 'xpath=(//main//div[contains(concat(" ",normalize-space(@class)," ")," sal-card ")])[1]/preceding-sibling::h2[1]', 'main .sal-card')
-        await pg.click('nav a >> nth=3'); await pg.wait_for_timeout(900)
-        await full('phone-prices')
-
-        # 9. Клієнти і знижки: картка клієнта зі знижкою й історією
-        await pg.click('nav a >> nth=4'); await pg.wait_for_timeout(900)
-        await pg.locator('main .row').nth(1).click(); await pg.wait_for_timeout(900)
-        await pg.locator('main .list button.row').nth(1).click(); await pg.wait_for_timeout(900)
-        await crop('crop-clients', '.sheet .sheet-h', '.sheet button.link-btn', h=1000, pt=0)
-
-        print(LANG, 'errors:', errs[:3])
-        await b.close()
-
-asyncio.run(main())
+if __name__ == '__main__':
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'])
+        for lang in [a for a in sys.argv[1:] if a in shots.LANGS] or list(shots.LANGS): shoot(b, lang)
+        b.close()

@@ -1,5 +1,5 @@
 H1|Datenschutzerklärung von mech.vin
-P|Stand: 1. Januar 2027.
+P|Stand: 2. Januar 2027.
 P|mech.vin ist eine mobile App für Kfz-Mechaniker und Teil des Systems MECH Orbit. Sie wird auf zwei Arten genutzt: von Mechanikern einer Werkstatt, die mit CRMmech arbeitet (die Werkstatt legt den Mechaniker an, danach sieht er seine Fahrzeuge und seinen Verdienst), oder von einer Werkstatt, die sich in der App per E-Mail registriert — ein selbstständiger Mechaniker oder ein Inhaber mit Mechanikern.
 P|Diese Erklärung beschreibt, welche Daten wir erheben, wofür, an wen wir sie weitergeben und wie Sie sie löschen. Die App wird von MECH Orbit (MECHORBIT OÜ, Estland) entwickelt und betrieben.
 P|Verantwortlicher: MECHORBIT OÜ, Registernummer 17451190, Tuukri tn 19-202, 10120 Tallinn, Estland, info@mechorbit.com. Für die Daten der Kunden einer Werkstatt, die die Werkstatt selbst in die App einträgt oder in Chats erhält (Abschnitte 1.4, 1.10 und 1.11), ist die Werkstatt verantwortlich; wir verarbeiten diese Daten in ihrem Auftrag und nach ihren Weisungen.
@@ -44,6 +44,7 @@ H5|1.10 Chats mit Kunden und dem Team
 LI|Nachrichten, Fotos und Terminkarten, die Sie und der Kunde einander senden, Name und Telefonnummer des Kunden, das betreffende Fahrzeug, die Uhrzeit und die Markierung „gelesen“;
 LI|Nachrichten und Fotos des Teams: zu einem Fahrzeug, allgemein und direkt. Der Kunde sieht sie nicht;
 LI|Welche Mitarbeiter die Chats lesen, entscheidet der Inhaber der Werkstatt. Kundenchats sehen nur diejenigen, denen er sie freigegeben hat;
+LI|Wenn Sie eine Nachricht melden, erhält der Support von MECH Orbit den Grund, Ihre Beschreibung und die letzten Nachrichten dieses Chats, um die Meldung zu prüfen. Wenn Sie einen Kunden blockieren, wird ein Vermerk darüber gespeichert;
 LI|Eine Gerätekennung für Benachrichtigungen — nur wenn Sie Benachrichtigungen erlaubt haben. Wenn Sie sich in der App abmelden, löschen wir sie.
 H5|1.11 Nachrichten aus Facebook, Instagram, WhatsApp, Telegram und Viber
 LI|Verbindet der Inhaber den Messenger seiner Werkstatt, erhalten wir die Nachrichten, die Kunden der Werkstatt dort schreiben: Text, Fotos, Uhrzeit, Name oder Benutzername des Kunden in diesem Messenger und bei WhatsApp auch die Telefonnummer. Von Sprachnachrichten, Videos und Dateien speichern wir nur einen Vermerk, den Begleittext und den Dateinamen;

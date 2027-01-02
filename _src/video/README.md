@@ -1,8 +1,10 @@
 # Ролик у першому екрані mech.vin (один Passat від фото до прибутку)
 
-1. Зібрати застосунок (mechvin-web-v2: npm run build) і віддати dist на localhost:4320.
-2. python3 plate.py — фото Passat спереду з номером AX 7781 KB (work/passat-front.jpg, work/passat-portrait.jpg).
-3. python3 rec3.py <мова> — запис екрана з демо (work/screen2-<мова>.mp4 + мітки).
-4. python3 compose3.py <мова> — ролик 720×1558 (out/screen-steps-<мова>.mp4) → video/demo-<мова>.mp4 на сайті.
+Справжній застосунок у демо-режимі: прийняли авто за фото → огляд колодок (фото й голос) → кошторис → клієнт погодив → прибуток.
 
-Шляхи в скриптах — з робочого середовища (/home/claude/video); фото дефекту — brake-demo з dist/assets застосунку.
+1. У mechvin-web-v2: `npm run build:native && npx vite preview --outDir dist-native --port 5182` — збірка для телефона, та сама, що в магазинах.
+2. `python3 rec.py <мова>` — запис екрана (work/screen-<мова>.mp4 і мітки часу).
+3. `python3 compose.py <мова>` — ролик 720×1558 → `video/demo-<мова>.mp4` і постер `demo-poster.jpg`.
+
+Мови: uk ru en pl de cs fr es. `camera.jpg` — кадр камери (авто спереду, номер AX 7781 KB, кнопка затвора).
+`plate.py` — як номер AX 7781 KB ставили на фото з Unsplash; фото авто для приймання й фото дефекту беруться з mechvin-web-v2.
