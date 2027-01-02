@@ -10,7 +10,7 @@ from strings_b import S as SB
 S = {**SA, **SB}
 from strings_price import P as PRICE, PRO, START
 from pricing_labels import LABELS as PLAN
-from strings_install import I as INST
+from strings_install import I as INST, IOS
 from pricing import render_prices
 from landing_render import home_block, home_footer_links, build_landings, LANDING_CSS
 from consent import CSS as CC_CSS, banner as cc_banner, link as cc_link, script as cc_script
@@ -30,17 +30,18 @@ PATH = {l: '/' if l == 'uk' else f'/{l}/' for l in LANGS}
 # Новий застосунок mech.vin (vin.mech.app) у Google Play (MECHORBIT OÜ, опубліковано 22.12.2026). На старий com.expansecode.mechvin не ведемо
 PLAY = 'https://play.google.com/store/apps/details?id=vin.mech.app'
 # App Store: порожньо, доки Apple не опублікує застосунок (версію 2.0 на 22.12.2026 відхилено). Після публікації:
-# 'https://apps.apple.com/app/id6847009207' — сторінка /app/ і кнопки на iPhone підуть у App Store; тексти «iPhone — у браузері» оновити окремо
-APPSTORE = ''
-# Кнопки: Android — Google Play, iPhone і компʼютер — вебзастосунок
+# 'https://apps.apple.com/app/id6847009207' — сторінка /app/, кнопки й тексти про iPhone підуть в App Store самі (strings_install.py, IOS).
+# Подивитися наперед: APPSTORE=https://apps.apple.com/app/id6847009207 python3 -B _src/site/build.py
+APPSTORE = os.environ.get('APPSTORE', '')
+# Кнопки: Android — Google Play, iPhone — App Store (до публікації — вебзастосунок), компʼютер — вебзастосунок
 APP = 'https://app.mech.vin/'
 MO_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'es': 'es'}
 BV_LOC = {'uk': 'ua', **{l: l for l in ('ru', 'en', 'pl', 'de', 'cs', 'fr', 'es')}}
 PRIV_LOC = {'uk': 'ua', 'ru': 'ru', 'en': 'en', 'de': 'de'}
 # Реквізити компанії (Impressum) — одна сторінка /impressum, німецькою та англійською
 IMPRINT = {'uk': 'Реквізити', 'ru': 'Реквизиты', 'en': 'Legal notice', 'pl': 'Nota prawna', 'de': 'Impressum', 'cs': 'Právní informace', 'fr': 'Mentions légales', 'es': 'Aviso legal'}
-SHOTS = ['crop-agree', 'crop-client', 'crop-estimate', 'crop-intake', 'crop-money', 'crop-point', 'crop-profit', 'crop-salary',
-         'crop-sched', 'crop-send', 'crop-signup', 'crop-team', 'phone-login', 'phone-point', 'phone-prices', 'phone-sched']
+# Рядки «Що зникне з вашого дня»: знімок для кожного, у порядку текстів why
+WHY = ['crop-agree', 'crop-send', 'crop-chat', 'crop-estimate', 'crop-sched', 'crop-team-chat', 'crop-money', 'crop-salary']
 
 style = re.search(r'<style>.*?</style>', BASE, re.S).group(0)
 style = style.replace('</style>', '''
@@ -68,6 +69,10 @@ html[lang="de"] h1 .u{white-space:nowrap}
 .hero a.btn.web{background:#fff;border:1px solid var(--line)}
 .ios .hero a.btn.gp{display:none}
 .ios .hero a.btn.web{background:var(--y);border-color:var(--y)}
+.ios .hero a.btn.gp,.android .hero a.btn.as{display:none}
+.hero a.btn.as{background:#141414;color:#fff}
+.ios .hero a.btn.as{background:var(--y);color:#141414}
+.ios .hero a.btn.as~a.btn.web{background:#fff;border-color:var(--line)}
 /* QR на компʼютері */
 .qr{display:none}
 @media(min-width:961px) and (hover:hover){.qr{display:flex;align-items:center;gap:14px;margin-top:4px}.qr img{width:96px;height:96px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}.qr span{font-size:14px;font-weight:600;color:var(--mut);max-width:15em}}
@@ -118,8 +123,17 @@ def esc(s): return H.escape(s, quote=True)
 def ic(k): return f'<svg class="ic"><use href="#{k}"/></svg>'
 ARR = ic('arr')
 
+def glue_fr(page):
+    """Французька ставить пробіл перед «? ! : ; »» і після ««». Робимо його нерозривним: інакше знак лишається сам на новому рядку."""
+    parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', page, flags=re.S)
+    return ''.join(p if p.startswith('<') else re.sub(r' (?=[?!:;»])', '\u00a0', p).replace('« ', '«\u00a0') for p in parts)
+
+
 def build(l):
     T = S[l]
+    if APPSTORE:                                       # застосунок для iPhone опубліковано: кажемо про App Store, а не про браузер
+        X = IOS[l]
+        T = {**T, 'small': X['small'], 'small2': X['small'], 'start': [(T['start'][0][0], X['start'], T['start'][0][2]), *T['start'][1:]], 'faq': [*T['faq'][:-1], (T['faq'][-1][0], X['phone'])]}
     page_style = style + LANDING_CSS if l in ('uk', 'ru') else style
     root = '' if l == 'uk' else '../'
     imgdir = f'{root}img/' if l == 'uk' else f'{root}img/{l}/'
@@ -131,7 +145,7 @@ def build(l):
     CRM = 'https://app.crmmech.com'
     PRIV = f'/{PRIV_LOC.get(l, "en")}/privacy-policy'
     url = 'https://mech.vin' + PATH[l]
-    IN = INST[l]
+    IN = INST[l] | ({'qr': IOS[l]['qr']} if APPSTORE else {})
     def play(place):
         # ?start=signup — одразу реєстрація, ?lang — мова цієї сторінки (застосунок, PR #11 у mechvin-web-v2)
         return f'{APP}?start=signup&lang={l}&utm_source=mech.vin&utm_medium=site&utm_campaign={l}&utm_content={place}'
@@ -142,7 +156,7 @@ def build(l):
         # Без start=signup застосунок відкриває «Вхід»: той самий акаунт, що в CRMmech (пошта й пароль)
         return f'{APP}?lang={l}&utm_source=mech.vin&utm_medium=site&utm_campaign={l}&utm_content={place}'
     cta = lambda cls='btn', place='cta', text=None: f'<a class="{cls}" href="{play(place)}" target="_blank" rel="noopener" data-cta="{place}" data-gp="{esc(gp(place))}">{text or T["cta"]} {ARR}</a>'
-    fill = lambda s: s.replace('{MO}', MO).replace('{CRM}', CRM).replace('{BV}', BV).replace('{PLAY}', play('faq')).replace('{GP}', esc(gp('faq')))
+    fill = lambda s: s.replace('{MO}', MO).replace('{CRM}', CRM).replace('{BV}', BV).replace('{PLAY}', play('faq')).replace('{GP}', esc(gp('faq'))).replace('{AS}', APPSTORE)
 
     alts = '\n'.join(f'<link rel="alternate" hreflang="{S[x]["html_lang"]}" href="https://mech.vin{PATH[x]}">' for x in LANGS)
     alts += '\n<link rel="alternate" hreflang="x-default" href="https://mech.vin/en/">'
@@ -161,12 +175,12 @@ def build(l):
     graph = [org,
       {"@type": "WebSite", "@id": "https://mech.vin/#website", "url": "https://mech.vin/", "name": "mech.vin", "inLanguage": [S[x]['html_lang'] for x in LANGS], "publisher": {"@id": "https://mechorbit.com/#organization"}},
       {"@type": "MobileApplication", "@id": "https://mech.vin/#app", "name": "mech.vin", "alternateName": "MechVin", "url": url,
-       "description": T['ld_desc'], "operatingSystem": "Android", "applicationCategory": "BusinessApplication", "applicationSubCategory": T['ld_sub'],
+       "description": T['ld_desc'], "operatingSystem": "Android, iOS" if APPSTORE else "Android", "applicationCategory": "BusinessApplication", "applicationSubCategory": T['ld_sub'],
        "offers": [{"@type": "Offer", "name": f"{PLAN[l]['title']} {PLAN[l]['accent']}", "price": "0", "priceCurrency": "EUR", "url": url + "#price"}] + [
                   {"@type": "Offer", "name": name, "description": about, "price": f"{sum_ / 100:.2f}", "priceCurrency": "EUR", "url": url + "#price",
                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": f"{sum_ / 100:.2f}", "priceCurrency": "EUR", "unitCode": "MON"}}
                   for name, about, sum_ in (('Старт' if l in ('uk', 'ru') else 'Start', PLAN[l]['soloOnly'], START), ('Pro', f"{PLAN[l]['crew']}, {PLAN[l]['upTo'][0].lower() + PLAN[l]['upTo'][1:]}", PRO))],
-       "installUrl": PLAY, "downloadUrl": PLAY, "sameAs": [PLAY], "inLanguage": [S[x]['html_lang'] for x in LANGS], "featureList": T['ld_feat'],
+       "installUrl": PLAY, "downloadUrl": PLAY, "sameAs": [PLAY, *([APPSTORE] if APPSTORE else [])], "inLanguage": [S[x]['html_lang'] for x in LANGS], "featureList": T['ld_feat'],
        "screenshot": [f'https://mech.vin/{imgdir.replace("../", "")}{n}.jpg' for n in ('phone-point', 'phone-sched', 'phone-prices')],
        "publisher": {"@id": "https://mechorbit.com/#organization"},
        "isPartOf": {"@type": "SoftwareApplication", "name": "MECH Orbit", "url": MO, "applicationCategory": "BusinessApplication"}},
@@ -217,7 +231,7 @@ def build(l):
     langmenu = ''.join(f'<a href="{root}{"" if x == "uk" else x + "/"}" hreflang="{S[x]["html_lang"]}" lang="{S[x]["html_lang"]}"{" aria-current=\"page\"" if x == l else ""}>{S[x]["name"]}<small>{S[x]["code"]}</small></a>' for x in LANGS)
     nav = ''.join(f'<a href="#{a}">{b}</a>' for a, b in zip(['why', 'price', 'start', 'faq'], [T['nav'][0], PR['nav'], T['nav'][3], T['nav'][4]]))
     why = '\n'.join(f'      <div class="wr"><div class="wr-t"><p class="was">{ic("x")}<s>{w}</s></p><h3>{h3}</h3><p class="win">{ic("okc")}{win}</p></div><div class="slice">{img(n, alt)}</div></div>'
-                    for (w, h3, win, alt), n in zip(T['why'], ['crop-agree', 'crop-send', 'crop-estimate', 'crop-sched', 'crop-money', 'crop-salary']))
+                    for (w, h3, win, alt), n in zip(T['why'], WHY, strict=True))
     steps = []
     for k, ((h3, d, win, alt), n) in enumerate(zip(T['steps'], ['crop-intake', 'crop-point', 'crop-estimate', 'crop-client', 'crop-profit'])):
         shot = f'\n          <div class="slice max">{img(n, alt)}</div>' if k in (0, 4) else ''
@@ -254,7 +268,8 @@ def build(l):
         <h1 id="h1">{T['h1a']} <span class="u">{T['h1u']}</span></h1>
         <p class="lead">{T['lead']}</p>
         <div class="row">
-          <a class="btn gp" href="{esc(gp('hero'))}" target="_blank" rel="noopener" data-cta="hero-play">{IN['play']} {ARR}</a>
+          <a class="btn gp" href="{esc(gp('hero'))}" target="_blank" rel="noopener" data-cta="hero-play">{IN['play']} {ARR}</a>{f"""
+          <a class="btn as" href="{APPSTORE}" target="_blank" rel="noopener" data-cta="hero-appstore">{IOS[l]['btn']} {ARR}</a>""" if APPSTORE else ''}
           <a class="btn web" href="{play('hero')}" target="_blank" rel="noopener" data-cta="hero">{IN['web']}</a>
         </div>
         <p class="small">{T['small']}</p>
@@ -282,7 +297,7 @@ def build(l):
     </div>
   </section>
 
-{render_prices(l, cta, ic)}
+{render_prices(l, cta, ic, IOS[l]['price'] if APPSTORE else '')}
 {home_block(l)}
   <section class="sec" id="start" aria-labelledby="h-s" style="padding-top:0">
     <div class="wrap">
@@ -323,7 +338,7 @@ def build(l):
       <div><h3>{T['foot_eco']}</h3><a href="{MO}">{T['foot_mo']}</a>{home_footer_links(l)}<a href="{CRM}">CRMmech</a><a href="{BV}">Bookvin</a><a href="https://mechorbit.com/{mo}/academy">{T['foot_acad']}</a></div>
       <div><h3>{T['foot_contacts']}</h3><a href="mailto:info@mechorbit.com">info@mechorbit.com</a><a href="https://t.me/mechorbit" target="_blank" rel="noopener">Telegram · @mechorbit</a></div>
     </div>
-    <p class="low">© 2026 MECHORBIT OÜ · <a href="/impressum">{IMPRINT[l]}</a> · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{mo}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{mo}/public-offer" target="_blank" rel="noopener">{T['offer']}</a> · {cc_link(l)}</p>
+    <p class="low">© 2027 MECHORBIT OÜ · <a href="/impressum">{IMPRINT[l]}</a> · <a href="{PRIV}">{T['privacy']}</a> · <a href="https://mechorbit.com/{mo}/terms-of-use" target="_blank" rel="noopener">{T['terms']}</a> · <a href="https://mechorbit.com/{mo}/public-offer" target="_blank" rel="noopener">{T['offer']}</a> · {cc_link(l)}</p>
   </div>
 </footer>
 
@@ -343,10 +358,12 @@ def build(l):
     if (still) {{ dv.removeAttribute('autoplay'); dv.preload = 'none'; dv.pause(); dv.currentTime = 0; }}
     else if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? dv.play().catch(() => {{}}) : dv.pause())).observe(dv);
   }}
-  // Android: усі кнопки «Почати» — у Google Play. iPhone і iPad: Google Play не підходить — лишаємо вебзастосунок
+  // Android: усі кнопки «Почати» — у Google Play. iPhone і iPad — в App Store, а поки застосунку там немає — у вебзастосунок
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!ios && /Android/i.test(navigator.userAgent)) document.querySelectorAll('a[data-gp]').forEach((a) => {{ a.href = a.dataset.gp; }});
-  if (ios) document.documentElement.classList.add('ios');
+  const android = !ios && /Android/i.test(navigator.userAgent), store = {json.dumps(APPSTORE)};
+  if (android) document.querySelectorAll('a[data-gp]').forEach((a) => {{ a.href = a.dataset.gp; }});
+  if (ios && store) document.querySelectorAll('a[data-gp]').forEach((a) => {{ a.href = store; }});
+  document.documentElement.classList.toggle('ios', ios); document.documentElement.classList.toggle('android', android);
   // поточний розділ підсвічується в меню й у рядку розділів
   const links = [...document.querySelectorAll('.menu a, .secnav a')], bar = document.querySelector('.secnav');
   const mark = (id) => links.forEach((a) => {{
@@ -374,7 +391,8 @@ def build(l):
     q.make_image().save(f'{SITE}/img/qr-{l}.svg')
     out = f'{SITE}/index.html' if l == 'uk' else f'{SITE}/{l}/index.html'
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, 'w', encoding='utf-8').write(head + body)
+    page = head + body
+    open(out, 'w', encoding='utf-8').write(glue_fr(page) if l == 'fr' else page)
     return out
 
 def app_page():
@@ -412,7 +430,7 @@ def app_page():
 <style>body{{font:600 17px/1.5 system-ui,sans-serif;margin:0;padding:48px 24px;text-align:center;background:#F2F1EC;color:#141414}}a{{color:inherit;display:block;margin:12px 0}}</style>
 </head>
 <body>
-<p><a href="{PLAY}">Android · Google Play</a><a href="{APP}">iPhone · app.mech.vin</a></p>
+<p><a href="{PLAY}">Android · Google Play</a><a href="{APPSTORE or APP}">iPhone · {'App Store' if APPSTORE else 'app.mech.vin'}</a></p>
 </body>
 </html>
 '''

@@ -6,15 +6,16 @@ from pricing_labels import LABELS, people
 from strings_price import DOT, PEOPLE, PRO, SEAT, START, START_CARS, STORE_MAX, eur, pro
 
 
-def render_prices(lang, cta, icon):
+def render_prices(lang, cta, icon, stores=''):
+    """stores — чиї це ціни, коли застосунок є і в App Store (перше речення примітки)"""
     t = LABELS[lang]
     config = dict(labels={k: t[k] for k in ('one', 'few', 'many', 'other', 'upTo')}, decimal='.' if lang in DOT else ',',
                   start=START, pro=PRO, seat=SEAT, people=PEOPLE, max=STORE_MAX)
     data = escape(json.dumps(config, ensure_ascii=False, separators=(',', ':')))
     cards = {
         'start': ('Старт' if lang in ('uk', 'ru') else 'Start', START, t['soloOnly'], t['solo'],
-                  [people(lang, 1), t['cars'].replace('{n}', str(START_CARS)), t['bookings'], t['quotes'], t['money']]),
-        'pro': ('Pro', PRO, t['crew'], None, [t['upTo'], t['unlimited'], t['voice'], t['vin'], t['history']]),
+                  [people(lang, 1), t['cars'].replace('{n}', str(START_CARS)), t['bookings'], t['quotes'], t['chat'], t['money']]),
+        'pro': ('Pro', PRO, t['crew'], None, [t['upTo'], t['unlimited'], t['voice'], t['vin'], t['team'], t['history']]),
     }
 
     def plan(key):
@@ -58,7 +59,7 @@ def render_prices(lang, cta, icon):
           <p class="price-over" hidden>{t['over']}</p>
         </div>
       </div>
-      <p class="price-note small"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.25"/></svg><span>{t['note']}</span></p>
+      <p class="price-note small"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.25"/></svg><span>{stores + t['note'][t['note'].index('.') + 1:] if stores else t['note']}</span></p>
       <span class="price-sr" role="status" aria-atomic="true"></span>
     </div>
   </section>'''

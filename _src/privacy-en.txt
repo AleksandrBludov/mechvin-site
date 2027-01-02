@@ -1,5 +1,5 @@
 H1|mech.vin Privacy Policy
-P|Last updated: 1 January 2027.
+P|Last updated: 2 January 2027.
 P|mech.vin is a mobile app for auto mechanics and part of the MECH Orbit system. It is used in two ways: by a mechanic of a service station that works in CRMmech (the station adds the mechanic, who then sees their cars and earnings), or by a workshop that signs up in the app by email — a self-employed mechanic, or an owner with mechanics.
 P|This Policy explains what data we collect, why, who we share it with and how to delete it. The app is developed and operated by MECH Orbit (MECHORBIT OÜ, Estonia).
 P|Controller: MECHORBIT OÜ, registry code 17451190, Tuukri tn 19-202, 10120 Tallinn, Estonia, info@mechorbit.com. For the data of a workshop’s customers that the workshop enters in the app or receives in chats (sections 1.4, 1.10 and 1.11), the workshop is the controller; we process that data on its behalf and on its instructions.
@@ -44,6 +44,7 @@ H5|1.10 Chats with Customers and the Team
 LI|Messages, photos and booking cards that you and the customer send each other, the customer’s name and phone number, the vehicle in question, the time and the “read” mark;
 LI|Team messages and photos: about a vehicle, general and direct. The customer does not see them;
 LI|The workshop owner decides which employees can read the chats. Customer chats are visible only to those the owner has given access to;
+LI|If you report a message, MECH Orbit support receives the reason, your own words and the latest messages of that conversation in order to review the report. If you block a customer, a mark of that is stored;
 LI|A phone identifier for notifications — only if you have allowed notifications. When you sign out of the app, we delete it.
 H5|1.11 Messages from Facebook, Instagram, WhatsApp, Telegram and Viber
 LI|When the owner connects the workshop’s messenger, we receive the messages customers send to the workshop there: text, photos, time, the customer’s name or username in that messenger and, in WhatsApp, the phone number as well. For voice messages, videos and files we store only a mark, the caption and the file name;
